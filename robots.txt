@@ -7,5 +7,6 @@ Allow: /
 Disallow: /thank-you/
 Disallow: /dl/
 Disallow: /oto/
+Disallow: /russia/
 
 Sitemap: https://elvinpeters.com/sitemap.xml
