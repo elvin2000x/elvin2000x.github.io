@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="ru" data-theme="book"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Artificial Advantage &middot; Подарочное издание | Elvin M. Peters</title>
-<meta name="description" content="Подарочный экземпляр книги The Artificial Advantage Элвина М. Питерса (PDF и EPUB). A gift copy of The Artificial Advantage by Elvin M. Peters.">
-<meta name="robots" content="noindex,nofollow">
+<title>Нейросеть &mdash; ваш помощник &middot; Элвин М. Питерс</title>
+<meta name="description" content="Частное подарочное издание книги Элвина М. Питерса на русском и английском языках: PDF, EPUB, набор инструментов и аудиокнига.">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="canonical" href="https://elvinpeters.com/russia/">
 <link rel="icon" href="/favicon.png" type="image/png">
 <!-- GA4 -->
@@ -15,47 +15,105 @@ gtag('js',new Date());gtag('config','G-CLZ7N26J1Q');</script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
 <style>
-/* minimalist gift download page - tokens only, no hex (see DESIGN-SYSTEM.md) */
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:var(--lh-body);margin:0;min-height:100vh;display:flex;flex-direction:column}
-.gwrap{width:100%;max-width:var(--w-text);box-sizing:border-box;margin:0 auto;padding:0 22px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+/* russia private edition - tokens only, zero hex literals (see DESIGN-SYSTEM.md) */
+body{background:var(--bg-2);color:var(--ink);font-family:var(--sans);font-size:var(--fs-lead);line-height:var(--lh-body);margin:0;min-height:100vh;display:flex;flex-direction:column}
+.gwrap{width:100%;max-width:var(--w-text);box-sizing:border-box;margin:0 auto;padding:0 18px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .gtop{padding:20px 0 8px;text-align:center}
 .brand{font-family:var(--serif);font-weight:600;font-size:var(--fs-lead);color:var(--ink);text-decoration:none;letter-spacing:.02em}
 .brand b{color:var(--accent-ink);font-weight:600}
-.gmain{padding:20px 0 36px}
-.gcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:32px;box-shadow:var(--shadow);display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:center}
-.gcover{display:block;width:180px;height:auto;border-radius:var(--r-sm);box-shadow:var(--card-lift)}
-h1{font-family:var(--serif);font-weight:600;font-size:var(--fs-h2);line-height:var(--lh-tight);margin:8px 0 12px}
-.lead-ru{font-size:var(--fs-body);color:var(--ink);margin:0 0 8px;line-height:var(--lh-body)}
+.gmain{padding:14px 0 40px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;box-shadow:var(--shadow);margin-bottom:22px}
+.ghero{display:grid;grid-template-columns:168px 1fr;gap:28px;align-items:start}
+.gcover{display:block;width:168px;height:auto;border-radius:var(--r-sm);box-shadow:var(--card-lift)}
+h1{font-family:var(--serif);font-weight:600;font-size:var(--fs-h2);line-height:var(--lh-tight);margin:8px 0 10px;color:var(--ink)}
+h2{font-family:var(--serif);font-weight:600;font-size:var(--fs-h3);line-height:var(--lh-snug);margin:0 0 8px;color:var(--ink)}
+.byline-ru{font-size:var(--fs-body);font-weight:600;color:var(--ink-2);margin:0 0 14px;line-height:1.45}
+.lead-ru{font-size:var(--fs-lead);color:var(--ink);margin:0 0 10px;line-height:var(--lh-body)}
 .lead-en{font-size:var(--fs-sm);color:var(--muted);margin:0 0 20px;line-height:var(--lh-body)}
-.pwlabel{display:block;font-size:var(--fs-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
-.pwrow{display:flex;gap:10px}
-.pwrow .field{flex:1;min-width:0;font-size:16px}
-.pwbtn{min-width:148px}
-.msg{display:none;margin:12px 0 0;padding:10px 14px;border-radius:var(--r-sm);font-size:var(--fs-sm);line-height:1.45}
+.pwlabel{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink);margin:0 0 8px}
+.pwrow{display:flex;gap:12px}
+.pwrow .field{flex:1;min-width:0;min-height:54px;font-size:18px;padding:12px 16px}
+.pwbtn{min-height:54px;padding:0 26px;font-size:var(--fs-body)}
+.msg{display:none;margin:12px 0 0;padding:12px 14px;border-radius:var(--r-sm);font-size:var(--fs-body);line-height:1.45}
 .msg.err{display:block;border:1px solid var(--warn);color:var(--warn);background:var(--panel-2)}
+
 .ready{display:none}
 .ready.on{display:block}
-.ready-tag{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--ok);margin:0 0 6px}
-.ready-sub{font-size:var(--fs-sm);color:var(--ink-2);margin:0 0 16px}
+.ok-pill{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:700;color:var(--ok);margin:14px 0 6px}
+.sub-ru{font-family:var(--serif);font-size:var(--fs-lead-lg);line-height:1.35;color:var(--ink-2);margin:0 0 12px}
+.desc-ru{font-size:var(--fs-lead);color:var(--ink);margin:0 0 22px;line-height:var(--lh-body)}
+
 .dlgrid{display:grid;grid-template-columns:1fr;gap:12px}
-.dlbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:12px 20px;border-radius:var(--r-pill);text-decoration:none;text-align:center;box-sizing:border-box}
-.dlbtn strong{font-size:var(--fs-body);font-weight:600;line-height:1.25}
-.dlbtn span{font-size:var(--fs-label);font-weight:400;margin-top:3px;opacity:.88;line-height:1.3}
-.dlbtn--pdf{background:linear-gradient(135deg,var(--accent),var(--accent-hi));color:var(--accent-on);box-shadow:var(--shadow)}
-.dlbtn--pdf:hover{filter:brightness(1.06)}
-.dlbtn--epub{background:var(--panel);border:1px solid var(--line-strong);color:var(--ink)}
-.dlbtn--epub:hover{border-color:var(--accent);background:var(--panel-2)}
-.dlbtn--epub span{color:var(--muted);opacity:1}
-.gfoot{border-top:1px solid var(--line-soft);padding:20px 0 24px;text-align:center;font-size:var(--fs-sm);color:var(--muted)}
+.dlbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;padding:14px 22px;border-radius:var(--r-pill);text-decoration:none;text-align:center;box-sizing:border-box}
+.dlbtn strong{font-size:var(--fs-lead);font-weight:700;line-height:1.25}
+.dlbtn span{font-size:var(--fs-sm);font-weight:400;margin-top:4px;line-height:1.35}
+.dlbtn--primary{background:linear-gradient(135deg,var(--accent),var(--accent-hi));color:var(--accent-on);box-shadow:var(--shadow)}
+.dlbtn--primary:hover{filter:brightness(1.06)}
+.dlbtn--primary span{color:var(--accent-on);opacity:.9}
+.dlbtn--ghost{background:var(--panel-2);border:1px solid var(--line-strong);color:var(--ink)}
+.dlbtn--ghost:hover{border-color:var(--accent);background:var(--panel)}
+.dlbtn--ghost span{color:var(--ink-2)}
+
+.sec-sub{font-size:var(--fs-body);color:var(--ink-2);margin:0 0 18px;line-height:1.5}
+.resume-bar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel-2);border:1px solid var(--accent);border-radius:var(--r-card);padding:12px 16px;margin:0 0 16px}
+.resume-bar.on{display:flex}
+.resume-txt{font-size:var(--fs-body);color:var(--ink);font-weight:600}
+.resume-go{min-height:46px;padding:0 20px;border-radius:var(--r-pill);border:0;background:var(--accent);color:var(--accent-on);font-family:var(--sans);font-size:var(--fs-body);font-weight:700;cursor:pointer}
+
+.pbox{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-card);padding:18px;margin:0 0 18px}
+.now-kicker{font-size:var(--fs-sm);font-weight:600;color:var(--accent-ink);margin:0 0 4px}
+.now-title{font-family:var(--serif);font-size:var(--fs-h3);font-weight:600;color:var(--ink);margin:0 0 12px;line-height:1.25}
+.scrub{width:100%;height:32px;accent-color:var(--accent);cursor:pointer;margin:0}
+.trow{display:flex;justify-content:space-between;font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;margin:2px 0 14px}
+.pctrls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.pbtn-main{grid-column:1 / -1;min-height:56px;border-radius:var(--r-pill);border:0;background:linear-gradient(135deg,var(--accent),var(--accent-hi));color:var(--accent-on);font-family:var(--sans);font-size:var(--fs-lead);font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.pbtn-main:hover{filter:brightness(1.06)}
+.pbtn{min-height:48px;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-family:var(--sans);font-size:var(--fs-body);font-weight:600;cursor:pointer;padding:0 12px}
+.pbtn:hover{border-color:var(--accent)}
+.spdrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.spdlbl{font-size:var(--fs-sm);font-weight:600;color:var(--ink-2);margin-right:4px}
+.spdbtn{min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--sans);font-size:var(--fs-sm);font-weight:600;cursor:pointer}
+.spdbtn.active{border-color:var(--accent);background:var(--accent);color:var(--accent-on)}
+.pmsg{font-size:var(--fs-sm);color:var(--warn);margin:10px 0 0;display:none}
+.pmsg.on{display:block}
+
+.chhead{font-size:var(--fs-sm);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);margin:0 0 10px}
+.chlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+.chrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.chplay{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:var(--r-sm);border:1px solid transparent;background:transparent;color:var(--ink);font-family:var(--sans);font-size:var(--fs-body);font-weight:600;text-align:left;cursor:pointer}
+.chplay:hover{background:var(--panel-2);border-color:var(--line)}
+.chrow.active .chplay{background:var(--panel-2);border-color:var(--accent);color:var(--accent-ink)}
+.chname{display:flex;align-items:center;gap:10px;min-width:0}
+.chico{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-label);color:var(--ink)}
+.chrow.active .chico{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}
+.chdur{flex-shrink:0;font-size:var(--fs-sm);font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.chdl{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:var(--fs-sm);font-weight:600;text-decoration:none;white-space:nowrap}
+.chdl:hover{border-color:var(--accent);background:var(--panel-2)}
+
+.note-box{margin-top:20px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.note-box h3{font-family:var(--serif);font-size:var(--fs-lead-lg);font-weight:600;margin:0 0 8px;color:var(--ink)}
+.note-box p{font-size:var(--fs-body);color:var(--ink-2);margin:0 0 10px;line-height:var(--lh-body)}
+.note-box p:last-child{margin-bottom:0}
+
+.en-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 28px}
+.en-lead{font-size:var(--fs-body);color:var(--ink-2);margin:6px 0 16px;line-height:1.5}
+.en-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.gfoot{border-top:1px solid var(--line-soft);padding:18px 0 24px;text-align:center;font-size:var(--fs-sm);color:var(--muted)}
 .gfoot a{color:var(--muted);text-decoration:none}
 .gfoot a:hover{color:var(--accent-ink)}
+
 @media(max-width:640px){
-  .gcard{grid-template-columns:1fr;gap:20px;padding:24px 20px;text-align:center}
-  .gcover{width:144px;margin:0 auto}
-  .pwlabel{text-align:left}
+  .gcard,.en-card{padding:22px 18px}
+  .ghero{grid-template-columns:1fr;gap:18px;text-align:center}
+  .gcover{width:140px;margin:0 auto}
+  .pwlabel,.msg{text-align:left}
   .pwrow{flex-direction:column}
   .pwbtn{width:100%}
-  .msg{text-align:left}
+  .chrow{flex-wrap:wrap}
+  .chplay{width:100%;flex:none}
+  .chdl{margin-left:38px}
+  .en-grid{grid-template-columns:1fr}
 }
 </style></head><body>
 <div class="gwrap">
@@ -65,40 +123,126 @@ h1{font-family:var(--serif);font-weight:600;font-size:var(--fs-h2);line-height:v
 
   <main class="gmain">
     <div class="gcard">
-      <img class="gcover" src="/img/cover-hero.webp" alt="The Artificial Advantage book cover" width="600" height="960" fetchpriority="high">
-      <div>
-        <span class="label">Подарочное издание &middot; Gift Edition</span>
-        <h1>The Artificial Advantage</h1>
+      <div class="ghero">
+        <img class="gcover" src="/img/cover-hero.webp" alt="Обложка книги Элвина М. Питерса" width="600" height="960" fetchpriority="high">
+        <div>
+          <span class="label">Частное подарочное издание</span>
+          <h1>Нейросеть &mdash; ваш помощник</h1>
+          <p class="byline-ru">Элвин М. Питерс &middot; Книга, набор инструментов и аудиокнига на русском языке</p>
 
-        <div id="gate">
-          <p class="lead-ru">Подарочный экземпляр книги Элвина М. Питерса (второе издание, на английском языке). Введите пароль, чтобы бесплатно скачать книгу в формате PDF или EPUB.</p>
-          <p class="lead-en" lang="en">A gift copy of the book by Elvin M. Peters (Second Edition, in English). Enter the password to download the PDF or EPUB for free.</p>
+          <div id="gate">
+            <p class="lead-ru">Введите пароль, чтобы бесплатно слушать аудиокнигу прямо на этой странице или скачать книгу и все материалы на телефон, планшет или компьютер.</p>
+            <p class="lead-en" lang="en">Enter the password to listen to the Russian audiobook or download the Russian and English editions for free.</p>
 
-          <form id="pwform" novalidate>
-            <label class="pwlabel" for="pw">Пароль &middot; <span lang="en">Password</span></label>
-            <div class="pwrow">
-              <input class="field" id="pw" name="password" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" placeholder="Введите пароль / Enter password" autocomplete="off" required>
-              <button class="btn btn--primary pwbtn" id="pwbtn" type="submit">Открыть &middot; Open</button>
-            </div>
-            <div class="msg" id="msg" role="alert" aria-live="polite"></div>
-          </form>
-        </div>
+            <form id="pwform" novalidate>
+              <label class="pwlabel" for="pw">Пароль &middot; <span lang="en">Password</span></label>
+              <div class="pwrow">
+                <input class="field" id="pw" name="password" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" placeholder="Введите пароль" autocomplete="off" required>
+                <button class="btn btn--primary pwbtn" id="pwbtn" type="submit">Открыть книгу и аудиокнигу</button>
+              </div>
+              <div class="msg" id="msg" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
 
-        <div class="ready" id="ready" aria-live="polite">
-          <p class="ready-tag">&#10003; Готово к скачиванию &middot; <span lang="en">Ready to download</span></p>
-          <p class="ready-sub">Выберите удобный формат или скачайте оба файла. &middot; <span lang="en">Pick the format you want, or save both.</span></p>
-          <div class="dlgrid">
-            <a class="dlbtn dlbtn--pdf" id="dl-pdf" href="https://api.elvinpeters.com/api/gift/health" rel="noopener">
-              <strong>Скачать PDF &middot; <span lang="en">Download PDF</span></strong>
-              <span>Для телефона, планшета и компьютера (3.9 MB) &middot; <span lang="en">Full layout, for any screen</span></span>
-            </a>
-            <a class="dlbtn dlbtn--epub" id="dl-epub" href="https://api.elvinpeters.com/api/gift/health" rel="noopener">
-              <strong>Скачать EPUB &middot; <span lang="en">Download EPUB</span></strong>
-              <span>Для Apple Books и электронных книг (4.5 MB) &middot; <span lang="en">For Apple Books and e-readers</span></span>
-            </a>
+          <div class="ready" id="ready-intro" aria-live="polite">
+            <p class="ok-pill">&#10003; Доступ открыт &middot; Все файлы бесплатны</p>
+            <p class="sub-ru">Понятное руководство по работе с искусственным интеллектом для тех, кто начинает с нуля</p>
           </div>
         </div>
       </div>
+
+      <div class="ready" id="ready-ru-dl">
+        <p class="desc-ru">Простое и понятное руководство о том, как ставить нейросети задачу, получать толковые ответы, проверять факты и сделать её своим ежедневным помощником. Книгу можно читать или слушать.</p>
+        <div class="dlgrid">
+          <a class="dlbtn dlbtn--primary" id="ru-pdf" href="https://api.elvinpeters.com/api/gift/health" rel="noopener">
+            <strong>Скачать книгу (PDF &middot; 1,5 МБ)</strong>
+            <span>222 страницы &middot; откроется на любом телефоне, планшете и компьютере</span>
+          </a>
+          <a class="dlbtn dlbtn--ghost" id="ru-epub" href="https://api.elvinpeters.com/api/gift/health" rel="noopener">
+            <strong>Скачать книгу (EPUB &middot; 0,3 МБ)</strong>
+            <span>Для приложения «Книги» на iPhone и электронных читалок</span>
+          </a>
+          <a class="dlbtn dlbtn--ghost" id="ru-toolkit" href="https://api.elvinpeters.com/api/gift/health" rel="noopener">
+            <strong>Скачать набор инструментов (ZIP &middot; 0,4 МБ)</strong>
+            <span>Упражнения, 26 готовых запросов, 25 ролей и памятки (файлы Word)</span>
+          </a>
+          <a class="dlbtn dlbtn--ghost" id="ru-m4b" href="https://api.elvinpeters.com/api/gift/health" rel="noopener">
+            <strong>Скачать всю аудиокнигу одним файлом (M4B &middot; 161 МБ)</strong>
+            <span>5 часов 37 минут целиком, с оглавлением</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ready" id="ready-sections">
+      <section class="gcard" id="audiobook" aria-label="Аудиокнига на русском языке">
+        <h2>Слушать аудиокнигу по главам</h2>
+        <p class="sec-sub">Нажмите на любую главу в списке ниже, чтобы слушать прямо на этой странице, или нажмите «Скачать MP3», чтобы сохранить отдельную главу.</p>
+
+        <div class="resume-bar" id="resume-bar">
+          <span class="resume-txt" id="resume-txt">Продолжить с того места, где вы остановились</span>
+          <button class="resume-go" id="resume-btn" type="button">Продолжить</button>
+        </div>
+
+        <div class="pbox">
+          <div class="now-kicker" id="now-kicker">Выберите главу или нажмите «Слушать»</div>
+          <div class="now-title" id="now-title">1. Начало</div>
+          <audio id="audio" preload="metadata"></audio>
+          <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0" aria-label="Позиция в главе">
+          <div class="trow"><span id="t-cur">0:00</span><span id="t-tot">0:20</span></div>
+
+          <div class="pctrls">
+            <button class="pbtn-main" id="btn-play" type="button">&#9654; Слушать</button>
+            <button class="pbtn" id="btn-back15" type="button">&minus;15 сек</button>
+            <button class="pbtn" id="btn-fwd15" type="button">+15 сек</button>
+            <button class="pbtn" id="btn-prev" type="button">&#9198; Пред. глава</button>
+            <button class="pbtn" id="btn-next" type="button">След. глава &#9197;</button>
+          </div>
+
+          <div class="spdrow" role="group" aria-label="Скорость чтения">
+            <span class="spdlbl">Скорость:</span>
+            <button class="spdbtn" type="button" data-rate="0.85">0,85&times;</button>
+            <button class="spdbtn active" type="button" data-rate="1">Обычная (1&times;)</button>
+            <button class="spdbtn" type="button" data-rate="1.15">1,15&times;</button>
+          </div>
+          <p class="pmsg" id="pmsg" role="alert"></p>
+        </div>
+
+        <div class="chhead">Оглавление аудиокниги (21 дорожка)</div>
+        <ol class="chlist" id="chlist"></ol>
+      </section>
+
+      <section class="gcard" aria-label="Онлайн-материалы и примечание переводчика">
+        <h2>Онлайн-материалы к книге (10 разделов)</h2>
+        <p class="sec-sub">Готовые запросы, интерактивный конструктор запросов, краткая памятка, библиотека ролей и словарь терминов на русском языке. Любой шаблон можно скопировать в один клик с телефона.</p>
+        <a class="dlbtn dlbtn--ghost" id="ru-companion" href="https://api.elvinpeters.com/api/gift/health" target="_blank" rel="noopener">
+          <strong>Открыть онлайн-материалы к книге</strong>
+          <span>Откроется в новой вкладке на русском языке</span>
+        </a>
+
+        <div class="note-box">
+          <h3>От переводчика</h3>
+          <p>Автор пишет о чат-ботах ChatGPT, Claude и Gemini. По данным сайтов OpenAI, Anthropic и Google на 30 ноября 2026 года, Россия не входит в список стран, где эти сервисы официально доступны.</p>
+          <p>Но всё, чему учит эта книга (как поставить задачу, написать понятный запрос, довести ответ до ума и проверить факты), работает в любом чат-боте с искусственным интеллектом, в том числе в российских: например, в ГигаЧате от Сбера (giga.chat) и в Алисе от Яндекса (alice.yandex.ru).</p>
+          <p>Когда в книге написано «откройте ChatGPT» или «откройте Claude», откройте любой доступный вам чат-бот. Кнопки и режимы в нём будут называться по-другому, а приёмы останутся теми же.</p>
+        </div>
+      </section>
+
+      <section class="en-card" aria-label="English Original Edition">
+        <span class="label">Оригинал на английском языке &middot; <span lang="en">English Edition</span></span>
+        <h2 lang="en">The Artificial Advantage (Second Edition)</h2>
+        <p class="en-lead">Оригинальное издание книги на английском языке. &middot; <span lang="en">The original English Second Edition, free to download in PDF or EPUB.</span></p>
+        <div class="en-grid">
+          <a class="dlbtn dlbtn--ghost" id="en-pdf" href="https://api.elvinpeters.com/api/gift/health" rel="noopener">
+            <strong>Скачать PDF (англ.)</strong>
+            <span lang="en">Download English PDF (3.9 MB)</span>
+          </a>
+          <a class="dlbtn dlbtn--ghost" id="en-epub" href="https://api.elvinpeters.com/api/gift/health" rel="noopener">
+            <strong>Скачать EPUB (англ.)</strong>
+            <span lang="en">Download English EPUB (4.5 MB)</span>
+          </a>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -110,33 +254,323 @@ h1{font-family:var(--serif);font-weight:600;font-size:var(--fs-h2);line-height:v
 <script>
 (function(){
   var API = 'https://api.elvinpeters.com/api/gift/unlock';
-  var KEY = 'ep_russia_gift_v1';
+  var SESSION_KEY = 'ep_russia_gift_v2';
+  var PLAYER_KEY = 'ep_russia_player_v2';
+
   var form = document.getElementById('pwform');
   var input = document.getElementById('pw');
   var btn = document.getElementById('pwbtn');
   var msg = document.getElementById('msg');
   var gate = document.getElementById('gate');
-  var ready = document.getElementById('ready');
-  var pdfLink = document.getElementById('dl-pdf');
-  var epubLink = document.getElementById('dl-epub');
-  var defaultBtnHtml = btn.innerHTML;
+  var readyIntro = document.getElementById('ready-intro');
+  var readyRuDl = document.getElementById('ready-ru-dl');
+  var readySections = document.getElementById('ready-sections');
+  var defaultBtnText = btn.textContent;
+
+  var audio = document.getElementById('audio');
+  var btnPlay = document.getElementById('btn-play');
+  var btnBack15 = document.getElementById('btn-back15');
+  var btnFwd15 = document.getElementById('btn-fwd15');
+  var btnPrev = document.getElementById('btn-prev');
+  var btnNext = document.getElementById('btn-next');
+  var scrub = document.getElementById('scrub');
+  var tCur = document.getElementById('t-cur');
+  var tTot = document.getElementById('t-tot');
+  var nowKicker = document.getElementById('now-kicker');
+  var nowTitle = document.getElementById('now-title');
+  var pmsg = document.getElementById('pmsg');
+  var chlist = document.getElementById('chlist');
+  var resumeBar = document.getElementById('resume-bar');
+  var resumeTxt = document.getElementById('resume-txt');
+  var resumeBtn = document.getElementById('resume-btn');
+
+  var chapters = [];
+  var curIdx = 0;
+  var scrubbing = false;
+  var lastSavedSec = -1;
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var t = Math.floor(sec);
+    var h = Math.floor(t / 3600);
+    var m = Math.floor((t % 3600) / 60);
+    var s = t % 60;
+    var ss = s < 10 ? '0' + s : '' + s;
+    if (h > 0) {
+      var mm = m < 10 ? '0' + m : '' + m;
+      return h + ':' + mm + ':' + ss;
+    }
+    return m + ':' + ss;
+  }
 
   function showError(text) {
     msg.textContent = text;
     msg.className = 'msg err';
   }
 
-  function showDownloads(data) {
-    pdfLink.href = data.pdf_url;
-    epubLink.href = data.epub_url;
+  function savePlayerState() {
+    try {
+      localStorage.setItem(PLAYER_KEY, JSON.stringify({
+        idx: curIdx,
+        time: audio.currentTime || 0,
+        rate: audio.playbackRate || 1
+      }));
+    } catch (e) {}
+  }
+
+  function highlightChapter() {
+    var rows = chlist.querySelectorAll('.chrow');
+    for (var i = 0; i < rows.length; i++) {
+      var ico = rows[i].querySelector('.chico');
+      if (i === curIdx) {
+        rows[i].className = 'chrow active';
+        if (ico) ico.innerHTML = audio.paused ? '&#9654;' : '&#10074;&#10074;';
+      } else {
+        rows[i].className = 'chrow';
+        if (ico) ico.textContent = '' + (i + 1);
+      }
+    }
+  }
+
+  function loadChapter(idx, autoplay, seekSec) {
+    if (!chapters.length) return;
+    if (idx < 0) idx = 0;
+    if (idx >= chapters.length) idx = chapters.length - 1;
+    curIdx = idx;
+    var ch = chapters[idx];
+    var rate = audio.playbackRate || 1;
+    pmsg.className = 'pmsg';
+    pmsg.textContent = '';
+    nowTitle.textContent = (idx + 1) + '. ' + ch.title;
+    nowKicker.textContent = autoplay ? 'Сейчас звучит' : 'Выбрана дорожка ' + (idx + 1) + ' из ' + chapters.length;
+    tCur.textContent = fmtTime(seekSec || 0);
+    tTot.textContent = fmtTime(ch.seconds || 0);
+    scrub.value = 0;
+
+    if (audio.getAttribute('data-src') !== ch.stream_url) {
+      audio.setAttribute('data-src', ch.stream_url);
+      audio.src = ch.stream_url;
+      audio.load();
+    }
+    audio.playbackRate = rate;
+
+    var applySeekAndPlay = function() {
+      if (seekSec && seekSec > 0) {
+        try { audio.currentTime = seekSec; } catch (e) {}
+      }
+      if (autoplay) {
+        var p = audio.play();
+        if (p && p.catch) {
+          p.catch(function() {
+            pmsg.textContent = 'Нажмите кнопку «Слушать», чтобы начать воспроизведение.';
+            pmsg.className = 'pmsg on';
+          });
+        }
+      }
+    };
+
+    if (seekSec && audio.readyState < 1) {
+      audio.addEventListener('loadedmetadata', function onMeta() {
+        audio.removeEventListener('loadedmetadata', onMeta);
+        applySeekAndPlay();
+      });
+    } else {
+      applySeekAndPlay();
+    }
+
+    btnPrev.disabled = (idx === 0);
+    btnNext.disabled = (idx === chapters.length - 1);
+    highlightChapter();
+  }
+
+  function buildChapterList(list) {
+    chapters = list || [];
+    chlist.innerHTML = '';
+    for (var i = 0; i < chapters.length; i++) {
+      (function(idx) {
+        var ch = chapters[idx];
+        var li = document.createElement('li');
+        li.className = idx === 0 ? 'chrow active' : 'chrow';
+
+        var playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'chplay';
+        playBtn.setAttribute('data-ch', '' + idx);
+
+        var left = document.createElement('span');
+        left.className = 'chname';
+        var ico = document.createElement('span');
+        ico.className = 'chico';
+        ico.textContent = '' + (idx + 1);
+        var titleSpan = document.createElement('span');
+        titleSpan.textContent = ch.title;
+        left.appendChild(ico);
+        left.appendChild(titleSpan);
+
+        var dur = document.createElement('span');
+        dur.className = 'chdur';
+        dur.textContent = fmtTime(ch.seconds || 0);
+
+        playBtn.appendChild(left);
+        playBtn.appendChild(dur);
+        playBtn.addEventListener('click', function() {
+          if (curIdx === idx && audio.getAttribute('data-src')) {
+            if (audio.paused) audio.play(); else audio.pause();
+          } else {
+            loadChapter(idx, true, 0);
+          }
+        });
+
+        var dl = document.createElement('a');
+        dl.className = 'chdl';
+        dl.href = ch.dl_url;
+        dl.setAttribute('rel', 'noopener');
+        dl.textContent = 'Скачать MP3';
+        dl.addEventListener('click', function() {
+          try { gtag('event', 'gift_download', {event_label: 'ru-mp3-' + idx}); } catch (e) {}
+        });
+
+        li.appendChild(playBtn);
+        li.appendChild(dl);
+        chlist.appendChild(li);
+      })(i);
+    }
+
+    if (chapters.length) {
+      loadChapter(0, false, 0);
+      try {
+        var st = JSON.parse(localStorage.getItem(PLAYER_KEY) || 'null');
+        if (st && typeof st.idx === 'number' && chapters[st.idx]) {
+          if (st.rate) setSpeed(st.rate);
+          if (st.idx > 0 || (st.time && st.time > 10)) {
+            resumeTxt.textContent = 'Вы остановились на главе «' + chapters[st.idx].title + '» (' + fmtTime(st.time || 0) + ')';
+            resumeBar.className = 'resume-bar on';
+            resumeBtn.onclick = function() {
+              resumeBar.className = 'resume-bar';
+              loadChapter(st.idx, true, st.time || 0);
+            };
+          }
+        }
+      } catch (e) {}
+    }
+  }
+
+  function setSpeed(rate) {
+    audio.playbackRate = rate;
+    var btns = document.querySelectorAll('.spdbtn');
+    for (var i = 0; i < btns.length; i++) {
+      var r = parseFloat(btns[i].getAttribute('data-rate'));
+      btns[i].className = Math.abs(r - rate) < 0.01 ? 'spdbtn active' : 'spdbtn';
+    }
+    savePlayerState();
+  }
+
+  btnPlay.addEventListener('click', function() {
+    if (!chapters.length) return;
+    if (!audio.getAttribute('data-src')) {
+      loadChapter(curIdx, true, 0);
+      return;
+    }
+    if (audio.paused) audio.play(); else audio.pause();
+  });
+  btnBack15.addEventListener('click', function() {
+    audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15);
+  });
+  btnFwd15.addEventListener('click', function() {
+    var d = isFinite(audio.duration) ? audio.duration : ((chapters[curIdx] && chapters[curIdx].seconds) || 0);
+    audio.currentTime = Math.min(d || 99999, (audio.currentTime || 0) + 15);
+  });
+  btnPrev.addEventListener('click', function() {
+    if (curIdx > 0) loadChapter(curIdx - 1, !audio.paused, 0);
+  });
+  btnNext.addEventListener('click', function() {
+    if (curIdx < chapters.length - 1) loadChapter(curIdx + 1, !audio.paused, 0);
+  });
+
+  var spdBtns = document.querySelectorAll('.spdbtn');
+  for (var s = 0; s < spdBtns.length; s++) {
+    spdBtns[s].addEventListener('click', function() {
+      setSpeed(parseFloat(this.getAttribute('data-rate')) || 1);
+    });
+  }
+
+  scrub.addEventListener('input', function() {
+    scrubbing = true;
+    var d = isFinite(audio.duration) ? audio.duration : ((chapters[curIdx] && chapters[curIdx].seconds) || 0);
+    tCur.textContent = fmtTime((parseFloat(scrub.value) / 1000) * d);
+  });
+  scrub.addEventListener('change', function() {
+    var d = isFinite(audio.duration) ? audio.duration : ((chapters[curIdx] && chapters[curIdx].seconds) || 0);
+    if (d > 0) {
+      try { audio.currentTime = (parseFloat(scrub.value) / 1000) * d; } catch (e) {}
+    }
+    scrubbing = false;
+  });
+
+  audio.addEventListener('play', function() {
+    btnPlay.innerHTML = '&#10074;&#10074; Пауза';
+    nowKicker.textContent = 'Сейчас звучит (дорожка ' + (curIdx + 1) + ' из ' + chapters.length + ')';
+    highlightChapter();
+  });
+  audio.addEventListener('pause', function() {
+    btnPlay.innerHTML = '&#9654; Слушать';
+    if (chapters.length) {
+      nowKicker.textContent = 'Пауза (дорожка ' + (curIdx + 1) + ' из ' + chapters.length + ')';
+    }
+    savePlayerState();
+    highlightChapter();
+  });
+  audio.addEventListener('timeupdate', function() {
+    if (scrubbing) return;
+    var cur = audio.currentTime || 0;
+    var d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : ((chapters[curIdx] && chapters[curIdx].seconds) || 0);
+    tCur.textContent = fmtTime(cur);
+    if (d > 0) {
+      tTot.textContent = fmtTime(d);
+      scrub.value = Math.min(1000, Math.round((cur / d) * 1000));
+    }
+    var secInt = Math.floor(cur);
+    if (secInt !== lastSavedSec && secInt % 5 === 0) {
+      lastSavedSec = secInt;
+      savePlayerState();
+    }
+  });
+  audio.addEventListener('ended', function() {
+    if (curIdx < chapters.length - 1) {
+      loadChapter(curIdx + 1, true, 0);
+    } else {
+      btnPlay.innerHTML = '&#9654; Слушать сначала';
+      nowKicker.textContent = 'Аудиокнига прослушана до конца';
+      highlightChapter();
+    }
+  });
+  audio.addEventListener('error', function() {
+    pmsg.textContent = 'Сессия скачивания истекла или соединение прервалось. Обновите страницу и введите пароль заново.';
+    pmsg.className = 'pmsg on';
+  });
+
+  function showUnlocked(data) {
+    var ru = data.ru || {};
+    var en = data.en || {pdf_url: data.pdf_url, epub_url: data.epub_url};
+    document.getElementById('ru-pdf').href = ru.pdf_url;
+    document.getElementById('ru-epub').href = ru.epub_url;
+    document.getElementById('ru-toolkit').href = ru.toolkit_url;
+    document.getElementById('ru-m4b').href = ru.m4b_url;
+    document.getElementById('ru-companion').href = ru.companion_url;
+    document.getElementById('en-pdf').href = en.pdf_url;
+    document.getElementById('en-epub').href = en.epub_url;
+
     gate.style.display = 'none';
-    ready.className = 'ready on';
+    readyIntro.className = 'ready on';
+    readyRuDl.className = 'ready on';
+    readySections.className = 'ready on';
+    buildChapterList(ru.chapters || []);
   }
 
   try {
-    var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (saved && saved.pdf_url && saved.epub_url && saved.exp > Date.now()) {
-      showDownloads(saved);
+    var saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+    if (saved && saved.ru && saved.ru.pdf_url && saved.ru.chapters && saved.exp > Date.now()) {
+      showUnlocked(saved);
     }
   } catch (e) {}
 
@@ -144,14 +578,14 @@ h1{font-family:var(--serif);font-weight:600;font-size:var(--fs-h2);line-height:v
     ev.preventDefault();
     var val = (input.value || '').trim();
     if (!val) {
-      showError('Введите пароль. · Please enter the password.');
+      showError('Пожалуйста, введите пароль.');
       input.focus();
       return;
     }
     msg.className = 'msg';
     msg.textContent = '';
     btn.disabled = true;
-    btn.textContent = 'Проверяем... · Checking...';
+    btn.textContent = 'Открываем...';
 
     fetch(API, {
       method: 'POST',
@@ -161,42 +595,32 @@ h1{font-family:var(--serif);font-weight:600;font-size:var(--fs-h2);line-height:v
       return r.json().catch(function(){ return {}; }).then(function(d){ return {status: r.status, data: d}; });
     }).then(function(res) {
       btn.disabled = false;
-      btn.innerHTML = defaultBtnHtml;
-      if (res.status === 200 && res.data && res.data.ok) {
+      btn.textContent = defaultBtnText;
+      if (res.status === 200 && res.data && res.data.ok && res.data.ru) {
         try {
-          sessionStorage.setItem(KEY, JSON.stringify({
-            pdf_url: res.data.pdf_url,
-            epub_url: res.data.epub_url,
-            exp: Date.now() + 20 * 3600 * 1000
-          }));
+          res.data.exp = Date.now() + 20 * 3600 * 1000;
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(res.data));
         } catch (e) {}
-        showDownloads(res.data);
-        try { gtag('event', 'gift_open', {event_label: 'russia'}); } catch (e) {}
+        showUnlocked(res.data);
+        try { gtag('event', 'gift_open', {event_label: 'russia-v2'}); } catch (e) {}
         return;
       }
       if (res.status === 429) {
-        showError('Слишком много попыток. Подождите 15 минут и попробуйте снова. · Too many tries. Wait 15 minutes and try again.');
+        showError('Слишком много попыток. Подождите 15 минут и попробуйте снова.');
         return;
       }
       if (res.status === 401) {
-        showError('Неверный пароль. Проверьте буквы и попробуйте ещё раз. · Wrong password. Check the spelling and try again.');
+        showError('Неверный пароль. Проверьте буквы и попробуйте ещё раз.');
         input.focus();
         input.select();
         return;
       }
-      showError('Не удалось подключиться. Попробуйте ещё раз через минуту. · Could not connect. Try again in a moment.');
+      showError('Не удалось подключиться к серверу. Попробуйте ещё раз через минуту.');
     }).catch(function() {
       btn.disabled = false;
-      btn.innerHTML = defaultBtnHtml;
-      showError('Не удалось подключиться. Попробуйте ещё раз через минуту. · Could not connect. Try again in a moment.');
+      btn.textContent = defaultBtnText;
+      showError('Не удалось подключиться к серверу. Попробуйте ещё раз через минуту.');
     });
-  });
-
-  pdfLink.addEventListener('click', function(){
-    try { gtag('event', 'gift_download', {event_label: 'russia-pdf'}); } catch (e) {}
-  });
-  epubLink.addEventListener('click', function(){
-    try { gtag('event', 'gift_download', {event_label: 'russia-epub'}); } catch (e) {}
   });
 })();
 </script>
