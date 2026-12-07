@@ -17,6 +17,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
 main { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
 .narrow { max-width: 760px; }
+.sheet h2 { margin-top: 28px; } .sheet li { margin: 6px 0; }
 h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.01em; }
 h2 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 12px; }
 h3 { font-size: 1.15rem; margin: 0 0 6px; }
@@ -34,7 +35,7 @@ p { margin: 0 0 14px; }
 .btn.ghost:hover { background: var(--soft); }
 .trust { font-size: 0.95rem; color: var(--muted); margin-top: 16px; }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #dce5e2; border: 1px solid var(--line); }
-.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video img, .video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .video button { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; cursor: pointer; }
 .video .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(11,116,105,.92); }
 .video .play::after { content: ""; position: absolute; left: 30px; top: 22px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #fff; }
@@ -85,10 +86,25 @@ html { scroll-behavior: smooth; }
 </head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="/projects/anatomy-sandbox/schools/">Anatomy Sandbox for schools</a><a href="/projects/anatomy-sandbox/">Try it now</a></div></header>
-<main class="narrow">
-<h1>Privacy</h1>
-<p>This page will hold our one-page data-flow statement: what the app collects, where it's hosted, who processes it and how long logs are kept.</p>
-<p>Ready by October 25. Questions before then go to <a href="mailto:elvin@elvinpeters.com">elvin@elvinpeters.com</a>.</p>
+<main class="narrow sheet">
+<h1>Privacy: what Anatomy Sandbox collects and where it goes</h1>
+<p>Students have no account and type nothing in. The app never asks a student for a name or an email. This page lists every place data goes, for your IT or privacy team. Last checked on December 4, 2026.</p>
+<h2>What a student&#x27;s browser loads</h2>
+<ul class="plain"><li>The page comes from elvinpeters.com, which is hosted by GitHub Pages. GitHub is a United States company. It receives the visitor&#x27;s IP address.</li><li>The 3D model files come from api.elvinpeters.com, our own server in Helsinki, Finland, rented from Hetzner. That server uses the visitor&#x27;s IP address to answer each request and never writes it to disk.</li><li>The app contacts no other company. It has no analytics, no ad trackers, and no fonts or code from other networks. The one exception to know about is cookies from another part of the same domain, described next.</li></ul>
+<h2>Cookies</h2>
+<ul class="plain"><li>The app sets no cookies.</li><li>The app is on the same domain, elvinpeters.com, as a book store. Some store pages set advertising cookies from Google Analytics, Google Ads and Meta. If a student has visited those pages in the same browser, the browser sends those cookies to GitHub with any request to elvinpeters.com. The app does not read them or use them.</li></ul>
+<h2>What stays on the student&#x27;s computer</h2>
+<ul class="plain"><li>Settings, like which layers are on, and quiz scores are saved in the browser on that computer. They are never sent to us.</li><li>On a shared computer, the next student sees the same settings and scores. They hold no name.</li></ul>
+<h2>Campus links</h2>
+<ul class="plain"><li>Each campus has one link. Each time it is opened, our server adds one to that campus&#x27;s count for the day. The count holds the campus and the date. It holds no name, no IP address and nothing about the device.</li><li>A campus link hides reproductive anatomy until a teacher shows it with a PIN. The PIN is stored as a one-way hash and checked on our server.</li><li>When a campus link is opened, the server keeps the visitor&#x27;s IP address in memory for the day, to count requests and slow abuse. It is never written to disk.</li></ul>
+<h2>Server logs</h2>
+<p>Our web server logs requests for some other sites it hosts. It writes no log entry for the model files or the campus links. On December 4, 2026 we searched 7 days of that log and found no entries for the model files or the campus links.</p>
+<h2>What we hold about the teacher who signs up</h2>
+<ul class="plain"><li>The teacher&#x27;s name, work email and school, the date, and whether they agreed to the pilot terms and to an email about renewal.</li><li>It is stored on our server in Helsinki. We use it to send the campus link, the two check-in emails in month 3 and month 5 of the pilot, and the renewal email if they agreed to one.</li><li>Emails are sent through Resend, an email delivery company that processes data in the United States.</li><li>To have it deleted, write to <a href="mailto:elvin@elvinpeters.com">elvin@elvinpeters.com</a>. We have not set a fixed period for keeping it otherwise.</li></ul>
+<h2>What we have not done</h2>
+<ul class="plain"><li>No outside firm has audited our security or privacy.</li><li>Nothing is hosted in Canada. The page is on GitHub Pages and our server is in Finland.</li><li>If your school needs a data agreement, write to us and we&#x27;ll work from yours.</li></ul>
+<h2>Who is responsible</h2>
+<p>1000338311 Ontario Inc., Toronto. Write to <a href="mailto:elvin@elvinpeters.com">elvin@elvinpeters.com</a>.</p>
 </main>
 <footer class="foot"><div class="in">
 <nav aria-label="Schools pages"><a href="/projects/anatomy-sandbox/schools/it-setup/">IT setup</a><a href="/projects/anatomy-sandbox/schools/privacy/">Privacy</a><a href="/projects/anatomy-sandbox/schools/accessibility/">Accessibility</a><a href="/projects/anatomy-sandbox/schools/credits/">Credits</a><a href="mailto:elvin@elvinpeters.com">Contact (elvin@elvinpeters.com)</a></nav>

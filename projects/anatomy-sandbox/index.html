@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="anatomy-data" content="https://api.elvinpeters.com/anatomy-sandbox/"><meta name="anatomy-campus" content="https://api.elvinpeters.com/anatomy-campus/"><meta name="robots" content="noindex"><meta name="description" content="A 3D human from the Z-Anatomy atlas: skin, fat, fascia, muscles and bones you can peel back, pose, walk and put through exercise reps."><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif;background:#fafaf9}img{max-width:100%}[hidden]{display:none!important}</style><meta name="anatomy-data-v" content="data/exercises.bin=0b6238d5c4 data/info.bin=e750e6ab2c data/parts.json=eae380addd data/rig.json=402a5fb90c models/attachments.bin=780370bccd models/attachments.skin=fa7700f6b8 models/bones.bin=53ff782a45 models/fascia.bin=24a1c38ffc models/fascia.skin=82e45a3dbb models/fat.bin=15f0f96256 models/fat.fat=290fe316bb models/fat.fem=54152884da models/fat.skin=0b124b2916 models/joints.bin=c995017a20 models/joints.skin=54f4c3b3af models/lymph.bin=67b1441db4 models/lymph.skin=4b8e221304 models/muscles.bin=c76ce26b8d models/muscles.skin=9e8b31e6b1 models/nerves.bin=b438bf9c95 models/nerves.skin=73f903d271 models/organs.bin=5b3568896a models/organs.skin=347e62f49f models/skin.bin=7a64c5772e models/skin.fat=cc11a744c2 models/skin.fem=68de551914 models/skin.skin=d93f5dc39b models/vessels.bin=d77076a157 models/vessels.skin=8e33263589"><!-- pwa #421 --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b7469"><link rel="apple-touch-icon" href="icon-192.png"><script src="pwa.js" defer></script></head><body><title>Anatomy Sandbox</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="anatomy-data" content="https://api.elvinpeters.com/anatomy-sandbox/"><meta name="anatomy-campus" content="https://api.elvinpeters.com/anatomy-campus/"><meta name="robots" content="noindex"><meta name="description" content="A 3D human from the Z-Anatomy atlas: skin, fat, fascia, muscles and bones you can peel back, pose, walk and put through exercise reps."><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif;background:#fafaf9}img{max-width:100%}[hidden]{display:none!important}</style><meta name="anatomy-data-v" content="data/exercises.bin=c65ac7ad09 data/info.bin=e750e6ab2c data/parts.json=eae380addd data/rig.json=402a5fb90c models/attachments.bin=780370bccd models/attachments.skin=fa7700f6b8 models/bones.bin=53ff782a45 models/fascia.bin=24a1c38ffc models/fascia.skin=82e45a3dbb models/fat.bin=15f0f96256 models/fat.fat=290fe316bb models/fat.fem=54152884da models/fat.skin=0b124b2916 models/joints.bin=c995017a20 models/joints.skin=54f4c3b3af models/lymph.bin=67b1441db4 models/lymph.skin=4b8e221304 models/muscles.bin=c76ce26b8d models/muscles.skin=9e8b31e6b1 models/nerves.bin=b438bf9c95 models/nerves.skin=73f903d271 models/organs.bin=5b3568896a models/organs.skin=347e62f49f models/skin.bin=7a64c5772e models/skin.fat=cc11a744c2 models/skin.fem=68de551914 models/skin.skin=d93f5dc39b models/vessels.bin=d77076a157 models/vessels.skin=8e33263589"><!-- pwa #421 --><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b7469"><link rel="apple-touch-icon" href="icon-192.png"><script src="pwa.js" defer></script></head><body><title>Anatomy Sandbox</title>
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
 :root {
@@ -51,6 +51,7 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+#stage:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }  /* keyboard focus on the 3D view must show (accessibility sheet, 2026-12-04) */
 
 .eyebrow, h2 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .data { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 12px; }
@@ -103,8 +104,10 @@ input[type="range"] { accent-color: var(--accent); width: 100%; margin: 0; }
 .legend .row { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
 .legend .row .sw { width: 12px; height: 12px; border-radius: 3px; }
 .legend .row .n { color: var(--muted); }
+.face-row { display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; font-size: 13px; }
 .legend .ramp { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--shorter), #b7a29c 50%, var(--longer)); }
 .legend .ramp-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.legend .ramp-labels .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 4px; vertical-align: baseline; }
 .legend p { margin: 0; color: var(--muted); }
 .cut-row { display: flex; gap: 8px; align-items: center; }
 .chip-btn, .actions button, .dock button { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 500; white-space: nowrap; }
@@ -162,12 +165,13 @@ input[type="range"] { accent-color: var(--accent); width: 100%; margin: 0; }
 .card-ex .ex-item { padding: 5px 8px; }
 .card-ex .links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
 .ex-glink { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); text-decoration: underline dotted; text-underline-offset: 3px; }
-#exRep[aria-pressed="true"], #exOnly[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+#exRep[aria-pressed="true"], #exOnly[aria-pressed="true"], #exStretch[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 .dock { position: fixed; z-index: 4; left: 50%; transform: translateX(-50%); bottom: calc(14px + var(--bottom)); max-width: calc(100% - 32px); box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow-x: auto; }
 .dock-group { display: flex; align-items: center; gap: 6px; }
 .dock .sep { width: 1px; align-self: stretch; background: var(--line); margin: 2px 2px; }
 .dock .hint { font-size: 12px; color: var(--muted); white-space: nowrap; padding: 0 6px; }
+@media (max-width: 1500px) { .dock .hint { display: none; } }
 .my-poses { display: contents; }
 .dock button.del { padding: 6px 7px; margin-left: -4px; color: var(--muted); }
 .dock button.del[data-armed] { color: var(--shorter); border-color: var(--shorter); }
@@ -208,6 +212,31 @@ input[type="range"] { accent-color: var(--accent); width: 100%; margin: 0; }
 .class-pop button:disabled { opacity: 0.5; cursor: default; }
 .class-pop .err { color: var(--shorter); min-height: 1em; }
 /* guided tour (#430): a Next/Back panel over the school walkthrough stops; bottom left on desktop, under the header on a phone */
+.quiz-hud { position: fixed; z-index: 5; right: 16px; top: calc(12px + var(--top, 0px)); width: min(380px, calc(100% - 32px)); box-sizing: border-box; padding: 12px 16px; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.quiz-hud[hidden], .quiz-hud [hidden] { display: none; }
+.quiz-meta { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-data); font-size: 12px; color: var(--muted); }
+.quiz-ask { margin: 6px 0 2px; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.quiz-sub { margin: 0 0 8px; min-height: 18px; font-size: 13px; color: var(--muted); }
+.quiz-stars { margin: 0 0 4px; font-size: 22px; letter-spacing: 2px; color: var(--accent); }
+.quiz-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+.quiz-hud button, #quizList button { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 7px 13px; font-size: 13px; font-weight: 500; }
+.quiz-hud button.go { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.quiz-hud button[disabled] { opacity: 0.45; text-decoration: line-through; cursor: default; }
+.quiz-key { display: inline-block; min-width: 16px; margin-right: 2px; font-family: var(--font-data); font-size: 11px; color: var(--muted); }
+.quiz-intro { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.quiz-group { margin: 14px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.quiz-set { padding: 8px 0; border-top: 1px solid var(--line); }
+.quiz-set-name { font-size: 14px; font-weight: 500; }
+.quiz-set .quiz-row { justify-content: flex-start; }
+body.quizzing .search, body.quizzing .modes, body.quizzing .sexes, body.quizzing #exToggle, body.quizzing .card, body.quizzing .start, body.quizzing .tour { display: none !important; }
+@media print { body.quizzing > *:not(.quiz-hud) { display: none !important; } body.quizzing .quiz-hud { position: static; box-shadow: none; border: 0; width: auto; } body.quizzing .quiz-hud button { display: none; } }
+.start { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); top: calc(84px + var(--top, 0px)); max-width: calc(100% - 32px); box-sizing: border-box; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.start[hidden] { display: none; }
+.start .eyebrow { margin: 0; }
+.start-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.start button { border: 1px solid var(--line); background: var(--raised); border-radius: 8px; padding: 8px 14px; font-size: 14px; font-weight: 500; }
+.start button.go { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+@media (max-width: 760px) { .start, .quiz-hud { top: auto; bottom: calc(76px + var(--bottom, 0px)); } .quiz-hud { left: 16px; right: 16px; width: auto; padding: 8px 12px; } .quiz-ask { font-size: 17px; margin-top: 2px; } .quiz-sub { margin-bottom: 4px; } }  /* phone: after the base rules, or their top wins and the card stretches */
 .tour { left: 16px; bottom: calc(84px + var(--bottom)); width: 286px; box-sizing: border-box; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
 body.touring .panel { bottom: calc(96px + var(--tour-h, 150px) + var(--bottom)); }
 .tour-head { display: flex; align-items: center; gap: 8px; }
@@ -291,6 +320,7 @@ body.touring .panel { bottom: calc(96px + var(--tour-h, 150px) + var(--bottom));
   <div class="seg" role="tablist" aria-label="Panel">
     <button role="tab" id="tab-body" data-tab="body" aria-selected="true" aria-controls="bodyTab">Body</button>
     <button role="tab" id="tab-ex" data-tab="ex" aria-selected="false" aria-controls="exTab">Exercises</button>
+    <button role="tab" id="tab-quiz" data-tab="quiz" aria-selected="false" aria-controls="quizTab">Quiz</button>
   </div>
   <div id="exTab" class="tab-body" role="tabpanel" aria-labelledby="tab-ex" hidden>
     <section id="exBrowse">
@@ -314,10 +344,18 @@ body.touring .panel { bottom: calc(96px + var(--tour-h, 150px) + var(--bottom));
         <button id="exRep" aria-pressed="false" hidden>Play rep</button>
         <button id="exFocus">Focus muscles</button>
         <button id="exOnly" aria-pressed="false" title="Hide every other muscle, so deep main muscles show">Main only</button>
+        <button id="exStretch" aria-pressed="false" title="Colour this exercise's muscles by length: red shorter, blue longer">Show stretch</button>
         <button id="exClear" class="close">Clear</button>
       </div>
       <p class="ex-note" id="exRepNote" hidden></p>
       <ol class="ex-steps desc" id="exSteps"></ol>
+    </section>
+  </div>
+  <div id="quizTab" class="tab-body" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <section>
+      <h2>Quiz</h2>
+      <p class="quiz-intro">Pick a set. Your score stays on this computer.</p>
+      <div id="quizList"></div>
     </section>
   </div>
   <div id="bodyTab" class="tab-body" role="tabpanel" aria-labelledby="tab-body">
@@ -329,6 +367,7 @@ body.touring .panel { bottom: calc(96px + var(--tour-h, 150px) + var(--bottom));
       <input type="range" id="fatAmt" min="0" max="1" step="0.01" value="0">
       <span class="meta data" id="fatVal">as scanned</span>
     </div>
+    <label class="face-row"><input type="checkbox" id="faceCover" checked> Skin on the face</label>
     <div class="fat-row" id="mouthRow">
       <label for="mouthAmt">Mouth open</label>
       <input type="range" id="mouthAmt" min="0" max="35" step="1" value="0">
@@ -426,6 +465,10 @@ body.touring .panel { bottom: calc(96px + var(--tour-h, 150px) + var(--bottom));
     <span id="myPoses" class="my-poses"></span>
     <button id="savePose" title="Keep this pose in the dock">Save pose</button>
     <form id="saveForm" class="save-form" hidden><input id="poseName" type="text" maxlength="24" aria-label="Pose name" autocomplete="off" spellcheck="false"><button type="submit">Save</button><button type="button" id="saveCancel">Cancel</button></form>
+    <span class="sep"></span>
+    <button data-view="front">Front</button>
+    <button data-view="left">Left</button>
+    <button data-view="back">Back</button>
     <span class="hint">Drag a hand or foot, or click a part and turn its rings</span>
   </div>
   <div class="dock-group" data-for="walk" hidden>
@@ -443,6 +486,31 @@ body.touring .panel { bottom: calc(96px + var(--tour-h, 150px) + var(--bottom));
     <text id="cA" class="front">A</text><text id="cP">P</text><text id="cL">L</text><text id="cR">R</text>
   </svg>
 </div>
+
+<aside id="quizHud" class="quiz-hud" hidden aria-label="Quiz">
+  <div class="quiz-meta"><span id="quizN"></span><span id="quizScore"></span><span id="quizTime"></span></div>
+  <div id="quizPlay">
+    <p class="quiz-ask" id="quizAsk" aria-live="polite"></p>
+    <p class="quiz-sub" id="quizSub" aria-live="polite"></p>
+    <div class="quiz-row" id="quizChoices" hidden></div>
+    <div class="quiz-row"><button id="quizSkip">Skip</button><button id="quizEnd">End quiz</button></div>
+  </div>
+  <div id="quizResult" hidden>
+    <p class="quiz-ask" id="quizResTitle"></p>
+    <p class="quiz-stars" id="quizStars"></p>
+    <p class="quiz-sub" id="quizResSub"></p>
+    <div class="quiz-row"><button id="quizAgain" class="go">Play again</button><button id="quizOther">Choose another</button><button id="quizPrint">Print</button></div>
+  </div>
+</aside>
+
+<aside id="start" class="start" hidden aria-label="Where to start">
+  <p class="eyebrow">New here?</p>
+  <div class="start-row">
+    <button id="startSquat" class="go">Play a squat</button>
+    <button id="startTour">Take a guided tour</button>
+    <button id="startOwn">Explore on my own</button>
+  </div>
+</aside>
 
 <aside id="tour" class="tour" hidden aria-label="Guided tour">
   <div class="tour-head"><p class="eyebrow" id="tourName"></p><button id="tourX" class="tour-x" aria-label="Close the tour" title="Close the tour">×</button></div>
@@ -710,7 +778,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readTheme)
 new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // ---------- app state ----------
-const state = { mode: 'explore', colorMode: 'natural', cut: 'off', cutPos: 0.5, cutFlip: false, xray: false, fat: 0, sex: 'm', mouth: 0 };
+const state = { mode: 'explore', colorMode: 'natural', cut: 'off', cutPos: 0.5, cutFlip: false, xray: false, fat: 0, sex: 'm', mouth: 0, face: true };
 // Outside-in list order, and the see-through membranes: opacity to start with, rim (edges glint, faces stay clear), draw order
 const LAYER_ORDER = ['skin', 'fat', 'fascia', 'muscles', 'bones', 'joints', 'attachments', 'vessels', 'nerves', 'organs', 'lymph'];
 const MEMBRANE = { skin: { opacity: 0.6, rim: 0.5, order: 3 }, fat: { opacity: 0.5, rim: 0.45, order: 2 }, fascia: { opacity: 0.5, rim: 0.8, order: 1 } };
@@ -896,22 +964,47 @@ function writePart(p) {
   const L = p.layer, d = L.texData, o = p.index * 4;
   let rgb;
   if (state.colorMode === 'action') rgb = actionColor(p);
-  else if (state.colorMode === 'heat' && p.l === 'muscles') rgb = p.heat ? heatColor(p.strain || 0) : HEAT_NONE;
+  else if (state.colorMode === 'heat' && p.l === 'muscles') rgb = p.heat && (!exCurrent || exRole.has(p)) ? heatColor(p.strain || 0) : HEAT_NONE;  // with an exercise open, only its muscles
   else if (state.colorMode === 'exercise' && p.l === 'muscles') rgb = EX_RGB[exRole.get(p) || 0];
   else rgb = naturalColor(p);
-  const off = L.hidden.has(p.index) || !!(p.cp && layerByKey[p.cp]?.visible)  // a copy hides while its home layer shows
+  const qt = quizTint.get(p); if (qt) rgb = qt;  // quiz: right, wrong or "here it is"
+  const off = quizOff.has(p) || (L.faceOnly && !isFacePart(p)) || L.hidden.has(p.index) || !!(p.cp && layerByKey[p.cp]?.visible)  // a copy hides while its home layer shows
     || sexOff(p)  // male-only or female-only part, other body chosen (or a locked classroom)
     || (exOnly && state.colorMode === 'exercise' && p.l === 'muscles' && exRole.get(p) !== 2);  // "Main only": peel the rest away
   d[o] = rgb[0]; d[o + 1] = rgb[1]; d[o + 2] = rgb[2]; d[o + 3] = off ? 0 : 255;
 }
 function recolorLayer(L) { for (const p of L.parts) writePart(p); L.tex.needsUpdate = true; }
 function recolorAll() { LAYERS.forEach(recolorLayer); requestRender(); renderLegend(); }
+// ---------- face cover: with muscles on and Skin off, the head keeps its skin ----------
+// Bare eyeballs, teeth and nose cartilage are what a first-time visitor sees first, and they read as a horror mask.
+// The Skin switch still shows the whole skin as before; "Skin on the face" in the Body tab turns the cover off.
+const isFacePart = (p) => { const n = rig.segments[segOfPart(p)].name; return n === 'head' || n === 'jaw'; };
+const faceWanted = () => state.face && !!layerByKey.muscles?.visible && !layerByKey.skin?.visible && !quiz.active && !quiz.result;
+let faceBusy = false;
+async function syncFace() {
+  const S = layerByKey.skin;
+  if (!S || faceBusy) return;
+  if (faceWanted() && !S.loaded) {
+    faceBusy = true;
+    try { await loadLayer(S); } catch (err) { console.error(err); } finally { faceBusy = false; }
+  }
+  if (!S.loaded) return;
+  const on = faceWanted();
+  if (S.faceOnly === on && S.mesh.visible === (S.visible || on)) return;
+  S.faceOnly = on;
+  S.mesh.visible = S.visible || on;
+  applyOpacity(S);
+  recolorLayer(S);
+  if (!on && selected && selected.layer === S && !S.visible) select(null);
+  requestRender();
+}
 function applyOpacity(L) {
   if (!L.material) return;
-  const t = L.opacity < 0.999;
+  const o = L.faceOnly ? 1 : L.opacity;  // the face cover is solid: a see-through face shows the eyeballs behind it
+  const t = o < 0.999;
   L.material.transparent = t;
   L.material.depthWrite = !t;
-  L.material.opacity = L.opacity;
+  L.material.opacity = o;
   L.material.needsUpdate = true;
   requestRender();
 }
@@ -1098,6 +1191,7 @@ async function setLayerVisible(L, on, opts = {}) {
   if (!on && selected && selected.layer === L) select(null);
   renderLayerList(); renderLegend(); requestRender();
   saveLayers();
+  syncFace();
 }
 function saveLayers() { store.set('layers2', LAYERS.filter((l) => l.visible && !l.auto).map((l) => l.key)); }
 
@@ -1114,7 +1208,7 @@ function renderLayerList() {
     li.innerHTML = `<input type="checkbox" class="toggle" id="${id}" ${L.want ? 'checked' : ''} aria-label="Show ${L.label}">
 <span class="sw" style="background: rgb(${sw.join(',')})"></span>
 <label for="${id}">${L.label}</label>
-<span class="meta data">${L.loaded ? L.parts.filter((p) => p.sx !== 'c' && !(campus.locked && p.sx)).length.toLocaleString() : mb(L.bytes) + ' MB'}</span>`;
+<span class="meta data">${L.loaded ? L.parts.filter((p) => p.sx !== 'c' && !(campus.locked && p.sx)).length.toLocaleString() : ''}</span>`;
     li.querySelector('input').addEventListener('change', (e) => setLayerVisible(L, e.target.checked));
     if (L.progress != null) {
       const pr = document.createElement('progress');
@@ -1143,8 +1237,8 @@ function renderLegend() {
     el.innerHTML = row(2, 'Main', exCurrent.prim) + row(1, 'Also', exCurrent.sec)
       + `<p>${esc(exCurrent.name)}. Muscle groups from free-exercise-db, mapped onto the atlas. They show what the exercise trains, not how hard each muscle works.</p>`;
   } else if (state.colorMode === 'heat') {
-    el.innerHTML = `<div class="ramp" aria-hidden="true"></div><div class="ramp-labels"><span>Shorter</span><span>As standing</span><span>Longer</span></div>
-<p>Each muscle's length compared with standing, measured along the joints it crosses. Pose or walk to see it change. This shows stretch, not effort: a muscle can work hard while it lengthens, like your thighs when you lower into a squat.</p>`;
+    el.innerHTML = `<div class="ramp" aria-hidden="true"></div><div class="ramp-labels"><span><i class="dot" style="background:var(--shorter)"></i>Shorter</span><span>As standing</span><span>Longer<i class="dot" style="background:var(--longer)"></i></span></div>
+${exCurrent ? `<p>Only the muscles of ${esc(exCurrent.name)} are coloured.</p>` : ''}<p>Each muscle's length compared with standing, measured along the joints it crosses. Pose or walk to see it change. This shows stretch, not effort: a muscle can work hard while it lengthens, like your thighs when you lower into a squat.</p>`;
   } else {
     const rows = [['Muscle', '#a8392f'], ['Tendon', '#e6dcc6'], ['Bursa', '#79bfd0'], ['Bone', '#e6dbc4'], ['Cartilage', '#b8d2da'], ['Ligament', '#d9d0b8']];
     if (layerByKey.fascia?.visible) rows.splice(1, 0, ['Fascia', '#eee9e0']);
@@ -1159,6 +1253,7 @@ function setColorMode(m, opts = {}) {
   if (m === 'exercise' && !exCurrent) m = 'natural';
   state.colorMode = m;
   $$('#colorMode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === m)));
+  $('#exStretch').setAttribute('aria-pressed', String(m === 'heat'));
   if (m === 'heat') { poseDirty = true; if (state.mode === 'explore') toast('Switch to Pose or Walk to see muscles stretch and shorten.'); }
   recolorAll();
   if (opts.save !== false) store.set('color', m);
@@ -1203,8 +1298,8 @@ function pickRender(clientX, clientY, r) {  // draws the pick ids of the (2r+1)-
   const s = 2 * r + 1;
   if (pickRT.width !== s) { pickRT.setSize(s, s); pickPx = new Uint8Array(s * s * 4); }
   const saved = loaded.map((L) => [L, L.mesh.material, L.mesh.visible]);
-  for (const L of loaded) { L.mesh.material = L.pickMaterial; L.mesh.visible = L.visible && L.opacity >= 0.5; }
-  const extras = [floor, tcHelper];
+  for (const L of loaded) { L.mesh.material = L.pickMaterial; L.mesh.visible = L.faceOnly || (L.visible && L.opacity >= 0.5); }
+  const extras = [floor, tcHelper, benchProps?.g].filter(Boolean);
   const vis = extras.map((o) => o.visible);
   extras.forEach((o) => { o.visible = false; });
   updateClipWorld();
@@ -1426,6 +1521,10 @@ const POSES = {
   pushupLow: sym(sym(sym({ pelvis: [84.8, 0, 0], neck: [-18, 0, 0] }, 'upperarm', 13.5, 11.25, 13.9), 'forearm', -111, 0, 0), 'foot', 30, 0, 0),
   reach: sym(sym(sym({ lumbar: [-5, 0, 0], thorax: [-8, 0, 0], neck: [-15, 0, 0] }, 'upperarm', -168, 0, 8), 'forearm', -4, 0, 0), 'foot', 28, 0, 0),
   sit: sym(sym(sym(sym({ pelvis: [-4, 0, 0] }, 'thigh', -88, 0, 5), 'shank', 90, 0, 0), 'upperarm', -18, 0, 4), 'forearm', -62, 0, 0),
+  // bench press: on the back, feet flat on the floor, the bar at arm's length and then at the chest. The hands are pinned
+  // (REPS), so the bar travels a straight line between the two and the elbows follow by the two-bone IK.
+  bench: sym(sym(sym({ pelvis: [-90, 0, 0] }, 'thigh', -5, 0, 18), 'shank', 95, 0, 0), 'upperarm', -90, 0, 8),
+  benchLow: sym(sym(sym(sym({ pelvis: [-90, 0, 0] }, 'thigh', -5, 0, 18), 'shank', 95, 0, 0), 'upperarm', 20, 0, 65), 'forearm', -95, 0, 0),
 };
 let poseTween = null;
 const quatsOf = (name) => bones.map((b, i) => {
@@ -1476,7 +1575,8 @@ function solveLimb(end, target, endQ) {  // endQ: the world rotation the hand or
 // ---------- reps: start pose -> this pose -> back, looping, with the stretch colours live ----------
 // feet are always pinned; the third entry adds hands that stay planted too
 const REPS = { squat: ['stand', 'squat'], deadlift: ['stand', 'deadlift'], lunge: ['lungeTop', 'lunge'],
-  pushup: ['pushup', 'pushupLow', ['hand_l', 'hand_r']], reach: ['stand', 'reach'], sit: ['sit', 'stand'], tpose: ['stand', 'tpose'] };
+  pushup: ['pushup', 'pushupLow', ['hand_l', 'hand_r']], reach: ['stand', 'reach'], sit: ['sit', 'stand'], tpose: ['stand', 'tpose'],
+  bench: ['bench', 'benchLow', ['hand_l', 'hand_r']] };
 const REP_T = { down: 1.3, hold: 0.35, up: 1.3, rest: 0.45 };
 let rep = null, lastPreset = 'stand', poseEdited = false;
 function repStart() {
@@ -1541,6 +1641,51 @@ function stepRep(dt) {
   poseChanged();
 }
 $('#rep').addEventListener('click', () => toggleRep());
+
+// ---------- props: a plain bench and bar for the bench press, drawn only while the body lies in that pose ----------
+let benchProps = null;
+const propV = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+function buildBenchProps() {
+  const steel = new THREE.MeshStandardMaterial({ color: '#9aa3a7', roughness: 0.45, metalness: 0.6 });
+  const dark = new THREE.MeshStandardMaterial({ color: '#2f383c', roughness: 0.85, metalness: 0 });
+  const g = new THREE.Group(), bench = new THREE.Group(), bar = new THREE.Group();
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.06, 1), dark);
+  const legs = [-0.4, 0.4].map((z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1, 0.05), steel); m.position.z = z; bench.add(m); return m; });
+  bench.add(pad);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.7, 16), steel);
+  rod.rotation.z = Math.PI / 2;
+  bar.add(rod);
+  for (const x of [-0.72, 0.72]) { const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.04, 32), dark); pl.rotation.z = Math.PI / 2; pl.position.x = x; bar.add(pl); }
+  g.add(bench, bar);
+  g.visible = false;
+  scene.add(g);
+  return { g, bench, bar, pad, legs };
+}
+function syncProps() {  // from draw(), after the skin matrices are current
+  const want = lastPreset === 'bench' && !poseEdited && state.mode !== 'walk';
+  if (!want && !benchProps?.g.visible) return;
+  const [pel, head, hl, hr, el, er] = propV;
+  if (want) {
+    bones[segIndex.pelvis].getWorldPosition(pel); bones[segIndex.head].getWorldPosition(head);
+  }
+  const lying = want && Math.abs(head.y - pel.y) < 0.12 && pel.y > 0.2;  // not while the body is still tipping back from standing
+  if (!lying) { if (benchProps) benchProps.g.visible = false; return; }
+  if (!benchProps) benchProps = buildBenchProps();
+  const { g, bench, bar, pad, legs } = benchProps;
+  g.visible = true;
+  // the bench runs under the back, from past the hips to past the head; its top sits just under the back
+  const top = pel.y - 0.115, len = Math.hypot(head.x - pel.x, head.z - pel.z) + 0.42;
+  bench.position.set((pel.x + head.x) / 2, 0, (pel.z + head.z) / 2);
+  bench.rotation.y = Math.atan2(head.x - pel.x, head.z - pel.z);
+  pad.position.y = top - 0.03; pad.scale.z = len;
+  legs.forEach((m, i) => { m.scale.y = top - 0.06; m.position.y = (top - 0.06) / 2; m.position.z = (i ? 1 : -1) * (len / 2 - 0.08); });
+  // the bar lies across the palms: through both hands, a palm's width past the wrists along the forearms
+  bones[segIndex.hand_l].getWorldPosition(hl); bones[segIndex.hand_r].getWorldPosition(hr);
+  bones[segIndex.forearm_l].getWorldPosition(el); bones[segIndex.forearm_r].getWorldPosition(er);
+  const out = el.subVectors(hl, el).normalize().add(er.subVectors(hr, er).normalize()).normalize();
+  bar.position.addVectors(hl, hr).multiplyScalar(0.5).addScaledVector(out, 0.075);
+  bar.quaternion.setFromUnitVectors(er.set(1, 0, 0), pel.subVectors(hl, hr).normalize());
+}
 
 // ---------- saved poses: kept in this browser, shown in the dock ----------
 let myPoses = [];
@@ -2110,7 +2255,8 @@ const EX_ALIAS = { quadriceps: 'quads legs', hamstrings: 'hams legs', glutes: 'b
   'middle back': 'rhomboids upper back', lats: 'back', abductors: 'outer thigh', adductors: 'inner thigh groin' };
 const EX_DEEP = new Set(['lower back']);  // main groups that sit under other muscles: "Main only" starts on
 const EX_BACK = new Set(['traps', 'triceps', 'lats', 'middle back', 'lower back', 'glutes', 'hamstrings', 'calves']);  // seen best from behind
-const EX_REP_NAME = { squat: 'squat', deadlift: 'deadlift', lunge: 'split squat', pushup: 'push-up', tpose: 'lateral raise' };
+const REP_VIEW = { squat: 'left', deadlift: 'left', lunge: 'left', pushup: 'left', tpose: 'front', bench: 'left' };  // the side that shows the movement
+const EX_REP_NAME = { squat: 'squat', deadlift: 'deadlift', lunge: 'split squat', pushup: 'push-up', tpose: 'lateral raise', bench: 'bench press' };
 const EX_PAGE = 60;
 let exData = null, exPromise = null, exAll = [], exShown = [], exLimit = EX_PAGE, exCurrent = null, exGroupParts = null, exColorBefore = 'natural';
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -2198,7 +2344,7 @@ async function openExercise(e, opts = {}) {
   setHash(`ex=${e.id}`);
   const L = layerByKey.muscles;
   if (!L.visible) await setLayerVisible(L, true, { auto: true });  // a returning visitor still opens on their own layers
-  if (exCurrent === e && opts.fly !== false) focusExercise(e);
+  if (exCurrent === e && opts.fly !== false && !rep) focusExercise(e);  // a rep already framed the whole body
 }
 function focusExercise(e) {
   const parts = e.prim.flatMap((g) => exGroups()[g]).filter((p) => p.center);
@@ -2264,7 +2410,7 @@ function playExerciseRep() {
   if (state.mode !== 'pose') setMode('pose');
   setPose(e.rep);
   toggleRep(true);
-  if (rep) toast('The rep keeps the exercise colours. Body tab › Colour › Stretch shows muscles lengthen and shorten.', 4200);
+  if (rep) { viewPreset(REP_VIEW[e.rep] || 'left'); if (state.colorMode !== 'heat') toast('Press Show stretch to see these muscles lengthen and shorten.', 4200); }
 }
 let exHash = '';
 function setHash(h) {  // #ex=<id>, plus &sex=f while the female body is chosen
@@ -2275,6 +2421,7 @@ function setHash(h) {  // #ex=<id>, plus &sex=f while the female body is chosen
 function setPanelTab(t) {
   $$('#panel [role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
   $('#bodyTab').hidden = t !== 'body'; $('#exTab').hidden = t !== 'ex';
+  $('#quizTab').hidden = t !== 'quiz'; if (t === 'quiz') renderQuizList();
   $('#exToggle').setAttribute('aria-pressed', String(t === 'ex'));
   if (t === 'ex') loadExercises();
 }
@@ -2356,6 +2503,8 @@ $('#cardEx').addEventListener('click', (ev) => {
 });
 $('#exMuscles').addEventListener('click', (ev) => { const g = ev.target.closest('.ex-glink'); if (g) showGroup(Number(g.dataset.g)); });
 $('#exOnly').addEventListener('click', () => { setExOnly(!exOnly); if (state.colorMode !== 'exercise') setColorMode('exercise'); });
+$('#faceCover').addEventListener('change', (e) => { state.face = e.target.checked; store.set('face', state.face); syncFace(); });
+$('#exStretch').addEventListener('click', () => { if (exCurrent) setColorMode(state.colorMode === 'heat' ? 'exercise' : 'heat', { save: false }); });
 
 // ---------- input on the stage ----------
 let down = null, lastHover = 0;
@@ -2368,6 +2517,7 @@ canvas.addEventListener('pointerup', (e) => {
   down = null;
   if (moved > 6 || !quick || onGizmo) return;
   const hit = pickAt(e.clientX, e.clientY);
+  if (quiz.active) { quizPick(hit); return; }  // quiz: the click is an answer, not a selection
   if (state.mode === 'walk' && !hit) {
     const p = floorPoint(e.clientX, e.clientY);
     if (p) { gait.target = p; gait.wander = false; $('#wander').setAttribute('aria-pressed', 'false'); }
@@ -2375,7 +2525,7 @@ canvas.addEventListener('pointerup', (e) => {
   }
   select(hit);
 });
-canvas.addEventListener('dblclick', (e) => { const hit = pickAt(e.clientX, e.clientY); if (hit) focusPart(hit); });
+canvas.addEventListener('dblclick', (e) => { if (quiz.active) return; const hit = pickAt(e.clientX, e.clientY); if (hit) focusPart(hit); });
 // wheel zoom (#401 demo notes): over a part, zoom to the cursor but stop short of the part instead of diving through the
 // body; over empty space, zoom on the orbit centre so the view doesn't slide sideways. Runs before OrbitControls' own
 // wheel listener (capture fires first on the target), one pick render per 60 ms at most.
@@ -2407,6 +2557,7 @@ canvas.addEventListener('pointermove', (e) => {
   lastHover = now;
   const hit = pickAt(e.clientX, e.clientY);
   setHover(hit);
+  if (quiz.hideNames) { $('#tip').hidden = true; return; }  // quiz: the name is the answer
   const tip = $('#tip');
   if (hit) { tip.textContent = hit.s ? `${hit.n} · ${sideWord(hit.s).toLowerCase()}` : hit.n; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.hidden = false; }
   else tip.hidden = true;
@@ -2415,6 +2566,11 @@ canvas.addEventListener('pointerleave', () => { setHover(null); $('#tip').hidden
 const WALK_KEYS = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift']);
 addEventListener('keydown', (e) => {
   if (e.target.matches && e.target.matches('input[type="search"], input[type="text"]')) return;
+  if (quiz.active || quiz.result) {  // quiz: no shortcuts that name or move things; 1 to 9 press a choice
+    if (e.key === 'Escape') stopQuiz();
+    else if (/^[1-9]$/.test(e.key) && !$('#quizChoices').hidden) { const b = $('#quizChoices').querySelectorAll('button')[+e.key - 1]; if (b && !b.disabled) b.click(); }
+    return;
+  }
   const k = e.key.toLowerCase();
   if (state.mode === 'walk' && WALK_KEYS.has(k)) { gait.keys.add(k); if (k !== 'shift') { gait.wander = false; $('#wander').setAttribute('aria-pressed', 'false'); } e.preventDefault(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -2530,6 +2686,7 @@ function draw() {
   if (Math.abs(near - camera.near) > near * 0.2) { camera.near = near; camera.updateProjectionMatrix(); }
   updateSkinMatrices();
   updateClipWorld();
+  syncProps();
   const pel = new THREE.Vector3(); bones[0].getWorldPosition(pel);
   const lf = new THREE.Vector3(), rf = new THREE.Vector3();
   worldOf(footPts[1], lf); worldOf(footPts[4], rf);
@@ -2591,6 +2748,7 @@ async function boot() {
   for (const L of first) { L.want = L.visible = L.mesh.visible = keep.includes(L.key); L.auto = L.visible && !!link.layers; }
   for (const k of keep) if (layerByKey[k] && !layerByKey[k].visible) setLayerVisible(layerByKey[k], true, { auto: !!link.layers });
   renderLayerList();
+  state.face = store.get('face', true) !== false; $('#faceCover').checked = state.face;
   state.fat = clamp(Number(store.get('fat', 0)) || 0, 0, 1);
   $('#fatAmt').value = String(state.fat);
   $('#mouthRow').hidden = segIndex.jaw == null;
@@ -2612,14 +2770,21 @@ async function boot() {
   }
   // A link followed on the open page (pasted into the same tab, or a lesson link) only changes the hash: no reload, so
   // the reads above never see it. setHash uses replaceState, which fires no hashchange, so this can't loop.
-  addEventListener('hashchange', () => {
+  addEventListener('hashchange', async () => {
+    const qz = readQuiz();
+    if (qz) { startQuiz(qz.set, qz.game, qz); return; }
+    if (quiz.active || quiz.result) await stopQuiz(true);  // any other link ends the quiz first
     const t = readTour();
     if (t) openTour(t.name, t.stop); else followLink(location.hash);
   });
   if (linked) await openLinkedExercise(linked);
   const t = readTour();
+  $('#start').hidden = !!(location.hash.length > 1 || store.get('started', false));
   if (t) openTour(t.name, t.stop);
   else await applyLink({ ...link, layers: null });  // layers already set above
+  const qz = readQuiz();
+  if (qz) await startQuiz(qz.set, qz.game, qz);
+  syncFace();
 }
 function followLink(hash) {  // one path for a followed link and a tour stop: #ex=, #sex=, then applyLink
   const lk = readLink(hash);  // before setSex rewrites the hash
@@ -2791,11 +2956,701 @@ $('#tourNext').addEventListener('click', () => {
   if (tour.i < TOURS[tour.name].stops.length - 1) goStop(tour.i + 1); else closeTour();
 });
 $('#tourX').addEventListener('click', closeTour);
+// first visit with no link: three ways in. Any choice, or any link, retires it for good on this browser.
+function closeStart() { $('#start').hidden = true; store.set('started', true); }
+$('#startSquat').addEventListener('click', async () => { closeStart(); await openLinkedExercise('Bodyweight_Squat'); if (exCurrent) playExerciseRep(); });
+$('#startTour').addEventListener('click', () => { closeStart(); openTour(''); });
+$('#startOwn').addEventListener('click', closeStart);
 $('#tourPick').addEventListener('click', (e) => { const b = e.target.closest('[data-tour]'); if (b) openTour(b.dataset.tour, 1); });
 addEventListener('resize', layoutTour);
 
 // console handle for poking at the sandbox: anatomySandbox.strain('Soleus muscle', 'r')
+// ===================== QUIZ (plan: Brain\03 Web and Apps\projects\muscle-viewer\QUIZ-MODE-PLAN.md) =====================
+// A game never touches the 3D code above. It only calls the host interface, QH.*, and returns a result per question.
+// Sections, one per owner: [QUIZ:SETS] the question data, [QUIZ:HOST] QH, [QUIZ:ENGINE], then one [QUIZ:GAME <id>] each.
+// Hooks into the app above are marked "quiz:" (writePart, the stage's pointer handlers, setPanelTab, boot, hashchange).
+
+// ---- [QUIZ:SETS] ----
+// An item is { n: '<atlas name>' }, or { ask: '<name shown>', rx: '<regex on atlas names>' } for a structure the atlas
+// splits into heads or parts. Left and right both count as right. `ask` defaults to the atlas name without
+// "muscle" ("Hip bone" stays "Hip bone"). tools/check_quiz.py fails the build when an item matches no part. A plain-word `ask`
+// ("thigh bone") needs a `src` beside it; without one, use the atlas name.
+const QUIZ_SETS = [
+  // ---------- Skeleton ----------
+  { id: 'major-bones', title: 'Major bones', group: 'Skeleton', layers: ['bones'], view: 'front', items: [
+    { n: 'Femur' }, { n: 'Tibia' }, { n: 'Fibula' }, { n: 'Patella' }, { n: 'Hip bone' }, { n: 'Sacrum' }, { n: 'Humerus' },
+    { n: 'Radius' }, { n: 'Ulna' }, { n: 'Clavicle' }, { n: 'Scapula' }, { n: 'Mandible' }, { n: 'Frontal bone' },
+    { n: 'Parietal bone' }, { n: 'Occipital bone' }, { n: 'Calcaneus' }, { n: 'Talus' },
+    { ask: 'Sternum', rx: '^(Body of sternum|Manubrium of sternum)$' }, { n: 'Atlas (C1)' }, { n: 'Axis (C2)' },
+  ] },
+  { id: 'skull', title: 'Bones of the skull', group: 'Skeleton', layers: ['bones'], view: 'front', items: [
+    { n: 'Frontal bone' }, { n: 'Parietal bone' }, { n: 'Occipital bone' }, { n: 'Temporal bone' }, { n: 'Sphenoid bone' },
+    { n: 'Zygomatic bone' }, { n: 'Maxilla' }, { n: 'Mandible' }, { n: 'Nasal bone' },
+  ] },
+  { id: 'spine-ribs', title: 'Spine and rib cage', group: 'Skeleton', layers: ['bones'], view: 'front', items: [
+    { n: 'Atlas (C1)' }, { n: 'Axis (C2)' }, { n: 'Vertebra C7' }, { n: 'Vertebra T1' }, { n: 'Vertebra T12' }, { n: 'Vertebra L1' },
+    { n: 'Vertebra L3' }, { n: 'Vertebra L5' }, { n: 'Sacrum' }, { n: 'Coccyx' }, { n: 'First rib' }, { n: 'Seventh rib' },
+    { n: 'Twelfth rib' }, { n: 'Manubrium of sternum' }, { n: 'Body of sternum' }, { n: 'Xiphoid process' },
+  ] },
+  { id: 'arm-hand', title: 'Arm and hand', group: 'Skeleton', layers: ['bones'], view: 'front', items: [
+    { n: 'Clavicle' }, { n: 'Scapula' }, { n: 'Humerus' }, { n: 'Radius' }, { n: 'Ulna' }, { n: 'Scaphoid bone' }, { n: 'Lunate bone' },
+    { n: 'Triquetrum bone' }, { n: 'Pisiform bone' }, { n: 'Trapezium bone' }, { n: 'Trapezoid bone' }, { n: 'Capitate bone' },
+    { n: 'Hamate bone' }, { n: 'First metacarpal bone' }, { n: 'Third metacarpal bone' }, { n: 'Fifth metacarpal bone' },
+  ] },
+  { id: 'leg-foot', title: 'Leg and foot', group: 'Skeleton', layers: ['bones'], view: 'front', items: [
+    { n: 'Hip bone' }, { n: 'Femur' }, { n: 'Patella' }, { n: 'Tibia' }, { n: 'Fibula' }, { n: 'Talus' }, { n: 'Calcaneus' },
+    { n: 'Navicular bone' }, { n: 'Cuboid bone' }, { n: 'Medial cuneiform bone' }, { n: 'Intermediate cuneiform bone' },
+    { n: 'Lateral cuneiform bone' }, { n: 'First metatarsal bone' }, { n: 'Fifth metatarsal bone' },
+  ] },
+  { id: 'every-bone', title: 'Every bone', group: 'Skeleton', layers: ['bones'], view: 'front', items: 'Atlas (C1)|Axis (C2)|Body of sternum|Calcaneus|Capitate bone|Clavicle|Coccyx|Cuboid bone|Distal phalanx of fifth finger of foot|Distal phalanx of fifth finger of hand|Distal phalanx of first finger of foot|Distal phalanx of first finger of hand|Distal phalanx of fourth finger of foot|Distal phalanx of fourth finger of hand|Distal phalanx of second finger of foot|Distal phalanx of second finger of hand|Distal phalanx of third finger of foot|Distal phalanx of third finger of hand|Eighth rib|Eleventh rib|Femur|Fibula|Fifth metacarpal bone|Fifth metatarsal bone|Fifth rib|First metacarpal bone|First metatarsal bone|First rib|Fourth metacarpal bone|Fourth metatarsal bone|Fourth rib|Frontal bone|Hamate bone|Hip bone|Humerus|Hyoid bone|Intermediate cuneiform bone|Lacrimal bone|Lateral cuneiform bone|Lunate bone|Mandible|Manubrium of sternum|Maxilla|Medial cuneiform bone|Middle phalanx of fifth finger of foot|Middle phalanx of fifth finger of hand|Middle phalanx of fourth finger of foot|Middle phalanx of fourth finger of hand|Middle phalanx of second finger of foot|Middle phalanx of second finger of hand|Middle phalanx of third finger of foot|Middle phalanx of third finger of hand|Nasal bone|Navicular bone|Ninth rib|Occipital bone|Palatine bone|Parietal bone|Patella|Pisiform bone|Proximal phalanx of fifth finger of foot|Proximal phalanx of fifth finger of hand|Proximal phalanx of first finger of foot|Proximal phalanx of first finger of hand|Proximal phalanx of fourth finger of foot|Proximal phalanx of fourth finger of hand|Proximal phalanx of second finger of foot|Proximal phalanx of second finger of hand|Proximal phalanx of third finger of foot|Proximal phalanx of third finger of hand|Radius|Sacrum|Scaphoid bone|Scapula|Second metacarpal bone|Second metatarsal bone|Second rib|Sesamoid bones of foot|Seventh rib|Sixth rib|Sphenoid bone|Talus|Temporal bone|Tenth rib|Third metacarpal bone|Third metatarsal bone|Third rib|Tibia|Trapezium bone|Trapezoid bone|Triquetrum bone|Twelfth rib|Ulna|Vertebra C3|Vertebra C4|Vertebra C5|Vertebra C6|Vertebra C7|Vertebra L1|Vertebra L2|Vertebra L3|Vertebra L4|Vertebra L5|Vertebra T1|Vertebra T10|Vertebra T11|Vertebra T12|Vertebra T2|Vertebra T3|Vertebra T4|Vertebra T5|Vertebra T6|Vertebra T7|Vertebra T8|Vertebra T9|Vomer|Xiphoid process|Zygomatic bone'.split('|').map((n) => ({ n })) },
+
+  // ---------- Muscles ----------
+  { id: 'major-muscles', title: 'Major muscles', group: 'Muscles', layers: ['bones', 'muscles'], view: 'front', items: [
+    { ask: 'Deltoid', rx: 'deltoid muscle$' }, { ask: 'Biceps brachii', rx: 'biceps brachii$' },
+    { ask: 'Triceps brachii', rx: 'triceps brachii$' }, { ask: 'Pectoralis major', rx: 'pectoralis major muscle$' },
+    { n: 'Latissimus dorsi muscle' }, { ask: 'Trapezius', rx: 'trapezius muscle$' }, { n: 'External abdominal oblique muscle' },
+    { n: 'Gluteus maximus muscle' }, { n: 'Rectus femoris muscle' }, { ask: 'Biceps femoris', rx: 'biceps femoris$' },
+    { ask: 'Gastrocnemius', rx: 'gastrocnemius$' }, { n: 'Tibialis anterior muscle' }, { n: 'Sternocleidomastoid muscle' },
+    { n: 'Sartorius muscle' },
+  ] },
+  { id: 'shoulder-arm', title: 'Shoulder and arm', group: 'Muscles', layers: ['bones', 'muscles'], view: 'front', items: [
+    { ask: 'Deltoid', rx: 'deltoid muscle$' }, { ask: 'Biceps brachii', rx: 'biceps brachii$' }, { ask: 'Triceps brachii', rx: 'triceps brachii$' },
+    { n: 'Brachialis muscle' }, { n: 'Brachioradialis muscle' }, { ask: 'Pronator teres', rx: 'pronator teres$' }, { n: 'Flexor carpi radialis' },
+    { n: 'Palmaris longus muscle' }, { ask: 'Flexor carpi ulnaris', rx: 'flexor carpi ulnaris$' }, { n: 'Extensor carpi radialis longus' },
+    { n: 'Extensor digitorum' }, { ask: 'Extensor carpi ulnaris', rx: 'extensor carpi ulnaris$' }, { n: 'Anconeus muscle' },
+    { n: 'Infraspinatus muscle' }, { n: 'Teres major muscle' }, { n: 'Teres minor muscle' },
+  ] },
+  { id: 'chest-abdomen', title: 'Chest and abdomen', group: 'Muscles', layers: ['bones', 'muscles'], view: 'front', items: [
+    { ask: 'Pectoralis major', rx: 'pectoralis major muscle$' }, { n: 'Serratus anterior muscle' },     { n: 'External abdominal oblique muscle' }, { n: 'Sternocleidomastoid muscle' }, { n: 'Latissimus dorsi muscle' },
+    { ask: 'Deltoid', rx: 'deltoid muscle$' }, { ask: 'Trapezius', rx: 'trapezius muscle$' }, { n: 'Platysma' },     { n: 'External intercostal muscles' },
+  ] },
+  { id: 'back', title: 'Back', group: 'Muscles', layers: ['bones', 'muscles'], view: 'back', items: [
+    { ask: 'Trapezius', rx: 'trapezius muscle$' }, { n: 'Latissimus dorsi muscle' },     { n: 'Levator scapulae' }, { n: 'Infraspinatus muscle' }, { n: 'Teres major muscle' }, { n: 'Teres minor muscle' },
+        { n: 'Gluteus medius muscle' }, { n: 'Gluteus maximus muscle' },
+    { n: 'External abdominal oblique muscle' },
+  ] },
+  { id: 'hip-thigh', title: 'Hip and thigh', group: 'Muscles', layers: ['bones', 'muscles'], view: 'front', items: [
+    { n: 'Gluteus maximus muscle' }, { n: 'Gluteus medius muscle' }, { n: 'Tensor fasciae latae' }, { n: 'Sartorius muscle' },
+    { n: 'Rectus femoris muscle' }, { n: 'Vastus lateralis muscle' }, { n: 'Vastus medialis muscle' }, { n: 'Adductor longus' },
+    { n: 'Adductor magnus' }, { n: 'Gracilis muscle' }, { n: 'Pectineus muscle' }, { ask: 'Biceps femoris', rx: 'biceps femoris$' },
+    { n: 'Semitendinosus muscle' }, { n: 'Semimembranosus muscle' }, { n: 'Iliacus muscle' },   ] },
+  { id: 'lower-leg', title: 'Lower leg', group: 'Muscles', layers: ['bones', 'muscles'], view: 'front', items: [
+    { ask: 'Gastrocnemius', rx: 'gastrocnemius$' }, { n: 'Soleus muscle' }, { n: 'Tibialis anterior muscle' }, { n: 'Fibularis longus muscle' },
+    { n: 'Fibularis brevis muscle' }, { n: 'Extensor digitorum longus' }, { n: 'Extensor hallucis longus' }, { n: 'Flexor digitorum longus' },
+    { n: 'Flexor hallucis longus' },   ] },
+  { id: 'rotator-cuff', title: 'Rotator cuff', group: 'Muscles', layers: ['bones', 'muscles'], view: 'back',
+    only: '^(Supraspinatus|Infraspinatus|Teres minor|Subscapularis) muscle$', items: [
+      { n: 'Supraspinatus muscle' }, { n: 'Infraspinatus muscle' }, { n: 'Teres minor muscle' }, { n: 'Subscapularis muscle' },
+    ] },
+  { id: 'core', title: 'Core', group: 'Muscles', layers: ['bones', 'muscles'], view: 'front',
+    only: '^(Rectus abdominis muscle|Transversus abdominis muscle|Quadratus lumborum muscle|Iliocostalis lumborum muscle|Longissimus thoracis muscle|Diaphragm|Iliacus muscle)$', items: [
+      { n: 'Rectus abdominis muscle' }, { n: 'Transversus abdominis muscle' }, { n: 'Quadratus lumborum muscle' },
+      { n: 'Iliocostalis lumborum muscle' }, { n: 'Longissimus thoracis muscle' }, { n: 'Diaphragm' }, { n: 'Iliacus muscle' },
+    ] },
+  { id: 'deep-back', title: 'Deep back and neck', group: 'Muscles', layers: ['bones', 'muscles'], view: 'back',
+    only: '^(Rhomboid major muscle|Rhomboid minor muscle|Levator scapulae|Splenius capitis muscle|Splenius colli muscle|Iliocostalis lumborum muscle|Iliocostalis thoracis muscle|Longissimus thoracis muscle|Spinalis thoracis muscle|Quadratus lumborum muscle|Serratus posterior superior muscle|Serratus posterior inferior muscle|Supraspinatus muscle)$', items: [
+      { n: 'Rhomboid major muscle' }, { n: 'Rhomboid minor muscle' }, { n: 'Levator scapulae' }, { n: 'Splenius capitis muscle' },
+      { n: 'Splenius colli muscle' }, { n: 'Iliocostalis lumborum muscle' }, { n: 'Iliocostalis thoracis muscle' },
+      { n: 'Longissimus thoracis muscle' }, { n: 'Spinalis thoracis muscle' }, { n: 'Quadratus lumborum muscle' },
+      { n: 'Serratus posterior superior muscle' }, { n: 'Serratus posterior inferior muscle' }, { n: 'Supraspinatus muscle' },
+    ] },
+
+  // ---------- Organs and systems ----------
+  { id: 'heart-vessels', title: 'Heart and vessels', group: 'Organs and systems', layers: ['vessels'], view: 'front',
+    only: '^(Left ventricle|Right ventricle|Left atrium|Right atrium|Ascending aorta|Aortic arch|Thoracic aorta|Abdominal aorta|Pulmonary trunk|Superior vena cava|Inferior vena cava \\(.*\\)|(Left|Right) common carotid artery|(Left|Right) subclavian artery|Internal jugular vein|Brachial artery|Radial artery|Common iliac artery|Femoral artery|Femoral vein|Popliteal artery|Great saphenous vein)$', items: [
+      { n: 'Left ventricle' }, { n: 'Right ventricle' }, { n: 'Left atrium' }, { n: 'Right atrium' }, { n: 'Ascending aorta' }, { n: 'Aortic arch' },
+      { n: 'Thoracic aorta' }, { n: 'Abdominal aorta' }, { n: 'Pulmonary trunk' }, { n: 'Superior vena cava' },
+      { ask: 'Inferior vena cava', rx: '^Inferior vena cava \\(' }, { ask: 'Common carotid artery', rx: 'common carotid artery$' },
+      { ask: 'Subclavian artery', rx: 'subclavian artery$' }, { n: 'Internal jugular vein' }, { n: 'Brachial artery' }, { n: 'Radial artery' },
+      { n: 'Common iliac artery' }, { n: 'Femoral artery' }, { n: 'Femoral vein' }, { n: 'Popliteal artery' }, { n: 'Great saphenous vein' },
+    ] },
+  { id: 'lungs-airways', title: 'Lungs and airways', group: 'Organs and systems', layers: ['organs'], view: 'front',
+    only: '^(Trachea|Right main bronchus|Left main bronchus|(Superior|Middle|Inferior) lobe of (right|left) lung|Epiglottis|Nasopharynx|Oropharynx|Laryngopharynx)$', items: [
+      { n: 'Trachea' }, { n: 'Right main bronchus' }, { n: 'Left main bronchus' }, { n: 'Superior lobe of right lung' },
+      { n: 'Middle lobe of right lung' }, { n: 'Inferior lobe of right lung' }, { n: 'Superior lobe of left lung' },
+      { n: 'Inferior lobe of left lung' }, { n: 'Epiglottis' }, { n: 'Nasopharynx' }, { n: 'Oropharynx' }, { n: 'Laryngopharynx' },
+    ] },
+  { id: 'digestive', title: 'Digestive organs', group: 'Organs and systems', layers: ['organs'], view: 'front',
+    only: '^(Tongue|Parotid gland|Submandibular gland|Oesophagus|Stomach|Liver|Gallbladder|Pancreas|Duodenum|Jejunum|Ascending colon|Transverse colon|Descending colon|Sigmoid colon|Vermiform appendix)$', items: [
+      { n: 'Tongue' }, { n: 'Parotid gland' }, { n: 'Submandibular gland' }, { n: 'Oesophagus' }, { n: 'Stomach' }, { n: 'Liver' },
+      { n: 'Gallbladder' }, { n: 'Pancreas' }, { n: 'Jejunum' }, { n: 'Ascending colon' }, { n: 'Transverse colon' },
+      { n: 'Descending colon' }, { n: 'Sigmoid colon' }, { n: 'Vermiform appendix' },
+    ] },
+  { id: 'kidneys-glands', title: 'Kidneys, bladder and glands', group: 'Organs and systems', layers: ['organs'], view: 'front',
+    only: '^(Kidney|Ureter|Urinary bladder|Suprarenal gland|Thyroid gland|Pancreas|Pineal gland|Parotid gland|Submandibular gland|Sublingual gland)$', items: [
+      { n: 'Kidney' }, { n: 'Ureter' }, { n: 'Urinary bladder' }, { n: 'Suprarenal gland' }, { n: 'Thyroid gland' }, { n: 'Pancreas' },
+      { n: 'Pineal gland' }, { n: 'Parotid gland' }, { n: 'Submandibular gland' }, { n: 'Sublingual gland' },
+    ] },
+  { id: 'major-nerves', title: 'Major nerves', group: 'Organs and systems', layers: ['bones', 'nerves'], view: 'back',
+    only: '^(Sciatic nerve|Femoral nerve|Tibial nerve|Common fibular nerve|Obturator nerve|Median nerve|Ulnar nerve|Radial nerve|Axillary nerve|Musculocutaneous nerve|Facial nerve \\(VII\\))$', items: [
+      { n: 'Sciatic nerve' }, { n: 'Femoral nerve' }, { n: 'Tibial nerve' }, { n: 'Common fibular nerve' }, { n: 'Obturator nerve' },
+      { n: 'Median nerve' }, { n: 'Ulnar nerve' }, { n: 'Radial nerve' }, { n: 'Axillary nerve' }, { n: 'Musculocutaneous nerve' },
+      { n: 'Facial nerve (VII)' },
+    ] },
+
+  // ---------- By program: the same parts the lesson packs name ----------
+  { id: 'psw-bones', title: 'PSW: bones, falls and fractures', group: 'By program', layers: ['bones'], view: 'front', items: [
+    { n: 'Femur' }, { n: 'Hip bone' }, { n: 'Sacrum' }, { n: 'Vertebra L3' }, { n: 'Radius' }, { n: 'Ulna' }, { n: 'Calcaneus' },
+    { n: 'Humerus' }, { n: 'Clavicle' }, { n: 'Patella' }, { n: 'Tibia' }, { n: 'Coccyx' },
+  ] },
+  { id: 'psw-organs', title: 'PSW: heart, lungs and digestion', group: 'By program', layers: ['organs', 'vessels'], view: 'front',
+    only: '^(Left ventricle|Right ventricle|Left atrium|Right atrium|Ascending aorta|Aortic arch|Trachea|(Superior|Middle|Inferior) lobe of right lung|Oesophagus|Stomach|Duodenum|Jejunum|Ascending colon|Transverse colon|Descending colon|Sigmoid colon|Liver|Kidney|Ureter|Urinary bladder)$', items: [
+      { n: 'Left ventricle' }, { n: 'Right ventricle' }, { n: 'Ascending aorta' }, { n: 'Trachea' }, { n: 'Superior lobe of right lung' },
+      { n: 'Middle lobe of right lung' }, { n: 'Oesophagus' }, { n: 'Stomach' }, { n: 'Jejunum' }, { n: 'Ascending colon' },
+      { n: 'Transverse colon' }, { n: 'Descending colon' }, { n: 'Sigmoid colon' }, { n: 'Liver' }, { n: 'Kidney' }, { n: 'Ureter' },
+      { n: 'Urinary bladder' },
+    ] },
+  { id: 'fitness-muscle-id', title: 'Fitness: muscle ID', group: 'By program', layers: ['bones', 'muscles'], view: 'front', items: [
+    { n: 'Rectus femoris muscle' }, { n: 'Vastus lateralis muscle' }, { n: 'Vastus medialis muscle' }, { n: 'Gluteus maximus muscle' },
+    { ask: 'Biceps femoris', rx: 'biceps femoris$' }, { n: 'Semitendinosus muscle' }, { ask: 'Pectoralis major', rx: 'pectoralis major muscle$' },
+    { ask: 'Triceps brachii', rx: 'triceps brachii$' }, { ask: 'Deltoid', rx: 'deltoid muscle$' }, { n: 'Latissimus dorsi muscle' },
+    { n: 'Teres major muscle' }, { ask: 'Biceps brachii', rx: 'biceps brachii$' }, { n: 'Brachioradialis muscle' },
+    { ask: 'Gastrocnemius', rx: 'gastrocnemius$' }, { n: 'Soleus muscle' },   ] },
+  { id: 'massage-back-neck', title: 'Massage therapy: back and neck', group: 'By program', layers: ['bones', 'muscles'], view: 'back', items: [
+    { ask: 'Trapezius', rx: 'trapezius muscle$' }, { n: 'Levator scapulae' }, { n: 'Sternocleidomastoid muscle' },
+    { n: 'Latissimus dorsi muscle' }, { n: 'Infraspinatus muscle' }, { n: 'Teres major muscle' },
+    { n: 'Teres minor muscle' }, { n: 'Gluteus medius muscle' },
+    { n: 'Gluteus maximus muscle' }, { ask: 'Deltoid', rx: 'deltoid muscle$' },
+  ] },
+  { id: 'physio-movers', title: 'Physio assistant: muscles at the big joints', group: 'By program', layers: ['bones', 'muscles'], view: 'front', items: [
+    { ask: 'Deltoid', rx: 'deltoid muscle$' }, { ask: 'Biceps brachii', rx: 'biceps brachii$' }, { ask: 'Triceps brachii', rx: 'triceps brachii$' },
+    { ask: 'Trapezius', rx: 'trapezius muscle$' }, { n: 'Gluteus maximus muscle' }, { n: 'Gluteus medius muscle' }, { n: 'Tensor fasciae latae' },
+    { n: 'Rectus femoris muscle' }, { n: 'Vastus medialis muscle' }, { n: 'Vastus lateralis muscle' }, { ask: 'Biceps femoris', rx: 'biceps femoris$' },
+    { n: 'Semitendinosus muscle' }, { ask: 'Gastrocnemius', rx: 'gastrocnemius$' }, { n: 'Soleus muscle' }, { n: 'Tibialis anterior muscle' },
+  ] },
+  { id: 'psk4u-bones', title: 'Grade 12 kinesiology: the major bones', group: 'By program', layers: ['bones'], view: 'front', items: [
+    { n: 'Femur' }, { n: 'Humerus' }, { n: 'Capitate bone' }, { n: 'Calcaneus' }, { n: 'Body of sternum' }, { n: 'Scapula' }, { n: 'Vertebra L3' },
+    { n: 'Patella' }, { n: 'Radius' }, { n: 'Ulna' }, { n: 'Tibia' }, { n: 'Fibula' },
+  ] },
+  // a set with `games` belongs to those games only; Build it makes its own pieces from the bones, so it has no items
+  { id: 'build-skeleton', title: 'Build the skeleton', group: 'Build the body', layers: ['bones'], view: 'front', games: ['build'], items: [] },
+];
+
+// ---- [QUIZ:HOST] ----
+const QUIZ_QUIT = Symbol('quit'), QUIZ_SKIP = Symbol('skip');
+const quizTint = new Map();  // part -> [r, g, b]: writePart paints it over every colour mode
+const quizOff = new Set();   // parts a quiz hides; writePart reads it, and it never touches the visitor's own Hide list
+const quiz = { active: false, token: 0, set: null, game: null, items: [], i: 0, right: 0, firstTry: 0, streak: 0, bestStreak: 0,
+  seed: 0, n: 0, t0: 0, tick: 0, all: [], waiter: null, hideNames: false, fast: false, prev: null, pieces: [], extras: [], drag: null, flew: false, result: null };
+function quizRepaint(parts) {
+  const touched = new Set();
+  for (const p of parts) if (p.layer.loaded) { writePart(p); touched.add(p.layer); }
+  for (const L of touched) L.tex.needsUpdate = true;
+  requestRender();
+}
+function quizRng(seed) {  // mulberry32: the same seed gives the same questions on every computer
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const QH = {
+  rng: Math.random,
+  // the set's items as { ask, parts }, minus anything this body or a locked classroom hides
+  resolve(set) {
+    const pool = set.layers.flatMap((k) => layerByKey[k]?.parts || []).filter((p) => !p.cp && !sexOff(p) && !quizOff.has(p));
+    return set.items.map((it) => {
+      const rx = it.rx ? new RegExp(it.rx, 'i') : null;
+      const parts = pool.filter((p) => (rx ? rx.test(p.n) : p.n === it.n));
+      return { ask: it.ask || it.n.replace(/ muscle$/i, ''), parts };
+    }).filter((it) => it.parts.length);
+  },
+  shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(QH.rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  tint(parts, hex) { for (const p of parts) { if (hex) quizTint.set(p, hexRGB(hex)); else quizTint.delete(p); } quizRepaint(parts); },
+  hide(parts, on = true) { for (const p of parts) { if (on) quizOff.add(p); else quizOff.delete(p); } quizRepaint(parts); },
+  // fly in on these parts: from a side of the body ('front', 'back', 'left', 'right'), or from where the camera is now
+  fly(parts, side) {
+    quiz.flew = true;  // the engine puts the set's view back before the next question
+    const f = QH.frame(parts, side);
+    if (f) flyTo(f.t, f.p);
+  },
+  frame(parts, side) {
+    updateSkinMatrices();
+    const box = new THREE.Box3(), c = new THREE.Vector3();
+    for (const p of parts) if (p.center) { c.copy(p.center).applyMatrix4(skinM[segOfPart(p)]); box.expandByPoint(c.clone().addScalar(p.radius * 0.5)).expandByPoint(c.clone().addScalar(-p.radius * 0.5)); }
+    if (box.isEmpty()) return null;
+    const t = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), { fwd, left } = bodyFrame();
+    const dir = side ? { front: fwd, back: fwd.clone().negate(), left, right: left.clone().negate() }[side].clone().add(new THREE.Vector3(0, 0.08, 0)).normalize()
+      : camera.position.clone().sub(controls.target).normalize();
+    const dist = parts.length === 1 ? clamp(parts[0].radius * 4.2, 0.14, 4.5) : clamp(Math.max(s.x, s.y, s.z) * 2.2 + 0.3, 0.3, 4.5);
+    return { t, p: t.clone().addScaledVector(dir, dist) };
+  },
+  // how much of these parts shows from a side: pick-buffer pixels around the first part, with the camera where fly() would
+  // put it. Nothing is drawn on screen and the camera is put back before the next frame.
+  seen(parts, side) {
+    const f = QH.frame(parts, side), p0 = parts.find((p) => p.center);
+    if (!f || !p0) return 0;
+    const pos = camera.position.clone(), quat = camera.quaternion.clone();
+    camera.position.copy(f.p); camera.lookAt(f.t); camera.updateMatrixWorld();
+    const v = p0.center.clone().applyMatrix4(skinM[segOfPart(p0)]).project(camera), r = canvas.getBoundingClientRect(), want = new Set(parts);
+    const s = pickRender(r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height, 40);
+    let n = 0;
+    for (let o = 0; o < s * s * 4; o += 4) if (want.has(pickedPart(o))) n++;
+    camera.position.copy(pos); camera.quaternion.copy(quat); camera.updateMatrixWorld();
+    return n;
+  },
+  // the side these parts show best from; the set's own view wins when it shows them nearly as well. null: buried on every side
+  // Each look is one whole-body pick render, which is slow without a graphics card, so the set's own view is tried first
+  // and the other three sides only when the part hardly shows from there.
+  bestView(parts, prefer = 'front', counts) {
+    const sides = ['front', 'back', 'left', 'right'];
+    if (!counts) {
+      const first = QH.seen(parts, prefer);
+      if (first >= 400) return prefer;
+      counts = sides.map((sd) => (sd === prefer ? first : QH.seen(parts, sd)));
+    }
+    const top = Math.max(...counts);
+    if (!top) return null;
+    return counts[sides.indexOf(prefer)] >= top * 0.6 ? prefer : sides[counts.indexOf(top)];
+  },
+  // a set with `only` shows just those parts of its layers (bones always stay), so a deep structure is not buried
+  only(set) {
+    if (!set.only) return;
+    const rx = new RegExp(set.only, 'i');
+    QH.hide(set.layers.filter((k) => k !== 'bones').flatMap((k) => layerByKey[k]?.parts || []).filter((p) => !rx.test(p.n)), true);
+  },
+  // the whole body from one side. On a phone the quiz card sits at the bottom, so the body is lifted clear of it.
+  view(name) {
+    quiz.flew = false;
+    if (!isNarrow()) { viewPreset(name); return; }
+    viewPreset(name, true);
+    const lift = 0.3;
+    controls.target.y -= lift; camera.position.y -= lift; controls.update(); requestRender();
+  },
+  say(ask, sub = '') { $('#quizAsk').textContent = ask; $('#quizSub').textContent = sub; },
+  wait(ms) { return new Promise((r) => setTimeout(r, quiz.fast ? 0 : ms)); },
+  // the next click on the stage: a part, null for empty space, QUIZ_SKIP, or QUIZ_QUIT when the quiz ends
+  nextPick() { return new Promise((r) => { quiz.waiter = r; }); },
+  // buttons under the prompt: resolves with the index pressed, QUIZ_SKIP or QUIZ_QUIT. `dead` indexes are greyed out
+  choices(labels, dead = []) {
+    const row = $('#quizChoices');
+    row.innerHTML = labels.map((l, i) => `<button data-i="${i}"${dead.includes(i) ? ' disabled' : ''}><span class="quiz-key" aria-hidden="true">${i + 1}</span> ${esc(l)}</button>`).join('');
+    row.hidden = false;
+    return new Promise((r) => { quiz.waiter = (v) => { row.hidden = true; row.innerHTML = ''; r(v); }; });
+  },
+  // lift a group of bones out of the fused layer as one mesh that can be moved; the originals hide until dispose()
+  piece(parts) {
+    updateSkinMatrices();
+    const L = parts[0].layer, g = L.mesh.geometry, pos = g.attributes.position.array, idx = g.index.array, pi = g.attributes.partIndex.array;
+    const want = new Set(parts.map((p) => p.index)), map = new Map(), outPos = [], outIdx = [], v = new THREE.Vector3();
+    for (let t = 0; t < idx.length; t += 3) {
+      if (!want.has(Math.round(pi[idx[t]]))) continue;
+      for (let k = 0; k < 3; k++) {
+        const vi = idx[t + k];
+        let ni = map.get(vi);
+        if (ni === undefined) {
+          v.set(pos[vi * 3], pos[vi * 3 + 1], pos[vi * 3 + 2]).applyMatrix4(skinM[segOfPart(L.parts[Math.round(pi[vi])])]);
+          ni = outPos.length / 3; outPos.push(v.x, v.y, v.z); map.set(vi, ni);
+        }
+        outIdx.push(ni);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(outPos, 3));
+    geo.setIndex(outIdx);
+    geo.computeBoundingBox();
+    const home = geo.boundingBox.getCenter(new THREE.Vector3());
+    geo.translate(-home.x, -home.y, -home.z);
+    geo.computeVertexNormals();
+    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#e6dbc4', roughness: 0.64, metalness: 0, side: THREE.DoubleSide }));
+    mesh.position.copy(home);
+    scene.add(mesh);
+    QH.hide(parts, true);
+    const piece = { mesh, home, parts, verts: outPos.length / 3,
+      dispose() { scene.remove(mesh); geo.dispose(); mesh.material.dispose(); QH.hide(parts, false); quiz.pieces = quiz.pieces.filter((x) => x !== piece); requestRender(); } };
+    quiz.pieces.push(piece);
+    requestRender();
+    return piece;
+  },
+  parts(layerKey) { return (layerByKey[layerKey]?.parts || []).filter((p) => !p.cp && !sexOff(p) && p.vn); },  // every part a quiz may use
+  seg(p) { return rig.segments[segOfPart(p)].name; },  // the body segment a part rides on: head, thorax, forearm_l, thigh_r ...
+  score(ok, tries) { quizScore(ok, tries); },  // for whole-set games, once per question
+  // a faint copy of a piece at its home: the outline to aim for
+  ghost(piece) {
+    const m = new THREE.Mesh(piece.mesh.geometry, new THREE.MeshBasicMaterial({ color: '#6f8f8a', transparent: true, opacity: 0.22, depthWrite: false }));
+    m.position.copy(piece.home); m.renderOrder = -1;
+    scene.add(m);
+    const g = { mesh: m, dispose() { scene.remove(m); m.material.dispose(); quiz.extras = quiz.extras.filter((x) => x !== g); requestRender(); } };
+    quiz.extras.push(g);
+    requestRender();
+    return g;
+  },
+  paint(piece, hex) { piece.mesh.material.color.set(hex || '#e6dbc4'); requestRender(); },
+  move(piece, v) { piece.mesh.position.copy(v); piece.mesh.updateMatrixWorld(); requestRender(); },
+  show(piece, on) { piece.mesh.visible = on; requestRender(); },
+  // where a new piece waits: beside the body, at the height the camera looks at
+  tray() {
+    const dir = camera.getWorldDirection(new THREE.Vector3()), right = new THREE.Vector3().crossVectors(dir, camera.up).normalize();
+    return controls.target.clone().addScaledVector(right, isNarrow() ? 0.42 : 0.95);
+  },
+  // metres between a piece and its home, measured across the screen (depth doesn't count: a drag can't change it)
+  offHome(piece) {
+    const dir = camera.getWorldDirection(new THREE.Vector3()), d = piece.mesh.position.clone().sub(piece.home);
+    return d.addScaledVector(dir, -d.dot(dir)).length();
+  },
+  // the player drags this piece and lets go: resolves { off } (metres from home), QUIZ_SKIP or QUIZ_QUIT
+  drop(piece) {
+    return new Promise((r) => {
+      const done = (v) => { quiz.drag = null; controls.enabled = true; r(v); };
+      quiz.drag = { piece, on: false, done };
+      quiz.waiter = done;
+    });
+  },
+  // show only these layers, in Explore, natural colour, standing; remembers what the visitor had so unstage() restores it
+  async stage(layerKeys) {
+    if (!$('#tour').hidden) closeTour();
+    if (exCurrent) clearExercise();
+    if (state.mode !== 'explore') setMode('explore');
+    if (lastPreset !== 'stand' || poseEdited) { setPose('stand'); await new Promise((r) => setTimeout(r, 800)); }  // pieces are cut from the standing body
+    select(null); setHover(null); $('#tip').hidden = true;
+    const saved = store.get('layers2', null);
+    quiz.prev = { layers: LAYERS.map((L) => [L, L.visible, !!L.auto]), color: state.colorMode };
+    if (state.colorMode !== 'natural') setColorMode('natural', { save: false });
+    for (const L of LAYERS) { const on = layerKeys.includes(L.key); if (on !== L.visible) await setLayerVisible(L, on, { auto: true }); }
+    if (saved != null) store.set('layers2', saved);  // the visitor's own layers stay remembered even if the tab closes mid-quiz
+    // in a quiz the muscle layer shows muscles only: a bursa or ligament under the cursor would count as a wrong answer
+    const passive = layerKeys.includes('muscles') ? layerByKey.muscles.parts.filter((p) => PASSIVE_M.has(p.m)) : [];
+    if (passive.length) QH.hide(passive, true);
+    await syncFace();
+  },
+  async unstage() {
+    for (const g of [...quiz.extras]) g.dispose();
+    for (const pc of [...quiz.pieces]) pc.dispose();
+    quiz.drag = null; controls.enabled = true;
+    quizTint.clear(); quizOff.clear();
+    const prev = quiz.prev; quiz.prev = null;
+    if (prev) {
+      for (const [L, vis, auto] of prev.layers) { if (L.visible !== vis) await setLayerVisible(L, vis, { auto }); else L.auto = auto; }
+      saveLayers();
+      setColorMode(prev.color, { save: false });
+    }
+    recolorAll();
+    setTimeout(syncFace, 0);  // after stopQuiz has cleared quiz.result
+  },
+};
+
+// ---- [QUIZ:ENGINE] ----
+// A game is { id, title, verb, async round(H, item, quiz) -> { ok, tries } } and returns { quit: true } when a pick is
+// QUIZ_QUIT. A whole-set game (labelling, building) gives async run(H, items, quiz) instead and scores itself with quizScore.
+const QUIZ_GAMES = {};
+function quizScore(ok, tries) {
+  if (ok) { quiz.right++; if (tries <= 1) { quiz.firstTry++; quiz.streak++; quiz.bestStreak = Math.max(quiz.bestStreak, quiz.streak); } else quiz.streak = 0; }
+  else quiz.streak = 0;
+}
+const quizFits = (set, game) => (set.games ? set.games.includes(game.id) : !game.own);  // `own`: a game that only plays its own sets
+function quizStars(firstTry, right, total) { return firstTry === total ? 3 : right / total >= 0.8 ? 2 : right / total >= 0.5 ? 1 : 0; }
+function quizHud() {
+  const total = quiz.items.length;
+  $('#quizN').textContent = quiz.result ? '' : `${Math.min(quiz.i + 1, total)} of ${total}`;
+  $('#quizScore').textContent = `${quiz.right} right`;
+  const s = Math.floor(((quiz.result ? quiz.result.ms : performance.now() - quiz.t0)) / 1000);
+  $('#quizTime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function readQuiz(hash = location.hash) {
+  const q = new URLSearchParams(hash.replace(/^#/, ''));
+  if (!q.has('quiz')) return null;
+  return { set: (q.get('quiz') || '').trim().toLowerCase(), game: (q.get('game') || 'find').trim().toLowerCase(), n: parseInt(q.get('n'), 10) || 10, seed: q.get('seed') };
+}
+async function startQuiz(setId, gameId = 'find', opts = {}) {
+  const set = QUIZ_SETS.find((s) => s.id === setId), game = QUIZ_GAMES[gameId];
+  if (!set || !game || !quizFits(set, game)) { toast('That quiz is not here. Pick one from the Quiz tab.'); setPanelTab('quiz'); return false; }
+  if (quiz.active || quiz.result) await stopQuiz(true);
+  const token = ++quiz.token;
+  const seed = opts.seed != null && opts.seed !== '' && Number.isFinite(+opts.seed) ? +opts.seed : Math.floor(Math.random() * 1e9);
+  QH.rng = quizRng(seed);
+  Object.assign(quiz, { active: true, set, game, seed, items: [], i: 0, right: 0, firstTry: 0, streak: 0, bestStreak: 0, result: null, fast: !!opts.fast, hideNames: true });
+  document.body.classList.add('quizzing');
+  $('#start').hidden = true;
+  $('#quizResult').hidden = true; $('#quizPlay').hidden = false; $('#quizHud').hidden = false;
+  QH.say(`${set.title}: ${game.title}`, 'Getting the body ready…');
+  await QH.stage(set.layers);
+  if (token !== quiz.token) return false;
+  QH.only(set);
+  const items = game.items ? game.items(QH, set) : QH.shuffle(QH.resolve(set));
+  quiz.all = items;  // every question in the set, before the cut to n: Name it draws its wrong answers from here
+  quiz.items = items.slice(0, clamp(opts.n || 10, 1, Math.max(1, items.length)));
+  quiz.n = quiz.items.length;
+  if (!quiz.n) { await stopQuiz(true); toast('That set has nothing to ask on this link.'); return false; }
+  QH.view(set.view || 'front');
+  quiz.t0 = performance.now();
+  clearInterval(quiz.tick); quiz.tick = setInterval(quizHud, 500);
+  try { history.replaceState(null, '', `#quiz=${set.id}&game=${game.id}&n=${quiz.n}&seed=${seed}`); } catch { /* sandboxed frame */ }
+  quizHud();
+  runQuiz(token);
+  return true;
+}
+async function runQuiz(token) {
+  const { game } = quiz;
+  if (game.run) await game.run(QH, quiz.items, quiz);
+  else {
+    for (quiz.i = 0; quiz.i < quiz.items.length; quiz.i++) {
+      quizHud();
+      if (quiz.flew) QH.view(quiz.set.view || 'front');  // a zoomed-in answer must not hide the next one
+      const r = await game.round(QH, quiz.items[quiz.i], quiz);
+      if (token !== quiz.token || !r || r.quit) return;
+      quizScore(r.ok, r.tries);
+    }
+  }
+  if (token === quiz.token) finishQuiz();
+}
+function finishQuiz() {
+  clearInterval(quiz.tick);
+  const total = quiz.items.length, stars = quizStars(quiz.firstTry, quiz.right, total);
+  quiz.result = { set: quiz.set.id, game: quiz.game.id, right: quiz.right, firstTry: quiz.firstTry, total, stars, bestStreak: quiz.bestStreak,
+    ms: performance.now() - quiz.t0, seed: quiz.seed, date: new Date().toISOString().slice(0, 10) };
+  quiz.active = false; quiz.hideNames = false; quiz.waiter = null;
+  const best = store.get('quiz', {}), key = `${quiz.set.id}|${quiz.game.id}`;
+  if ((best[key] || 0) < stars) { best[key] = stars; store.set('quiz', best); }
+  quizHud();
+  const s = Math.floor(quiz.result.ms / 1000);
+  $('#quizResTitle').textContent = `${quiz.right} of ${total} right`;
+  $('#quizResSub').textContent = `${quiz.set.title}, ${quiz.game.title}. ${quiz.firstTry} on the first try. Time ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}. ${quiz.result.date}.`;
+  $('#quizStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('#quizStars').setAttribute('aria-label', `${stars} of 3 stars`);
+  $('#quizPlay').hidden = true; $('#quizResult').hidden = false;
+  renderQuizList();
+}
+async function stopQuiz(silent) {
+  if (!quiz.active && !quiz.result) return;
+  quiz.token++;
+  clearInterval(quiz.tick);
+  const w = quiz.waiter; quiz.waiter = null;
+  quiz.active = false; quiz.hideNames = false; quiz.result = null;
+  if (w) w(QUIZ_QUIT);
+  $('#quizHud').hidden = true; $('#quizChoices').hidden = true;
+  document.body.classList.remove('quizzing');
+  await QH.unstage();
+  if (/[#&]quiz=/.test(location.hash)) { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* sandboxed frame */ } }
+  if (!silent) { setPanelTab('quiz'); $('#stage').focus(); }
+}
+function quizPick(hit) {  // from the stage's pointerup while a quiz runs
+  const w = quiz.waiter;
+  if (!w || quiz.drag || !$('#quizChoices').hidden) return;  // a dragging game answers by a drop, not a click
+  quiz.waiter = null; w(hit);
+}
+function renderQuizList() {
+  const best = store.get('quiz', {}), groups = [...new Set(QUIZ_SETS.map((s) => s.group))];
+  $('#quizList').innerHTML = groups.map((g) => `<h3 class="quiz-group">${esc(g)}</h3>` + QUIZ_SETS.filter((s) => s.group === g).map((s) =>
+    `<div class="quiz-set"><div class="quiz-set-name">${esc(s.title)} <span class="meta data">${s.items.length || ''}</span></div><div class="quiz-row">`
+    + Object.values(QUIZ_GAMES).filter((gm) => quizFits(s, gm)).map((gm) => { const st = best[`${s.id}|${gm.id}`] || 0; return `<button data-set="${s.id}" data-game="${gm.id}">${esc(gm.title)}${st ? ` <span aria-label="${st} of 3 stars">${'★'.repeat(st)}</span>` : ''}</button>`; }).join('')
+    + '</div></div>').join('')).join('');
+}
+$('#quizList').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-set]'); if (b) { if (isNarrow()) openPanel(false); startQuiz(b.dataset.set, b.dataset.game); } });
+$('#quizChoices').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-i]'); const w = quiz.waiter; if (b && w) { quiz.waiter = null; w(+b.dataset.i); } });
+$('#quizSkip').addEventListener('click', () => { const w = quiz.waiter; if (w) { quiz.waiter = null; w(QUIZ_SKIP); } });
+$('#quizEnd').addEventListener('click', () => stopQuiz());
+$('#quizOther').addEventListener('click', () => stopQuiz());
+$('#quizAgain').addEventListener('click', () => { const r = quiz.result; if (r) startQuiz(r.set, r.game, { n: r.total }); });
+$('#quizPrint').addEventListener('click', () => window.print());
+
+const quizRay = new THREE.Raycaster(), quizPlane = new THREE.Plane(), quizHitPt = new THREE.Vector3();
+function quizNdc(e) { const r = canvas.getBoundingClientRect(); return new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); }
+canvas.addEventListener('pointerdown', (e) => {
+  const d = quiz.drag;
+  if (!d || e.button > 0) return;
+  d.piece.mesh.updateMatrixWorld();
+  quizRay.setFromCamera(quizNdc(e), camera);
+  const hit = quizRay.intersectObject(d.piece.mesh, false)[0];
+  if (!hit) return;  // not on the piece: the camera orbits as usual
+  e.stopImmediatePropagation(); e.preventDefault();
+  d.on = true; d.grab = hit.point.clone().sub(d.piece.mesh.position);
+  quizPlane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()), hit.point);
+  controls.enabled = false;
+}, { capture: true });
+addEventListener('pointermove', (e) => {
+  const d = quiz.drag;
+  if (!d?.on) return;
+  quizRay.setFromCamera(quizNdc(e), camera);
+  if (quizRay.ray.intersectPlane(quizPlane, quizHitPt)) QH.move(d.piece, quizHitPt.sub(d.grab));
+});
+addEventListener('pointerup', () => {
+  const d = quiz.drag;
+  if (!d?.on) return;
+  d.on = false; quiz.waiter = null;
+  d.done({ off: QH.offHome(d.piece) });
+});
+
+// ---- [QUIZ:GAME build] ---- Build the body, level 1: eight big pieces of the skeleton, one at a time, onto the outline.
+QUIZ_GAMES.build = { id: 'build', title: 'Build it', own: true,
+  items(H) {
+    const name = (p) => {
+      const s = H.seg(p);
+      if (s === 'head' || s === 'jaw') return 'Skull';
+      if (s === 'neck' || s === 'lumbar' || /^(Vertebra|Atlas|Axis)/.test(p.n)) return 'Spine';
+      if (s === 'thorax') return 'Rib cage';
+      if (s === 'pelvis') return 'Pelvis';
+      return `${s.endsWith('_l') ? 'Left' : 'Right'} ${/^(shoulder|upperarm|forearm|hand)/.test(s) ? 'arm' : 'leg'}`;
+    };
+    const by = new Map();
+    for (const p of H.parts('bones')) { const k = name(p); if (!by.has(k)) by.set(k, []); by.get(k).push(p); }
+    return H.shuffle([...by].map(([ask, parts]) => ({ ask, parts })));
+  },
+  async run(H, items, q) {
+    const pieces = items.map((it) => { const pc = H.piece(it.parts); pc.ghost = H.ghost(pc); H.show(pc, false); return pc; });
+    for (q.i = 0; q.i < items.length; q.i++) {
+      quizHud();
+      const it = items[q.i], pc = pieces[q.i], start = H.tray(), ask = `Place: ${it.ask}`;
+      H.move(pc, start); H.paint(pc, null); H.show(pc, true);
+      H.say(ask, 'Drag it onto the outline.');
+      let tries = 0, ok = false;
+      while (tries < 3) {
+        const r = await H.drop(pc);
+        if (r === QUIZ_QUIT) return;
+        if (r === QUIZ_SKIP) break;
+        tries++;
+        if (r.off < 0.14) { ok = true; break; }
+        H.paint(pc, '#d63a26');
+        H.say(ask, tries < 3 ? `Not there. ${3 - tries} ${tries === 2 ? 'try' : 'tries'} left.` : 'Not there.');
+        await H.wait(450);
+        H.paint(pc, null);
+        if (tries < 3) H.move(pc, start);
+      }
+      H.move(pc, pc.home); pc.ghost.dispose();
+      H.paint(pc, ok ? '#2e9e5b' : '#e0a030');
+      H.say(ok ? `Yes. ${it.ask}` : `It goes here: ${it.ask}`, ok && tries === 1 ? 'First try.' : '');
+      await H.wait(ok ? 700 : 1500);
+      H.paint(pc, null);
+      H.score(ok, tries);
+    }
+  } };
+
+// ---- [QUIZ:GAME find] ---- "Find: Femur". Three tries, then the app shows it.
+QUIZ_GAMES.find = { id: 'find', title: 'Find it',
+  async round(H, item, q) {
+    const ask = `Find: ${item.ask}`;
+    H.say(ask, 'Click it on the body.');
+    let tries = 0;
+    while (tries < 3) {
+      const hit = await H.nextPick();
+      if (hit === QUIZ_QUIT) return { quit: true };
+      if (hit === QUIZ_SKIP) break;
+      if (!hit) continue;  // a click on empty space is not a guess
+      tries++;
+      if (item.parts.includes(hit)) {
+        H.tint(item.parts, '#2e9e5b'); H.say(`Yes. ${item.ask}`, tries === 1 ? 'First try.' : '');
+        await H.wait(900);
+        H.tint(item.parts, null);
+        return { ok: true, tries };
+      }
+      H.tint([hit], '#d63a26');
+      H.say(ask, tries < 3 ? `Not that one. ${3 - tries} ${tries === 2 ? 'try' : 'tries'} left.` : 'Not that one.');
+      await H.wait(450);
+      H.tint([hit], null);
+    }
+    H.tint(item.parts, '#e0a030'); H.fly(item.parts, H.bestView(item.parts, q.set.view)); H.say(`Here it is: ${item.ask}`, '');
+    await H.wait(1800);
+    H.tint(item.parts, null);
+    return { ok: false, tries };
+  } };
+
+// ---- [QUIZ:GAME name] ---- A part lights up. Pick its name from four, the wrong ones taken from the same body region first.
+// Two tries. Works by keyboard alone: keys 1 to 4 press the choices.
+QUIZ_GAMES.name = { id: 'name', title: 'Name it',
+  async round(H, item, q) {
+    const region = (it) => H.seg(it.parts[0]).replace(/_[lr]$/, '');
+    const others = q.all.filter((it) => it.ask !== item.ask);
+    const near = H.shuffle(others.filter((it) => region(it) === region(item))), far = H.shuffle(others.filter((it) => region(it) !== region(item)));
+    const labels = H.shuffle([item, ...near, ...far].slice(0, 4)).map((it) => it.ask), right = labels.indexOf(item.ask), dead = [];
+    const ask = 'What is the part lit up?';
+    q.side = H.bestView(item.parts, q.set.view);  // the side the lit part shows best from
+    H.tint(item.parts, '#f0a818'); H.fly(item.parts, q.side);
+    H.say(ask, 'Pick its name. Keys 1 to 4 work too.');
+    let tries = 0, ok = false;
+    while (tries < 2) {
+      const pick = await H.choices(labels, dead);
+      if (pick === QUIZ_QUIT) return { quit: true };
+      if (pick === QUIZ_SKIP) break;
+      tries++;
+      if (pick === right) { ok = true; break; }
+      dead.push(pick);
+      H.say(ask, tries < 2 ? 'Not that one. One more try.' : 'Not that one.');
+    }
+    H.tint(item.parts, ok ? '#2e9e5b' : '#e0a030');
+    H.say(ok ? `Yes. ${item.ask}` : `It is: ${item.ask}`, ok && tries === 1 ? 'First try.' : '');
+    await H.wait(ok ? 900 : 1800);
+    H.tint(item.parts, null);
+    return { ok, tries };
+  } };
+// ===================== end QUIZ =====================
+
 window.anatomySandbox = {
+  quiz: {  // drives a quiz without the mouse, for tools/quiz_test.py
+    face: () => ({ want: faceWanted(), on: !!layerByKey.skin?.faceOnly, skinMesh: !!layerByKey.skin?.mesh?.visible, skinLayer: !!layerByKey.skin?.visible }),
+    sets: () => QUIZ_SETS.map((s) => ({ id: s.id, title: s.title, items: s.items.length, layers: s.layers, resolved: QH.resolve(s).length })),
+    games: () => Object.keys(QUIZ_GAMES),
+    start: (set, game = 'find', opts = {}) => startQuiz(set, game, opts),
+    stop: () => stopQuiz(true),
+    state: () => ({ active: quiz.active, set: quiz.set?.id, game: quiz.game?.id, i: quiz.i, total: quiz.items.length, right: quiz.right, firstTry: quiz.firstTry,
+      seed: quiz.seed, side: quiz.side || null, waiting: !!quiz.waiter, ask: quiz.items[quiz.i]?.ask || null, answer: (quiz.items[quiz.i]?.parts || []).map((p) => p.id),
+      order: quiz.items.map((it) => it.ask), result: quiz.result, hidden: quizOff.size, tinted: quizTint.size, pieces: quiz.pieces.length,
+      extras: quiz.extras.length, dragging: !!quiz.drag, orbit: controls.enabled,
+      layers: LAYERS.filter((L) => L.visible).map((L) => L.key),
+      choices: $('#quizChoices').hidden ? null : [...$('#quizChoices').querySelectorAll('button')].map((b) => ({ label: b.lastChild.textContent.trim(), dead: b.disabled })) }),
+    choose(x) {  // 'right', 'wrong' or an index: presses a choice button
+      const it = quiz.items[quiz.i], bs = [...$('#quizChoices').querySelectorAll('button')];
+      if (!it || !quiz.waiter || $('#quizChoices').hidden) return false;
+      const lab = (b) => b.lastChild.textContent.trim();
+      const b = x === 'right' ? bs.find((y) => lab(y) === it.ask) : x === 'wrong' ? bs.find((y) => lab(y) !== it.ask && !y.disabled) : bs[x];
+      if (!b) return false;
+      b.click(); return true;
+    },
+    seen() {  // for the set being played: how much of each question's parts shows from the front, back, left and right
+      return (quiz.all || []).map((it) => { const n = ['front', 'back', 'left', 'right'].map((sd) => QH.seen(it.parts, sd)); return { ask: it.ask, n, best: QH.bestView(it.parts, quiz.set.view, n) }; });
+    },
+    answer(x) {  // 'right', 'wrong', 'skip', 'miss' (empty space) or a part id
+      const it = quiz.items[quiz.i];
+      if (!it || !quiz.waiter) return false;
+      const p = x === 'right' ? it.parts[0] : x === 'skip' ? QUIZ_SKIP : x === 'miss' ? null
+        : x === 'wrong' ? quiz.set.layers.flatMap((k) => layerByKey[k].parts).find((q) => !it.parts.includes(q) && !quizOff.has(q) && !sexOff(q) && !q.cp)
+        : partById.get(x);
+      quizPick(p ?? null);
+      return true;
+    },
+    screenOf(id) {
+      const p = partById.get(id);
+      if (!p?.center) return null;
+      updateSkinMatrices();
+      const v = p.center.clone().applyMatrix4(skinM[segOfPart(p)]).project(camera), r = canvas.getBoundingClientRect();
+      return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
+    },
+    pointOn(id) {  // a screen point where a click really lands on this part (its box centre can be off the bone, or covered)
+      const p = partById.get(id);
+      if (!p?.vn || !p.layer.mesh) return null;
+      updateSkinMatrices();
+      const a = p.layer.mesh.geometry.attributes.position.array, M = skinM[segOfPart(p)], r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
+      const step = Math.max(1, Math.floor(p.vn / 60));
+      for (let i = p.v0; i < p.v0 + p.vn; i += step) {
+        v.set(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]).applyMatrix4(M).project(camera);
+        const x = r.left + ((v.x + 1) / 2) * r.width, y = r.top + ((1 - v.y) / 2) * r.height;
+        if (x < r.left + 2 || y < r.top + 2 || x > r.right - 2 || y > r.bottom - 2) continue;
+        const el = document.elementFromPoint(x, y);
+        if (el === canvas && pickAt(x, y) === p) return { x, y };
+      }
+      return null;
+    },
+    drop(where) {  // 'home' or 'away': lets go of the piece being placed, without the mouse
+      const d = quiz.drag;
+      if (!d) return false;
+      QH.move(d.piece, where === 'home' ? d.piece.home : d.piece.home.clone().add(new THREE.Vector3(0.6, 0.1, 0)));
+      quiz.waiter = null; d.done({ off: QH.offHome(d.piece) });
+      return true;
+    },
+    grab() {  // for a real drag: a screen point on the waiting piece, and where that point must end up to be home
+      const d = quiz.drag;
+      if (!d) return null;
+      const m = d.piece.mesh, a = m.geometry.attributes.position.array, r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
+      const scr = (w) => { const q = w.clone().project(camera); return { x: r.left + ((q.x + 1) / 2) * r.width, y: r.top + ((1 - q.y) / 2) * r.height }; };
+      m.updateMatrixWorld();
+      const step = Math.max(1, Math.floor(a.length / 3 / 80));
+      for (let i = 0; i < a.length / 3; i += step) {
+        v.set(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]);
+        const from = scr(v.clone().add(m.position)), to = scr(v.clone().add(d.piece.home));
+        if (document.elementFromPoint(from.x, from.y) !== canvas) continue;
+        quizRay.setFromCamera(new THREE.Vector2(((from.x - r.left) / r.width) * 2 - 1, -((from.y - r.top) / r.height) * 2 + 1), camera);
+        if (quizRay.intersectObject(m, false)[0]) return { from, to };
+      }
+      return null;
+    },
+    piece(ids) { const pc = QH.piece(ids.map((i) => partById.get(i))); return { verts: pc.verts, home: pc.home.toArray(), hidden: quizOff.size, pieces: quiz.pieces.length }; },
+  },
   state, setMode, setPose, setColorMode, flyTo, viewPreset, toggleRep, setPanelTab,
   async exercise(q) {  // anatomySandbox.exercise('Barbell_Squat') or a name; returns what it lit up
     await loadExercises();
@@ -2806,7 +3661,9 @@ window.anatomySandbox = {
     return { id: e.id, name: e.name, rep: e.rep, primary: names(e.prim), secondary: names(e.sec) };
   },
   exGroups: () => exData && Object.fromEntries(exData.groups.map((g, i) => [g, [...new Set(exGroups()[i].map((p) => p.n))]])),
-  get rep() { return rep; }, get bones() { return bones; }, get character() { return character; }, camera, controls, gait,
+  get flying() { return !!camTween; },  // a camera move is in flight
+  get rep() { return rep; }, get props() { return benchProps && { visible: benchProps.g.visible, bar: benchProps.bar.position.toArray(), top: benchProps.pad.position.y + 0.03 }; }, playExerciseRep, pickAt, get lastPreset() { return lastPreset; },
+  get bones() { return bones; }, get character() { return character; }, camera, controls, gait,
   layers: () => LAYERS.map((L) => ({ key: L.key, loaded: L.loaded, visible: L.visible, auto: !!L.auto })),
   get tour() { return tour.name ? { name: tour.name, stop: tour.i + 1, of: TOURS[tour.name].stops.length } : null; }, tours: TOURS,
   get selected() { return selected && { id: selected.id, name: selected.n, side: selected.s, layer: selected.l }; },

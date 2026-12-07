@@ -17,6 +17,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
 main { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
 .narrow { max-width: 760px; }
+.sheet h2 { margin-top: 28px; } .sheet li { margin: 6px 0; }
 h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.01em; }
 h2 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 12px; }
 h3 { font-size: 1.15rem; margin: 0 0 6px; }
@@ -34,7 +35,7 @@ p { margin: 0 0 14px; }
 .btn.ghost:hover { background: var(--soft); }
 .trust { font-size: 0.95rem; color: var(--muted); margin-top: 16px; }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #dce5e2; border: 1px solid var(--line); }
-.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video img, .video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .video button { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; cursor: pointer; }
 .video .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(11,116,105,.92); }
 .video .play::after { content: ""; position: absolute; left: 30px; top: 22px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #fff; }
@@ -85,10 +86,21 @@ html { scroll-behavior: smooth; }
 </head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="/projects/anatomy-sandbox/schools/">Anatomy Sandbox for schools</a><a href="/projects/anatomy-sandbox/">Try it now</a></div></header>
-<main class="narrow">
-<h1>Accessibility</h1>
-<p>This page will hold our WCAG 2.1 AA summary and a download of our Accessibility Conformance Report.</p>
-<p>Ready by October 25. Questions before then go to <a href="mailto:elvin@elvinpeters.com">elvin@elvinpeters.com</a>.</p>
+<main class="narrow sheet">
+<h1>Accessibility: what works and what doesn&#x27;t</h1>
+<p>Anatomy Sandbox does not meet WCAG 2.1 level AA today. This is our own check against it, run on December 4, 2026 in the Chromium browser at a desktop size and a phone size. It is not an independent audit, there is no VPAT, and no screen reader user has tested the app. The gaps are listed plainly below. We have set no dates for closing them.</p>
+<h2>Who is blocked today</h2>
+<ul class="plain"><li>A student who can&#x27;t see the screen should be able to search for a part and read its text card. This is not confirmed with a screen reader. That student can&#x27;t explore the 3D body.</li><li>A student who can&#x27;t use a mouse or a touch screen can use the panels, the search and one of the three quizzes. That student can&#x27;t click parts on the body.</li><li>A student who can&#x27;t tell colours apart can&#x27;t read the stretch view.</li></ul>
+<h2>What works</h2>
+<ul class="plain"><li><strong>Names for every control (4.1.2).</strong> The first screen has 43 buttons, switches and fields. Each one has an accessible name (untested with a screen reader).</li><li><strong>Keyboard, panels only (2.1.1 partly met, 2.4.7).</strong> The Tab key reaches every control in the panels, in order, and each one shows a focus outline. The 3D body itself can&#x27;t be worked from the keyboard. See below.</li><li><strong>A text alternative to the 3D view.</strong> A student can search any of the 4,080 parts by name from the keyboard. Choosing a result opens a card of text with the part&#x27;s name, its side, its body system and a description. The card is marked so a screen reader announces the change (untested with a screen reader).</li><li><strong>Text contrast (1.4.3).</strong> We measured seven text styles in the app, text only. The lowest ratio is 4.66 and the highest is 16.76. Level AA asks for 4.5.</li><li><strong>Narrow screens (1.4.10).</strong> At 320 pixels wide the app does not scroll sideways.</li><li><strong>Reduced motion.</strong> When the computer is set to reduce motion, the camera jumps to a view and does not fly there.</li><li><strong>No sound and no time limits.</strong> The app plays no audio. Quizzes show a timer and never cut a student off.</li><li><strong>One quiz works by keyboard.</strong> In &quot;Name it&quot;, a part lights up and the student presses a number key to pick its name from four.</li></ul>
+<h2>What doesn&#x27;t work</h2>
+<ul class="plain"><li><strong>No text description of the 3D view (1.1.1).</strong> The search and the text cards are the only way to read the body without seeing it.</li><li><strong>Pointing at the body (2.1.1).</strong> Clicking a part on the body, the &quot;Find it&quot; quiz and the &quot;Build it&quot; quiz need a mouse or a touch screen.</li><li><strong>Colour alone (1.4.1).</strong> The stretch view colours a muscle red when it is shorter than standing and blue when it is longer. Nothing but colour carries that on the body.</li></ul>
+<h2>What we haven&#x27;t tested</h2>
+<ul class="plain"><li>A screen reader, such as NVDA, JAWS or VoiceOver.</li><li>Voice control and switch access.</li><li>Zoom to 200 percent and changed text spacing.</li><li>Contrast of things that aren&#x27;t text, such as outlines and icons.</li><li>The three lesson packs, which are separate pages for instructors.</li><li>Posing a joint from the keyboard. It likely needs a mouse. Not confirmed.</li></ul>
+<h2>The schools page</h2>
+<p>The demo video on the schools page has captions (1.2.2).</p>
+<h2>If something blocks a student</h2>
+<p>Write to <a href="mailto:elvin@elvinpeters.com">elvin@elvinpeters.com</a> and say what the student was trying to do. This page gets a new date each time we test again.</p>
 </main>
 <footer class="foot"><div class="in">
 <nav aria-label="Schools pages"><a href="/projects/anatomy-sandbox/schools/it-setup/">IT setup</a><a href="/projects/anatomy-sandbox/schools/privacy/">Privacy</a><a href="/projects/anatomy-sandbox/schools/accessibility/">Accessibility</a><a href="/projects/anatomy-sandbox/schools/credits/">Credits</a><a href="mailto:elvin@elvinpeters.com">Contact (elvin@elvinpeters.com)</a></nav>

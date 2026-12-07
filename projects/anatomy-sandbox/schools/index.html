@@ -18,6 +18,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
 main { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
 .narrow { max-width: 760px; }
+.sheet h2 { margin-top: 28px; } .sheet li { margin: 6px 0; }
 h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.01em; }
 h2 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 12px; }
 h3 { font-size: 1.15rem; margin: 0 0 6px; }
@@ -35,7 +36,7 @@ p { margin: 0 0 14px; }
 .btn.ghost:hover { background: var(--soft); }
 .trust { font-size: 0.95rem; color: var(--muted); margin-top: 16px; }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #dce5e2; border: 1px solid var(--line); }
-.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video img, .video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .video button { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; cursor: pointer; }
 .video .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(11,116,105,.92); }
 .video .play::after { content: ""; position: absolute; left: 30px; top: 22px; border-style: solid; border-width: 16px 0 16px 26px; border-color: transparent transparent transparent #fff; }
@@ -89,17 +90,21 @@ html { scroll-behavior: smooth; }
 <main>
 <section class="first" aria-labelledby="h1">
 <h1 id="h1">Give your students a human body they can open up and watch move, free until April 30.</h1>
-<p class="lead">Anatomy Sandbox is a 3D body in the browser with 4,080 named parts and no student accounts. It's free for your whole campus from November 1 until April 30, 2027.</p>
+<p class="lead">Anatomy Sandbox is a 3D body in the browser with 4,080 named parts and no student accounts. It's free for your whole campus until April 30, 2027.</p>
 <div class="btns"><a class="btn primary" href="#campus-link">Get your free campus link</a><a class="btn ghost" href="/projects/anatomy-sandbox/">Try it now</a></div>
 <p class="small">Try it now opens the public app. The classroom lock comes with your campus link.</p>
-<p class="trust">Built in Toronto by 1000338311 Ontario Inc. · No student accounts and no student data · <a href="privacy/">Privacy and accessibility pack</a> ready by October 25</p>
+<p class="trust">Built in Toronto by 1000338311 Ontario Inc. · No student accounts and no student data</p>
 </section>
 
 <section aria-label="Demo video" id="video">
-<div class="video has-note" id="demo">
-<img src="hero.jpg" alt="The Anatomy Sandbox body mid-squat, with the working muscles coloured" width="1280" height="720">
-<p class="note">Demo video coming. In the meantime, press Try it now and play the squat yourself.</p>
+<div class="video" id="demo">
+<video controls preload="none" playsinline poster="demo-poster.jpg" width="1280" height="720" aria-label="Anatomy Sandbox demo video">
+<source src="demo.mp4" type="video/mp4">
+<track kind="captions" src="demo.vtt" srclang="en" label="English" default>
+<a href="demo.mp4">Download the demo video</a>
+</video>
 </div>
+<p class="small">A short walk through the app, with captions. It runs 2 minutes 23 seconds and plays from this page.</p>
 </section>
 
 <section aria-labelledby="what">
@@ -124,7 +129,7 @@ html { scroll-behavior: smooth; }
 <section aria-labelledby="pilot">
 <div class="offer">
 <h2 id="pilot">The free pilot</h2>
-<p>Your whole campus gets Anatomy Sandbox free from November 1 until April 30, 2027. There's no card and no contract. You tick one box to accept the pilot terms: classroom mode stays on, we count anonymous usage, and you answer two short check-ins.</p>
+<p>Your whole campus gets Anatomy Sandbox free until April 30, 2027. There's no card and no contract. You tick one box to accept the pilot terms: classroom mode stays on, we count anonymous usage, and you answer two short check-ins.</p>
 <p>The pilot comes with the IT setup kit and the lesson packs.</p>
 <p>Nothing renews or bills on its own. If you do nothing, the pilot simply ends on April 30.</p>
 <p>If you'd like to keep it, sign by May 31, 2027 and CA$390 a year is locked for 3 years. The list price is CA$790 a year.</p>
@@ -146,15 +151,15 @@ html { scroll-behavior: smooth; }
 
 <section aria-labelledby="packs">
 <h2 id="packs">Lesson packs</h2>
-<p>Three packs are included, each with 5 activities and a printable answer sheet: PSW body systems, fitness program muscle ID, and Grade 12 kinesiology (PSK4U B1.1 and B1.2). An instructor can run one in their next lab without building anything. The answer sheets arrive with your campus link.</p>
+<p>Three packs are included, each with 5 activities: PSW body systems, fitness program muscle ID, and Grade 12 kinesiology (PSK4U B1.1 and B1.2). An instructor can run one in their next lab without building anything. Answer sheets are emailed to instructors on request, so students can't download them.</p>
 <p><a href="lessons/">See the lesson packs</a></p>
 </section>
 
 <section aria-labelledby="privacy">
 <h2 id="privacy">Privacy and accessibility</h2>
 <p>Students never create an account, and we never ask a student for a name or an email. The app sets no cookies, and settings like which layers are on stay on the student's own computer. This page runs no trackers. Your IT or privacy team gets a one-page data-flow statement to review before you sign up.</p>
-<p>For accessibility, we're building to WCAG 2.1 AA, with a full keyboard path and a text list of every part as the alternative to the 3D view. Our Accessibility Conformance Report states any gaps plainly.</p>
-<p><a href="privacy/">Privacy</a> (ready by October 25) · <a href="accessibility/">Accessibility</a> (ready by October 25)</p>
+<p>The app does not meet WCAG 2.1 level AA. From the keyboard, a student can use the menus, the search and only one of the three quizzes, and every part has a text description. Nobody has tested it with a screen reader. Our accessibility page lists what works, what doesn&#x27;t and what we haven&#x27;t tested.</p>
+<p><a href="privacy/">Privacy</a> · <a href="accessibility/">Accessibility</a></p>
 </section>
 
 <section id="faq" aria-labelledby="faq-h">
@@ -187,7 +192,7 @@ html { scroll-behavior: smooth; }
 
   <details>
     <summary>Is it accessible?</summary>
-    <p>We're building to WCAG 2.1 AA: a full keyboard path, a searchable text list of every part as the alternative to the 3D view, labelled controls, contrast and reduced motion. Our <a href="accessibility/">Accessibility Conformance Report</a> will state any gaps plainly, and it's ready by October 25.</p>
+    <p>The app does not meet WCAG 2.1 level AA. From the keyboard, a student can use the menus, the search and only one of the three quizzes, and every part has a text description. Nobody has tested it with a screen reader. Our accessibility page lists what works, what doesn't and what we haven't tested. <a href="accessibility/">Read the accessibility page.</a></p>
   </details>
 
   <details>
@@ -218,7 +223,7 @@ html { scroll-behavior: smooth; }
 
 <section aria-labelledby="campus-link-h" id="campus-link">
 <h2 id="campus-link-h">Get your free campus link</h2>
-<p>Three fields and one box. Your campus link arrives by email within a day, or by October 25 if you sign up before then. You can also reply yes to Elvin's email.</p>
+<p>Three fields and one box. Your campus link arrives by email within a day. You can also reply yes to Elvin's email.</p>
 <form id="signup" method="post" action="https://api.elvinpeters.com/anatomy-campus/signup" novalidate>
 <label for="f-name">Your name</label>
 <input type="text" id="f-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name">
