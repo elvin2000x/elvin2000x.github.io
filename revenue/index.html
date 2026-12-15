@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="book">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revenue Recovery Walkthrough &amp; Payback Calculator &middot; Elvin Peters</title>
+<meta name="description" content="A 45-second walkthrough and private browser-only payback calculator for Toronto roofing, HVAC, renovation, and waterproofing owners.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="canonical" href="https://elvinpeters.com/revenue/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CLZ7N26J1Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-CLZ7N26J1Q');</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1699232654449762');fbq('track','PageView');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+/* revenue page - design-system tokens only, zero raw hex literals */
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin: 0;
+  min-height: 100vh;
+}
+.rwrap {
+  width: 100%;
+  max-width: var(--w-wide);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 18px 64px;
+}
+.rtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rbrand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.rbrand span {
+  font-family: var(--sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.rjump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rjump:hover { border-color: var(--ink); }
+
+.rhero {
+  padding: 36px 0 28px;
+  max-width: 780px;
+}
+.reyebrow {
+  display: inline-block;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 10px;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-tight);
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.rlede {
+  font-size: var(--fs-lead);
+  color: var(--ink-2);
+  margin: 0 0 22px;
+  max-width: 62ch;
+}
+.rctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r-pill);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.rbtn-primary {
+  background: var(--ink);
+  color: var(--panel);
+}
+.rbtn-secondary {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.rbtn:focus-visible, .rjump:focus-visible, .stab:focus-visible, .snav-btn:focus-visible, .sim-btn:focus-visible, .seg-btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+/* 6-Slide Interactive Deck */
+.deck-sec {
+  margin-top: 8px;
+  scroll-margin-top: 20px;
+}
+.deck-shell {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.deck-bar {
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.stabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.stab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-2);
+  border-radius: var(--r-pill);
+  min-height: 38px;
+  padding: 0 14px;
+  font-family: var(--sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.stab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--panel);
+  border-color: var(--ink);
+}
+.deck-prog {
+  height: 4px;
+  background: var(--line-soft);
+  width: 100%;
+}
+.deck-prog-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 17%;
+  transition: width 0.22s ease;
+}
+.slide-pane {
+  padding: 28px 24px;
+}
+.slide-pane[hidden] { display: none !important; }
+.slide-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+}
+.slide-kicker {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+  margin: 0 0 8px;
+}
+.slide-pane h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.slide-body {
+  font-size: var(--fs-lead);
+  color: var(--ink-2);
+  margin: 0;
+}
+.vis-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 20px;
+}
+.vis-title {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.stat-list {
+  display: grid;
+  gap: 10px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+}
+.stat-row b {
+  font-size: var(--fs-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.stat-row.highlight {
+  border-color: var(--accent);
+}
+.stat-row.highlight b {
+  color: var(--accent-ink);
+  font-size: 18px;
+}
+.msg-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 14px;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.msg-meta {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.tline {
+  display: grid;
+  gap: 8px;
+}
+.tstep {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+}
+.tday {
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+/* Slide 4 Interactive Missed-Call Simulator */
+.phone-sim {
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  padding: 16px;
+}
+.phone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.chat-feed {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  min-height: 132px;
+}
+.bubble {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+.bubble-sys {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.bubble-cust {
+  background: var(--ink);
+  color: var(--panel);
+  justify-self: end;
+  max-width: 90%;
+}
+.bubble-ok {
+  background: var(--panel-2);
+  border: 1px solid var(--ok);
+  color: var(--ok);
+  font-weight: 600;
+}
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.sim-btn {
+  appearance: none;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--panel);
+  font-family: var(--sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sim-btn-reset {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.deck-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--panel-2);
+  border-top: 1px solid var(--line);
+}
+.scount {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.snav {
+  display: flex;
+  gap: 8px;
+}
+.snav-btn {
+  appearance: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.snav-btn-next {
+  background: var(--ink);
+  color: var(--panel);
+  border-color: var(--ink);
+}
+.snav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Private Payback Calculator */
+.calc-sec {
+  margin-top: 48px;
+  scroll-margin-top: 20px;
+}
+.priv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--panel);
+  border: 1px solid var(--ok);
+  color: var(--ok);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.sec-h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: var(--lh-tight);
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.sec-sub {
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+  margin: 0 0 22px;
+  max-width: 64ch;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 20px;
+  align-items: start;
+}
+.cbox {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.cbox + .cbox { margin-top: 16px; }
+.cbox h3 {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.clabel {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 14px 0 4px;
+}
+.chint {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.cfield {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.cselect {
+  font-family: var(--sans);
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  color: var(--ink);
+  min-height: 46px;
+  width: 100%;
+  max-width: 360px;
+}
+.cnum {
+  width: 140px;
+  font-family: var(--sans);
+  font-size: 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--panel);
+  color: var(--ink);
+  min-height: 46px;
+  font-variant-numeric: tabular-nums;
+}
+.cunit {
+  font-size: var(--fs-body);
+  color: var(--muted);
+}
+.seg-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.seg-btn {
+  appearance: none;
+  font-family: var(--sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+.seg-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--panel);
+  border-color: var(--ink);
+}
+
+.cout {
+  position: sticky;
+  top: 18px;
+}
+.ccap {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 16px;
+}
+.cbig {
+  font-size: var(--fs-num);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ok);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  margin: 4px 0 8px;
+}
+.crow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: var(--fs-body);
+}
+.crow b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.cpay {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+.cverdict {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.cverdict b {
+  display: block;
+  font-size: var(--fs-body);
+  margin-bottom: 4px;
+}
+.cverdict.yes {
+  border-color: var(--ok);
+}
+.cverdict.yes b {
+  color: var(--ok);
+}
+.cverdict.mid {
+  border-color: var(--accent);
+}
+.cverdict.mid b {
+  color: var(--accent-ink);
+}
+.cnote {
+  font-size: var(--fs-label);
+  color: var(--muted);
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* FAQ Accordion */
+.faq-sec {
+  margin-top: 48px;
+  max-width: 820px;
+}
+.faq-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.faq-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 0 18px;
+}
+.faq-item summary {
+  cursor: pointer;
+  padding: 16px 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after { content: "\2212"; }
+.faq-ans {
+  padding: 0 0 18px;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+  margin: 0;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 12px;
+}
+
+/* Quiet Footer */
+.rfoot {
+  margin-top: 48px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 28px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+.rfoot h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.rfoot p {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+.rsubfoot {
+  margin-top: 20px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.rsubfoot a { color: var(--ink-2); }
+
+@media (max-width: 920px) {
+  .slide-grid { grid-template-columns: 1fr; gap: 20px; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .cout { position: static; }
+}
+@media (max-width: 640px) {
+  .rtop { flex-wrap: wrap; }
+  .rhero { padding: 24px 0 20px; }
+  .slide-pane { padding: 20px 16px; }
+  .deck-foot { padding: 12px 16px; }
+  .rctas .rbtn { width: 100%; }
+  .rfoot { padding: 22px 18px; }
+}
+</style>
+</head>
+<body>
+<div class="rwrap">
+  <header class="rtop">
+    <a class="rbrand" href="/">Elvin Peters <span>Toronto, ON</span></a>
+    <a class="rjump" href="#calculator">Private Calculator &darr;</a>
+  </header>
+
+  <section class="rhero">
+    <span class="reyebrow">For Toronto trades &middot; Roofing, HVAC, Renovation, Waterproofing</span>
+    <h1>Turn quiet quotes and missed calls into booked jobs.</h1>
+    <p class="rlede">A 45-second walkthrough and a private payback calculator for owners whose average job is $6,000 or more. Nothing you type on this page is saved or sent anywhere, and there is no form to fill out.</p>
+    <div class="rctas">
+      <a class="rbtn rbtn-primary" href="#walkthrough">Walk through how it works (6 slides)</a>
+      <a class="rbtn rbtn-secondary" href="#calculator">Jump straight to the calculator</a>
+    </div>
+  </section>
+
+  <section id="walkthrough" class="deck-sec" aria-label="6-slide walkthrough">
+    <div class="deck-shell">
+      <div class="deck-bar">
+        <div class="stabs" role="tablist" aria-label="Walkthrough slides">
+          <button class="stab" role="tab" type="button" id="tab-0" aria-controls="slide-0" aria-selected="true" data-idx="0">1. Quiet pile</button>
+          <button class="stab" role="tab" type="button" id="tab-1" aria-controls="slide-1" aria-selected="false" data-idx="1">2. 6-month dig-out</button>
+          <button class="stab" role="tab" type="button" id="tab-2" aria-controls="slide-2" aria-selected="false" data-idx="2">3. Quote chase</button>
+          <button class="stab" role="tab" type="button" id="tab-3" aria-controls="slide-3" aria-selected="false" data-idx="3">4. Missed calls</button>
+          <button class="stab" role="tab" type="button" id="tab-4" aria-controls="slide-4" aria-selected="false" data-idx="4">5. Monday page</button>
+          <button class="stab" role="tab" type="button" id="tab-5" aria-controls="slide-5" aria-selected="false" data-idx="5">6. Guarantee</button>
+        </div>
+      </div>
+      <div class="deck-prog" aria-hidden="true"><div class="deck-prog-fill" id="prog-fill"></div></div>
+
+      <!-- Slide 1 -->
+      <article class="slide-pane" id="slide-0" role="tabpanel" aria-labelledby="tab-0">
+        <div class="slide-grid">
+          <div>
+            <p class="slide-kicker">Slide 1 of 6 &middot; The Quiet Pile</p>
+            <h2>You already paid to measure those jobs.</h2>
+            <p class="slide-body">Say you send 25 quotes in a busy month. Eight book, three say no, and fourteen go quiet while you're up on the next job. On a $9,000 average job, that's more than $120,000 of work sitting in your sent folder with no answer either way. Most owners mean to call them back on Sunday night and run out of hours.</p>
+          </div>
+          <div class="vis-card" aria-label="Example monthly quote tally">
+            <p class="vis-title">Typical big-job month (example)</p>
+            <div class="stat-list">
+              <div class="stat-row"><span>Quotes measured &amp; sent</span><b>25 quotes</b></div>
+              <div class="stat-row"><span>Booked right away</span><b>8 jobs</b></div>
+              <div class="stat-row"><span>Gave a clear no</span><b>3 quotes</b></div>
+              <div class="stat-row highlight"><span>Sitting quiet with no answer</span><b>14 quotes ($126,000)</b></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 2 -->
+      <article class="slide-pane" id="slide-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+        <div class="slide-grid">
+          <div>
+            <p class="slide-kicker">Slide 2 of 6 &middot; Week One: The 6-Month Dig-Out</p>
+            <h2>First, we check in on the quotes already sitting in your files.</h2>
+            <p class="slide-body">During setup, we pull your open quotes from the last six months (from your sent folder or a CSV export) that never got a yes or a no and send one polite check-in from your own business address. You find out quickly who is still ready to book, who went elsewhere, and who you can cross off your list.</p>
+          </div>
+          <div class="vis-card" aria-label="Sample six-month check-in note">
+            <p class="vis-title">Sample check-in (approved by you first)</p>
+            <div class="msg-box">
+              <div class="msg-meta">From: Sample Roofing &middot; To: Homeowner</div>
+              "Hi Chris, checking back on the roof quote we sent in October. Did you get that taken care of, or would you still like it done this season? Either way is fine so I can update our schedule."
+            </div>
+            <div class="stat-row"><span>Window covered on day one</span><b>Last 6 months (CASL limit)</b></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 3 -->
+      <article class="slide-pane" id="slide-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <div class="slide-grid">
+          <div>
+            <p class="slide-kicker">Slide 3 of 6 &middot; Every New Quote Chased Until Yes or No</p>
+            <h2>Three polite follow-ups over ten days. Stops the second they reply.</h2>
+            <p class="slide-body">When a new quote goes quiet, the customer gets a short follow-up on day 2, day 5, and day 10 in plain wording you read and approve word for word before launch. The moment they reply yes, no, or STOP, the follow-ups halt and their answer comes straight to you. If day 14 arrives with silence, you get a short note flagging which quote is worth a personal phone call.</p>
+          </div>
+          <div class="vis-card" aria-label="Quote follow-up schedule">
+            <p class="vis-title">New-quote schedule (stops on any reply)</p>
+            <div class="tline">
+              <div class="tstep"><span class="tday">Day 2</span><span>Quick check that the quote arrived cleanly and ask if they have questions.</span></div>
+              <div class="tstep"><span class="tday">Day 5</span><span>Share open crew dates and offer to walk through options.</span></div>
+              <div class="tstep"><span class="tday">Day 10</span><span>Polite close-out check: still planning the work, or close the file?</span></div>
+              <div class="tstep"><span class="tday">Day 14</span><span>Still quiet? Flagged on your short list for one personal phone call.</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 4 -->
+      <article class="slide-pane" id="slide-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+        <div class="slide-grid">
+          <div>
+            <p class="slide-kicker">Slide 4 of 6 &middot; Missed Calls Book Their Own Estimate</p>
+            <h2>Unanswered callers pick an open time and text their address and job details.</h2>
+            <p class="slide-body">Keep your existing business phone number. When you can't grab a call on site, the caller gets a text within a minute offering three open estimate slots pulled around your calendar and asking for their street address and what job they need. Once they reply, the visit lands on your schedule and your phone gets the full card. Website leads also get a reply within five minutes.</p>
+          </div>
+          <div class="phone-sim" aria-live="polite">
+            <div class="phone-head">
+              <span>Interactive Preview &middot; Sample Roofing</span>
+              <span id="sim-state">Tap step 1</span>
+            </div>
+            <div class="chat-feed" id="sim-feed">
+              <div class="bubble bubble-sys">You're on a ladder and miss a new caller. Tap the button below to see what the homeowner receives within 60 seconds.</div>
+            </div>
+            <div class="sim-actions">
+              <button type="button" class="sim-btn" id="sim-step">1. Simulate unanswered call</button>
+              <button type="button" class="sim-btn sim-btn-reset" id="sim-reset" hidden>Reset preview</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 5 -->
+      <article class="slide-pane" id="slide-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+        <div class="slide-grid">
+          <div>
+            <p class="slide-kicker">Slide 5 of 6 &middot; Monday 7:00 AM Scoreboard</p>
+            <h2>One plain page every Monday morning. No new software login to babysit.</h2>
+            <p class="slide-body">Every Monday at 7:00 AM, one summary lands in your inbox: quotes sent, quotes chased, jobs won back, jobs marked no, missed callers booked, and who still needs a call. Review requests after finished jobs and reminders on overdue invoices are included in the install too. Everything runs inside accounts under your own name, so if we never speak again, you own all of it and it keeps running.</p>
+          </div>
+          <div class="vis-card" aria-label="Sample Monday morning summary">
+            <p class="vis-title">Monday 7:00 AM inbox summary (sample)</p>
+            <div class="stat-list">
+              <div class="stat-row"><span>Quotes sent last week</span><b>9 quotes</b></div>
+              <div class="stat-row"><span>Quiet quotes followed up</span><b>14 chased</b></div>
+              <div class="stat-row highlight"><span>Jobs won back after follow-up</span><b>2 booked ($18,400)</b></div>
+              <div class="stat-row"><span>Clear "no" (off your waiting list)</span><b>4 closed</b></div>
+              <div class="stat-row"><span>Day-14 quotes needing your phone call</span><b>1 owner call</b></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Slide 6 -->
+      <article class="slide-pane" id="slide-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+        <div class="slide-grid">
+          <div>
+            <p class="slide-kicker">Slide 6 of 6 &middot; Price &amp; The 60-Day Guarantee</p>
+            <h2>$2,500 CAD once (HST included). Pay the second half only after it wins back a job.</h2>
+            <p class="slide-body">Setup takes 7 days once we connect your accounts, and I monitor the first 30 days at no charge. You pay $1,250 CAD to start, and the remaining $1,250 CAD is due only once a quiet quote or missed caller comes back after follow-up and books a paid job. If no job is recovered within 60 days after it's switched on, you never owe the second half and you keep everything installed. There is no monthly fee to me; your text provider bills you directly for your texting line (about $1.15 USD a month plus a few cents per text).</p>
+          </div>
+          <div class="vis-card" aria-label="Payment split and guarantee summary">
+            <p class="vis-title">How the risk is split</p>
+            <div class="stat-list">
+              <div class="stat-row"><span>To start the 7-day install</span><b>$1,250 CAD (HST in)</b></div>
+              <div class="stat-row highlight"><span>Second half due only after 1 recovered job</span><b>$1,250 CAD (HST in)</b></div>
+              <div class="stat-row"><span>If 0 jobs recovered in 60 days</span><b>$0 owed &middot; you keep it all</b></div>
+              <div class="stat-row"><span>Monthly retainer to Elvin</span><b>$0 / month</b></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="deck-foot">
+        <span class="scount" id="slide-count">Slide 1 of 6</span>
+        <div class="snav">
+          <button type="button" class="snav-btn" id="prev-slide" disabled>&larr; Previous</button>
+          <button type="button" class="snav-btn snav-btn-next" id="next-slide">Next slide &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Private Browser Payback Calculator -->
+  <section id="calculator" class="calc-sec" aria-labelledby="calc-heading">
+    <div class="priv-pill">100% Browser-Only &middot; Zero Data Saved or Sent</div>
+    <h2 class="sec-h2" id="calc-heading">Estimate how fast one recovered job pays back the install.</h2>
+    <p class="sec-sub">The starting figures below are examples. Put in your own numbers. Every calculation runs locally in your browser; nothing you enter is stored, logged, or sent anywhere.</p>
+
+    <div class="calc-grid">
+      <div>
+        <div class="cbox">
+          <h3>Your jobs</h3>
+          <label class="clabel" for="job">Average job value</label>
+          <div class="cfield"><span class="cunit">$</span><input class="cnum" id="job" type="number" min="0" step="100" inputmode="decimal" value="8000"></div>
+
+          <label class="clabel" for="close">Of new calls or leads you speak to, how many become jobs?</label>
+          <div class="cfield"><input class="cnum" id="close" type="number" min="0" max="100" step="1" inputmode="decimal" value="30"><span class="cunit">%</span></div>
+
+          <label class="clabel" for="trade">Your trade</label>
+          <div class="cfield">
+            <select class="cselect" id="trade">
+              <option value="42.1">Roofing</option>
+              <option value="44.5">Heating and cooling</option>
+              <option value="">Renovation, waterproofing, windows, or other</option>
+            </select>
+          </div>
+
+          <label class="clabel" for="margin">What you keep from a job after materials and crew<span class="chint" id="mhint"></span></label>
+          <div class="cfield"><input class="cnum" id="margin" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="42.1"><span class="cunit">%</span></div>
+        </div>
+
+        <div class="cbox">
+          <h3>Unanswered calls</h3>
+          <label class="clabel" for="calls">Calls from new customers each week</label>
+          <div class="cfield"><input class="cnum" id="calls" type="number" min="0" step="1" inputmode="decimal" value="20"><span class="cunit">calls</span></div>
+
+          <label class="clabel" for="missed">How many of those go unanswered?<span class="chint">On a job, after hours, or on the other line.</span></label>
+          <div class="cfield"><input class="cnum" id="missed" type="number" min="0" max="100" step="1" inputmode="decimal" value="25"><span class="cunit">%</span></div>
+        </div>
+
+        <div class="cbox">
+          <h3>Quiet quotes</h3>
+          <label class="clabel" for="quotes">Quotes you send each week</label>
+          <div class="cfield"><input class="cnum" id="quotes" type="number" min="0" step="1" inputmode="decimal" value="8"><span class="cunit">quotes</span></div>
+
+          <label class="clabel" for="quiet">How many never get an answer, yes or no?</label>
+          <div class="cfield"><input class="cnum" id="quiet" type="number" min="0" max="100" step="1" inputmode="decimal" value="40"><span class="cunit">%</span></div>
+        </div>
+
+        <div class="cbox">
+          <h3>If every call and quote got followed up</h3>
+          <span class="chint">This is your estimate to set. Pick a starting point or type your own percentages.</span>
+          <div class="seg-group" role="group" aria-label="Recovery estimate starting point">
+            <button type="button" class="seg-btn" data-c="10" data-q="5" aria-pressed="false">Careful</button>
+            <button type="button" class="seg-btn" data-c="25" data-q="10" aria-pressed="true">Middle</button>
+            <button type="button" class="seg-btn" data-c="40" data-q="20" aria-pressed="false">Hopeful</button>
+          </div>
+
+          <label class="clabel" for="rc">Missed callers who still talk to you after a text back</label>
+          <div class="cfield"><input class="cnum" id="rc" type="number" min="0" max="100" step="1" inputmode="decimal" value="25"><span class="cunit">%</span></div>
+
+          <label class="clabel" for="rq">Quiet quotes that turn into a yes after follow-up</label>
+          <div class="cfield"><input class="cnum" id="rq" type="number" min="0" max="100" step="1" inputmode="decimal" value="10"><span class="cunit">%</span></div>
+
+          <label class="clabel" for="fee">One-time install cost (CAD)<span class="chint">Leave empty to hide payback lines.</span></label>
+          <div class="cfield"><span class="cunit">$</span><input class="cnum" id="fee" type="number" min="0" step="100" inputmode="decimal" value="2500"></div>
+        </div>
+
+        <div class="cbox">
+          <h3>Compare against renting monthly software</h3>
+          <label class="clabel" for="rent">Monthly software price<span class="chint">Default is Jobber Connect for one user ($139) plus AI Receptionist ($99), list prices in USD from getjobber.com/pricing (checked November 30, 2026). Type your own.</span></label>
+          <div class="cfield"><span class="cunit">US$</span><input class="cnum" id="rent" type="number" min="0" step="1" inputmode="decimal" value="238"><span class="cunit">a month</span></div>
+        </div>
+      </div>
+
+      <div class="cbox cout" aria-live="polite">
+        <h3>What follow-up could bring back</h3>
+        <div class="ccap">Recovered gross revenue each year</div>
+        <div class="cbig" id="yr">$0</div>
+        <div class="crow"><span>Each month</span><b id="mo">$0</b></div>
+        <div class="crow"><span>Jobs won back each month</span><b id="jobs">0</b></div>
+        <div class="crow"><span>What you keep after materials &amp; crew (year)</span><b id="pyr">$0</b></div>
+
+        <div class="cpay" id="pay" hidden></div>
+        <div class="cverdict" id="verdict" hidden></div>
+
+        <div class="ccap" id="capcost">Cost over three years</div>
+        <div class="crow" id="rowonce"><span>Pay once (you own it)</span><b id="once">$0</b></div>
+        <div class="crow" id="rowrent"><span>Rent software for 36 months</span><b id="rent3">$0</b></div>
+
+        <div class="ccap">Where it comes from, each month</div>
+        <div class="crow"><span>Unanswered calls</span><b id="mc">0</b></div>
+        <div class="crow"><span>Jobs won back from calls</span><b id="cj">0</b></div>
+        <div class="crow"><span>Revenue from calls</span><b id="cm">$0</b></div>
+        <div class="crow"><span>Quotes with no answer</span><b id="qq">0</b></div>
+        <div class="crow"><span>Jobs won back from quotes</span><b id="qj">0</b></div>
+        <div class="crow"><span>Revenue from quotes</span><b id="qm">$0</b></div>
+
+        <p class="cnote">An estimate from the numbers you enter, rather than a promise of volume. A month is counted as 4.33 weeks. Callers who answer a text back are assumed to become jobs at your usual close rate. Roofing (42.1%) and heating and cooling (44.5%) starting gross margins come from Statistics Canada industry averages; type your own figure if yours differs. Software rental is shown in USD and the one-time install in CAD as billed, without currency conversion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skeptical Owner FAQ -->
+  <section id="faq" class="faq-sec" aria-labelledby="faq-heading">
+    <h2 class="sec-h2" id="faq-heading">Questions owners ask</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Will my customers hate getting automated messages?</summary>
+        <p class="faq-ans">Every message uses plain wording in your business name that you read and sign off on before anything switches on. Quote follow-ups run during business hours, cap at three touches over ten days, halt the instant someone replies, and include an opt-out on every text. When a customer asks a specific question about their roof or furnace, their reply forwards straight to your phone instead of guessing.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does it pick up my quotes, and who owns the accounts?</summary>
+        <p class="faq-ans">You own every account, sheet, calendar, and phone number in your own name (you keep your main business number, and unanswered calls forward to your texting line). The follow-up tracker runs from a simple Google Sheet fed by your sent quotes, a quick form, or a CSV export. A direct live sync into Jobber or Housecall Pro isn't built yet, so tell me how you send quotes today and I'll tell you plainly up front whether it fits without extra typing. Optional changes after the included 30-day monitoring window are $150/hr CAD as needed, with zero retainer.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is following up on six-month-old quotes legal in Canada?</summary>
+        <p class="faq-ans">Canada's anti-spam law permits follow-up for six months after a customer asks you for a quote, which is why the week-one dig-out stops strictly at six months. Every message identifies your business and includes a one-word STOP opt-out. (This describes how the install is built and is not legal advice.)</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is my shop big enough for this to make sense?</summary>
+        <p class="faq-ans">The full install makes sense when what you keep on one extra job covers the $2,500 CAD fee, which for most trades means an average job around $6,000 or higher. If your typical ticket is smaller than that, tell me and I'll steer you to the $300 CAD missed-call text Starter instead.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Who are you, and how many shops have you installed this for?</summary>
+        <p class="faq-ans">I'm Elvin Peters, based here in Toronto. Before building follow-up installs for trades, I ran paid advertising across two regulated brands, managing about $1.5M a month and more than $50M in all. I am taking my first Toronto trade installs now, which is why half of the fee waits until the install has won you back a paid job.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="rfoot">
+    <div>
+      <h2>No pitch call needed unless the math works for your shop.</h2>
+      <p>If you run your numbers above and want to see a 15-minute live walkthrough with your company name on it, email <strong>elvin@elvinpeters.com</strong> with your trade and a good day to talk.</p>
+    </div>
+    <a class="rbtn rbtn-primary" href="mailto:elvin@elvinpeters.com?subject=15-minute%20Revenue%20Recovery%20walkthrough">Email elvin@elvinpeters.com</a>
+  </footer>
+
+  <p class="rsubfoot">Elvin Peters &middot; Toronto, Ontario &middot; <a href="/">elvinpeters.com</a></p>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* 6-Slide Deck Controller */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.stab'));
+  var slides = tabs.map(function (_, i) { return $('slide-' + i); });
+  var total = slides.length;
+  var cur = 0;
+
+  function showSlide(idx, focusTab) {
+    if (idx < 0 || idx >= total) return;
+    cur = idx;
+    for (var i = 0; i < total; i++) {
+      var active = i === cur;
+      tabs[i].setAttribute('aria-selected', active ? 'true' : 'false');
+      slides[i].hidden = !active;
+    }
+    $('slide-count').textContent = 'Slide ' + (cur + 1) + ' of ' + total;
+    $('prog-fill').style.width = Math.round(((cur + 1) / total) * 100) + '%';
+    $('prev-slide').disabled = cur === 0;
+    $('next-slide').textContent = cur === total - 1 ? 'Try calculator below \u2193' : 'Next slide \u2192';
+    if (focusTab) tabs[cur].focus();
+  }
+
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showSlide(parseInt(btn.getAttribute('data-idx'), 10), false);
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); showSlide((cur + 1) % total, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide((cur - 1 + total) % total, true); }
+    });
+  });
+
+  $('prev-slide').addEventListener('click', function () { showSlide(cur - 1, false); });
+  $('next-slide').addEventListener('click', function () {
+    if (cur === total - 1) {
+      var target = $('calculator');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      showSlide(cur + 1, false);
+    }
+  });
+
+  /* Touch swipe on slide shell */
+  var touchX = null;
+  var shell = document.querySelector('.deck-shell');
+  shell.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches.length === 1) touchX = e.touches[0].clientX;
+  }, { passive: true });
+  shell.addEventListener('touchend', function (e) {
+    if (touchX === null || !e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) {
+      if (dx < 0 && cur < total - 1) showSlide(cur + 1, false);
+      else if (dx > 0 && cur > 0) showSlide(cur - 1, false);
+    }
+  }, { passive: true });
+
+  /* Slide 4 Missed-Call 2-Tap Simulator (fictional sample data only) */
+  var simStage = 0;
+  var simFeed = $('sim-feed');
+  var simBtn = $('sim-step');
+  var simReset = $('sim-reset');
+  var simState = $('sim-state');
+
+  function renderSim() {
+    if (simStage === 0) {
+      simState.textContent = 'Tap step 1';
+      simFeed.innerHTML = '<div class="bubble bubble-sys">You\'re on a ladder and miss a new caller. Tap the button below to see what the homeowner receives within 60 seconds.</div>';
+      simBtn.hidden = false;
+      simBtn.textContent = '1. Simulate unanswered call';
+      simReset.hidden = true;
+    } else if (simStage === 1) {
+      simState.textContent = 'Auto-text sent';
+      simFeed.innerHTML =
+        '<div class="bubble bubble-sys"><strong>Sample Roofing:</strong> Sorry we missed your call. We\'re on a roof right now. Reply 1, 2, or 3 to grab an open estimate time, plus your street address and what you need looked at:<br>1) Thu 10:00 AM &middot; 2) Thu 2:30 PM &middot; 3) Fri 9:30 AM<br>(Reply STOP to opt out.)</div>';
+      simBtn.hidden = false;
+      simBtn.textContent = '2. Customer replies "2, 100 Example St, porch leak"';
+      simReset.hidden = false;
+    } else {
+      simState.textContent = 'Booked on calendar';
+      simFeed.innerHTML =
+        '<div class="bubble bubble-cust">2, 100 Example Street, leak over the back porch</div>' +
+        '<div class="bubble bubble-sys"><strong>Sample Roofing:</strong> Locked in for Thu 2:30 PM at 100 Example Street. Reply CHANGE if you need a different slot.</div>' +
+        '<div class="bubble bubble-ok">Owner alert sent to your phone: NEW ESTIMATE BOOKED &middot; Thu 2:30 PM &middot; 100 Example Street (leak over back porch).</div>';
+      simBtn.hidden = true;
+      simReset.hidden = false;
+    }
+  }
+  simBtn.addEventListener('click', function () { simStage = simStage === 0 ? 1 : 2; renderSim(); });
+  simReset.addEventListener('click', function () { simStage = 0; renderSim(); });
+
+  /* Private Browser-Only Payback Calculator (zero storage, zero network calls) */
+  var WEEKS = 52 / 12;
+  var STARTER = 300;
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function pct(id) { return Math.min(num(id), 100) / 100; }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
+  function count(n) { return (Math.round(n * 10) / 10).toLocaleString('en-CA'); }
+
+  function calc() {
+    var job = num('job');
+    var missedCalls = num('calls') * pct('missed') * WEEKS;
+    var callJobs = missedCalls * pct('rc') * pct('close');
+    var quietQuotes = num('quotes') * pct('quiet') * WEEKS;
+    var quoteJobs = quietQuotes * pct('rq');
+    var month = (callJobs + quoteJobs) * job;
+
+    $('mc').textContent = count(missedCalls);
+    $('cj').textContent = count(callJobs);
+    $('cm').textContent = money(callJobs * job);
+    $('qq').textContent = count(quietQuotes);
+    $('qj').textContent = count(quoteJobs);
+    $('qm').textContent = money(quoteJobs * job);
+    $('jobs').textContent = count(callJobs + quoteJobs);
+    $('mo').textContent = money(month);
+    $('yr').textContent = money(month * 12);
+
+    var margin = pct('margin');
+    var keepJob = job * margin;
+    var keepMonth = month * margin;
+    $('pyr').textContent = money(keepMonth * 12);
+
+    var fee = num('fee');
+    var pay = $('pay');
+    var v = $('verdict');
+
+    if (fee > 0 && keepMonth > 0 && keepJob > 0) {
+      var weeks = fee / (keepMonth / WEEKS);
+      pay.hidden = false;
+      pay.textContent = 'Counting only what you keep, the install pays for itself in about ' +
+        (weeks < 1 ? 'a week' : weeks < 9 ? Math.ceil(weeks) + ' weeks' : Math.ceil(weeks / WEEKS) + ' months') +
+        ', or ' + count(fee / keepJob) + ' of your average jobs.';
+    } else {
+      pay.hidden = true;
+    }
+
+    if (fee > 0 && keepJob > 0) {
+      var fit = keepJob >= fee ? 'yes' : keepJob >= STARTER ? 'mid' : 'no';
+      v.hidden = false;
+      v.className = 'cverdict ' + fit;
+      v.innerHTML = fit === 'yes'
+        ? '<b>Worth a look for your shop.</b>One recovered job leaves you about ' + money(keepJob) + ' after materials and crew, which covers the ' + money(fee) + ' install on its own.'
+        : fit === 'mid'
+        ? '<b>The $300 Starter is the better fit.</b>One extra job leaves you about ' + money(keepJob) + ', so it would take ' + count(fee / keepJob) + ' extra jobs to cover ' + money(fee) + '. The ' + money(STARTER) + ' missed-call text setup is covered by a single job.'
+        : '<b>Not a fit at this job size.</b>One extra job leaves you about ' + money(keepJob) + '. At that ticket size, paying for a custom follow-up install does not pencil out.';
+    } else {
+      v.hidden = true;
+    }
+
+    var rent = num('rent');
+    $('once').textContent = money(fee) + ' CAD';
+    $('rent3').textContent = money(rent * 36) + ' USD';
+    $('rowonce').hidden = !(fee > 0);
+    $('rowrent').hidden = !(rent > 0);
+    $('capcost').hidden = !(fee > 0 || rent > 0);
+  }
+
+  function tradeHint() {
+    var t = $('trade');
+    var named = t.value !== '';
+    if (named) $('margin').value = t.value;
+    $('mhint').textContent = named
+      ? 'Starts at the Statistics Canada gross margin for ' + t.options[t.selectedIndex].text.toLowerCase() + '. Type your own.'
+      : 'Type what you typically keep after materials and crew.';
+  }
+
+  $('trade').addEventListener('change', function () { tradeHint(); calc(); });
+  tradeHint();
+
+  Array.prototype.slice.call(document.querySelectorAll('.cnum')).forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      if (inp.id === 'rc' || inp.id === 'rq') {
+        Array.prototype.slice.call(document.querySelectorAll('.seg-btn')).forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      calc();
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('.seg-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      Array.prototype.slice.call(document.querySelectorAll('.seg-btn')).forEach(function (x) {
+        x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
+      });
+      $('rc').value = btn.getAttribute('data-c');
+      $('rq').value = btn.getAttribute('data-q');
+      calc();
+    });
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

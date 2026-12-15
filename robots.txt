@@ -8,5 +8,7 @@ Disallow: /thank-you/
 Disallow: /dl/
 Disallow: /oto/
 Disallow: /russia/
+Disallow: /revenue/
+Disallow: /rrs/
 
 Sitemap: https://elvinpeters.com/sitemap.xml
