@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revenue Recovery Walkthrough &amp; Payback Calculator &middot; Elvin Peters</title>
-<meta name="description" content="A 45-second walkthrough and private browser-only payback calculator for Toronto roofing, HVAC, renovation, and waterproofing owners.">
+<meta name="description" content="A 45-second walkthrough and private browser-only payback calculator for Toronto roofing, plumbing, HVAC, renovation, and waterproofing owners.">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="canonical" href="https://elvinpeters.com/revenue/">
 <link rel="icon" href="/favicon.png" type="image/png">
@@ -77,7 +77,7 @@ body {
 
 .rhero {
   padding: 36px 0 28px;
-  max-width: 780px;
+  max-width: 820px;
 }
 .reyebrow {
   display: inline-block;
@@ -100,7 +100,7 @@ h1 {
   font-size: var(--fs-lead);
   color: var(--ink-2);
   margin: 0 0 22px;
-  max-width: 62ch;
+  max-width: 66ch;
 }
 .rctas {
   display: flex;
@@ -131,7 +131,7 @@ h1 {
   color: var(--ink);
   border-color: var(--line-strong);
 }
-.rbtn:focus-visible, .rjump:focus-visible, .stab:focus-visible, .snav-btn:focus-visible, .sim-btn:focus-visible, .seg-btn:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+.rbtn:focus-visible, .rjump:focus-visible, .stab:focus-visible, .snav-btn:focus-visible, .sim-btn:focus-visible, .seg-btn:focus-visible, .jpill:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 3px solid var(--info);
   outline-offset: 2px;
 }
@@ -415,7 +415,7 @@ h1 {
   cursor: default;
 }
 
-/* Private Payback Calculator */
+/* Private Two-Way Payback Calculator */
 .calc-sec {
   margin-top: 48px;
   scroll-margin-top: 20px;
@@ -467,15 +467,18 @@ h1 {
   font-family: var(--sans);
   font-size: 18px;
   font-weight: 700;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: var(--ink);
 }
 .clabel {
   display: block;
   font-size: var(--fs-body);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
-  margin: 14px 0 4px;
+  margin: 16px 0 4px;
+}
+.clabel:first-of-type {
+  margin-top: 8px;
 }
 .chint {
   display: block;
@@ -483,12 +486,31 @@ h1 {
   font-weight: 400;
   color: var(--muted);
   margin-top: 2px;
+  line-height: 1.45;
 }
 .cfield {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: 6px;
+}
+.cdual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.cdual-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cor {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0 2px;
 }
 .cselect {
   font-family: var(--sans);
@@ -500,10 +522,10 @@ h1 {
   color: var(--ink);
   min-height: 46px;
   width: 100%;
-  max-width: 360px;
+  max-width: 420px;
 }
 .cnum {
-  width: 140px;
+  width: 118px;
   font-family: var(--sans);
   font-size: 18px;
   padding: 10px 12px;
@@ -514,9 +536,41 @@ h1 {
   min-height: 46px;
   font-variant-numeric: tabular-nums;
 }
+.cnum-sm {
+  width: 96px;
+}
 .cunit {
-  font-size: var(--fs-body);
+  font-size: var(--fs-sm);
   color: var(--muted);
+  white-space: nowrap;
+}
+.jpills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.jpill {
+  appearance: none;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.jpill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.cdivider {
+  height: 1px;
+  background: var(--line-soft);
+  margin: 18px 0 4px;
 }
 .seg-group {
   display: flex;
@@ -541,6 +595,38 @@ h1 {
   background: var(--ink);
   color: var(--panel);
   border-color: var(--ink);
+}
+.seg-summary {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.cmore {
+  margin-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 12px;
+}
+.cmore summary {
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent-ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}
+.cmore summary::-webkit-details-marker { display: none; }
+.cmore summary::after {
+  content: "+";
+  font-size: 18px;
+  color: var(--muted);
+}
+.cmore[open] summary::after { content: "\2212"; }
+.cmore-body {
+  padding-top: 6px;
 }
 
 .cout {
@@ -578,39 +664,41 @@ h1 {
   white-space: nowrap;
   color: var(--ink);
 }
-.cpay {
-  margin-top: 14px;
+.opt-cards {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.opt-card {
   padding: 12px 14px;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
   border-radius: var(--r-sm);
-  font-size: var(--fs-sm);
-  color: var(--ink);
-}
-.cverdict {
-  margin-top: 12px;
-  padding: 14px;
-  border-radius: var(--r-sm);
-  font-size: var(--fs-sm);
   border: 1px solid var(--line);
   background: var(--panel-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
 }
-.cverdict b {
-  display: block;
-  font-size: var(--fs-body);
-  margin-bottom: 4px;
-}
-.cverdict.yes {
+.opt-card.primary-fit {
   border-color: var(--ok);
 }
-.cverdict.yes b {
-  color: var(--ok);
+.opt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
 }
-.cverdict.mid {
-  border-color: var(--accent);
+.opt-head b {
+  font-size: var(--fs-body);
+  color: var(--ink);
 }
-.cverdict.mid b {
+.opt-price {
+  font-size: var(--fs-sm);
+  font-weight: 700;
   color: var(--accent-ink);
+  white-space: nowrap;
+}
+.opt-card.primary-fit .opt-head b {
+  color: var(--ok);
 }
 .cnote {
   font-size: var(--fs-label);
@@ -657,12 +745,11 @@ h1 {
 }
 .faq-item[open] summary::after { content: "\2212"; }
 .faq-ans {
-  padding: 0 0 18px;
+  padding: 12px 0 18px;
   font-size: var(--fs-body);
   color: var(--ink-2);
   margin: 0;
   border-top: 1px solid var(--line-soft);
-  padding-top: 12px;
 }
 
 /* Quiet Footer */
@@ -710,6 +797,10 @@ h1 {
   .slide-pane { padding: 20px 16px; }
   .deck-foot { padding: 12px 16px; }
   .rctas .rbtn { width: 100%; }
+  .cbox { padding: 16px; }
+  .cdual { gap: 8px; }
+  .cnum { width: 92px; padding: 10px; }
+  .cnum-sm { width: 70px; padding: 10px 8px; }
   .rfoot { padding: 22px 18px; }
 }
 </style>
@@ -722,9 +813,9 @@ h1 {
   </header>
 
   <section class="rhero">
-    <span class="reyebrow">For Toronto trades &middot; Roofing, HVAC, Renovation, Waterproofing</span>
+    <span class="reyebrow">For Toronto trades &middot; Roofing, Plumbing, HVAC, Renovation, Waterproofing</span>
     <h1>Turn quiet quotes and missed calls into booked jobs.</h1>
-    <p class="rlede">A 45-second walkthrough and a private payback calculator for owners whose average job is $6,000 or more. Nothing you type on this page is saved or sent anywhere, and there is no form to fill out.</p>
+    <p class="rlede">A 45-second walkthrough and a private payback calculator. The $2,500 CAD full system usually fits best when an average job is around $6,000 or more, and if you run smaller service calls (or prefer a smaller first step), standalone missed-call text-back is $300 CAD once. Plug in your own numbers below to see the payback time on both and decide what makes sense for your shop. Nothing you type here is saved or sent anywhere.</p>
     <div class="rctas">
       <a class="rbtn rbtn-primary" href="#walkthrough">Walk through how it works (6 slides)</a>
       <a class="rbtn rbtn-secondary" href="#calculator">Jump straight to the calculator</a>
@@ -751,7 +842,7 @@ h1 {
           <div>
             <p class="slide-kicker">Slide 1 of 6 &middot; The Quiet Pile</p>
             <h2>You already paid to measure those jobs.</h2>
-            <p class="slide-body">Say you send 25 quotes in a busy month. Eight book, three say no, and fourteen go quiet while you're up on the next job. On a $9,000 average job, that's more than $120,000 of work sitting in your sent folder with no answer either way. Most owners mean to call them back on Sunday night and run out of hours.</p>
+            <p class="slide-body">Say you send 25 quotes in a busy month. Eight book, three say no, and fourteen go quiet while you're on the next job. On a $9,000 average job, that's more than $120,000 of work sitting in your sent folder with no answer either way. Most owners mean to call them back on Sunday night and run out of hours.</p>
           </div>
           <div class="vis-card" aria-label="Example monthly quote tally">
             <p class="vis-title">Typical big-job month (example)</p>
@@ -777,7 +868,7 @@ h1 {
             <p class="vis-title">Sample check-in (approved by you first)</p>
             <div class="msg-box">
               <div class="msg-meta">From: Sample Roofing &middot; To: Homeowner</div>
-              "Hi Chris, checking back on the roof quote we sent in October. Did you get that taken care of, or would you still like it done this season? Either way is fine so I can update our schedule."
+              "Hi Chris, checking back on the quote we sent in October. Did you get that taken care of, or would you still like it done this season? Either way is fine so I can update our schedule."
             </div>
             <div class="stat-row"><span>Window covered on day one</span><b>Last 6 months (CASL limit)</b></div>
           </div>
@@ -810,15 +901,15 @@ h1 {
           <div>
             <p class="slide-kicker">Slide 4 of 6 &middot; Missed Calls Book Their Own Estimate</p>
             <h2>Unanswered callers pick an open time and text their address and job details.</h2>
-            <p class="slide-body">Keep your existing business phone number. When you can't grab a call on site, the caller gets a text within a minute offering three open estimate slots pulled around your calendar and asking for their street address and what job they need. Once they reply, the visit lands on your schedule and your phone gets the full card. Website leads also get a reply within five minutes.</p>
+            <p class="slide-body">Keep your existing business phone number. When you can't grab a call under a sink or up on a roof, the caller gets a text within a minute offering three open times pulled around your calendar and asking for their street address and what job they need. Once they reply, the visit lands on your schedule and your phone gets the full card. (Available inside the full system, or as a standalone missed-call text-back setup for $300 CAD once.)</p>
           </div>
           <div class="phone-sim" aria-live="polite">
             <div class="phone-head">
-              <span>Interactive Preview &middot; Sample Roofing</span>
+              <span>Interactive Preview &middot; Sample Trade Shop</span>
               <span id="sim-state">Tap step 1</span>
             </div>
             <div class="chat-feed" id="sim-feed">
-              <div class="bubble bubble-sys">You're on a ladder and miss a new caller. Tap the button below to see what the homeowner receives within 60 seconds.</div>
+              <div class="bubble bubble-sys">You're on the tools and miss a new caller. Tap the button below to see what the homeowner receives within 60 seconds.</div>
             </div>
             <div class="sim-actions">
               <button type="button" class="sim-btn" id="sim-step">1. Simulate unanswered call</button>
@@ -834,7 +925,7 @@ h1 {
           <div>
             <p class="slide-kicker">Slide 5 of 6 &middot; Monday 7:00 AM Scoreboard</p>
             <h2>One plain page every Monday morning. No new software login to babysit.</h2>
-            <p class="slide-body">Every Monday at 7:00 AM, one summary lands in your inbox: quotes sent, quotes chased, jobs won back, jobs marked no, missed callers booked, and who still needs a call. Review requests after finished jobs and reminders on overdue invoices are included in the install too. Everything runs inside accounts under your own name, so if we never speak again, you own all of it and it keeps running.</p>
+            <p class="slide-body">Every Monday at 7:00 AM, one summary lands in your inbox: quotes sent, quotes chased, jobs won back, jobs marked no, missed callers booked, and who still needs a call. Website lead replies within five minutes, review requests after finished jobs, and reminders on overdue invoices are included in the full install too. Everything runs inside accounts under your own name, so if we never speak again, you own all of it and it keeps running.</p>
           </div>
           <div class="vis-card" aria-label="Sample Monday morning summary">
             <p class="vis-title">Monday 7:00 AM inbox summary (sample)</p>
@@ -855,14 +946,14 @@ h1 {
           <div>
             <p class="slide-kicker">Slide 6 of 6 &middot; Price &amp; The 60-Day Guarantee</p>
             <h2>$2,500 CAD once (HST included). Pay the second half only after it wins back a job.</h2>
-            <p class="slide-body">Setup takes 7 days once we connect your accounts, and I monitor the first 30 days at no charge. You pay $1,250 CAD to start, and the remaining $1,250 CAD is due only once a quiet quote or missed caller comes back after follow-up and books a paid job. If no job is recovered within 60 days after it's switched on, you never owe the second half and you keep everything installed. There is no monthly fee to me; your text provider bills you directly for your texting line (about $1.15 USD a month plus a few cents per text).</p>
+            <p class="slide-body">Full setup takes 7 days once we connect your accounts, and I monitor the first 30 days at no charge. You pay $1,250 CAD to start, and the remaining $1,250 CAD is due only once a quiet quote or missed caller comes back after follow-up and books a paid job. If no job is recovered within 60 days after it's switched on, you never owe the second half and you keep everything installed. If you only want standalone missed-call text-back, that's $300 CAD once, paid after you see it working on your phone. Either way, there is no monthly fee to me; your text provider bills you directly for your texting line (about $1.15 USD a month plus a few cents per text).</p>
           </div>
           <div class="vis-card" aria-label="Payment split and guarantee summary">
-            <p class="vis-title">How the risk is split</p>
+            <p class="vis-title">Two ways to buy (both owned by you)</p>
             <div class="stat-list">
-              <div class="stat-row"><span>To start the 7-day install</span><b>$1,250 CAD (HST in)</b></div>
-              <div class="stat-row highlight"><span>Second half due only after 1 recovered job</span><b>$1,250 CAD (HST in)</b></div>
-              <div class="stat-row"><span>If 0 jobs recovered in 60 days</span><b>$0 owed &middot; you keep it all</b></div>
+              <div class="stat-row"><span>Full System: to start 7-day install</span><b>$1,250 CAD (HST in)</b></div>
+              <div class="stat-row highlight"><span>Second half due only after 1 recovered job</span><b>$1,250 CAD (60-day cap)</b></div>
+              <div class="stat-row"><span>Standalone Missed-Call Text-Back only</span><b>$300 CAD once (on delivery)</b></div>
               <div class="stat-row"><span>Monthly retainer to Elvin</span><b>$0 / month</b></div>
             </div>
           </div>
@@ -879,103 +970,189 @@ h1 {
     </div>
   </section>
 
-  <!-- Private Browser Payback Calculator -->
+  <!-- Private Simplified Two-Way Payback Calculator -->
   <section id="calculator" class="calc-sec" aria-labelledby="calc-heading">
     <div class="priv-pill">100% Browser-Only &middot; Zero Data Saved or Sent</div>
-    <h2 class="sec-h2" id="calc-heading">Estimate how fast one recovered job pays back the install.</h2>
-    <p class="sec-sub">The starting figures below are examples. Put in your own numbers. Every calculation runs locally in your browser; nothing you enter is stored, logged, or sent anywhere.</p>
+    <h2 class="sec-h2" id="calc-heading">See how fast your own numbers pay back the install.</h2>
+    <p class="sec-sub">Type whole numbers or percentages in either box and the other side updates automatically. Every calculation runs locally in your browser; nothing you enter is stored, logged, or sent anywhere.</p>
 
     <div class="calc-grid">
       <div>
+        <!-- Card 1: Trade & Job -->
         <div class="cbox">
-          <h3>Your jobs</h3>
-          <label class="clabel" for="job">Average job value</label>
-          <div class="cfield"><span class="cunit">$</span><input class="cnum" id="job" type="number" min="0" step="100" inputmode="decimal" value="8000"></div>
-
-          <label class="clabel" for="close">Of new calls or leads you speak to, how many become jobs?</label>
-          <div class="cfield"><input class="cnum" id="close" type="number" min="0" max="100" step="1" inputmode="decimal" value="30"><span class="cunit">%</span></div>
+          <h3>1. Your trade &amp; typical job</h3>
 
           <label class="clabel" for="trade">Your trade</label>
           <div class="cfield">
             <select class="cselect" id="trade">
-              <option value="42.1">Roofing</option>
-              <option value="44.5">Heating and cooling</option>
-              <option value="">Renovation, waterproofing, windows, or other</option>
+              <option value="roofing" data-margin="30" data-statcan="42.1" data-group="roofing">Roofing</option>
+              <option value="plumbing" data-margin="32" data-statcan="44.5" data-group="plumbing and HVAC">Plumbing</option>
+              <option value="hvac" data-margin="32" data-statcan="44.5" data-group="plumbing and HVAC">Heating and cooling (HVAC)</option>
+              <option value="reno" data-margin="25">Renovation and remodelling</option>
+              <option value="waterproofing" data-margin="30">Waterproofing and foundations</option>
+              <option value="windows" data-margin="28">Windows, doors, and exteriors</option>
+              <option value="electrical" data-margin="30">Electrical</option>
+              <option value="other" data-margin="25">Other trade</option>
             </select>
           </div>
 
-          <label class="clabel" for="margin">What you keep from a job after materials and crew<span class="chint" id="mhint"></span></label>
-          <div class="cfield"><input class="cnum" id="margin" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="42.1"><span class="cunit">%</span></div>
+          <label class="clabel" for="job">Average job value</label>
+          <div class="cfield">
+            <span class="cunit">$</span>
+            <input class="cnum" id="job" type="number" min="0" step="50" inputmode="decimal" value="8000">
+          </div>
+          <div class="jpills" role="group" aria-label="Quick average job amounts">
+            <button type="button" class="jpill" data-job="750">$750</button>
+            <button type="button" class="jpill" data-job="2500">$2,500</button>
+            <button type="button" class="jpill" data-job="6000">$6,000</button>
+            <button type="button" class="jpill" data-job="12000">$12,000</button>
+          </div>
+
+          <label class="clabel" for="keepDollar">What you keep from a job after materials, crew, and job costs<span class="chint" id="mhint"></span></label>
+          <div class="cdual">
+            <div class="cdual-item">
+              <span class="cunit">$</span>
+              <input class="cnum" id="keepDollar" type="number" min="0" step="50" inputmode="decimal" value="2400" aria-label="Dollars kept per job">
+              <span class="cunit">kept</span>
+            </div>
+            <span class="cor">or</span>
+            <div class="cdual-item">
+              <input class="cnum cnum-sm" id="margin" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="30" aria-label="Percentage kept per job">
+              <span class="cunit">%</span>
+            </div>
+          </div>
         </div>
 
+        <!-- Card 2: Weekly Calls & Quotes (Two-Way Counts <-> %) -->
         <div class="cbox">
-          <h3>Unanswered calls</h3>
+          <h3>2. Missed calls &amp; quiet quotes each week</h3>
+
           <label class="clabel" for="calls">Calls from new customers each week</label>
-          <div class="cfield"><input class="cnum" id="calls" type="number" min="0" step="1" inputmode="decimal" value="20"><span class="cunit">calls</span></div>
+          <div class="cfield">
+            <input class="cnum cnum-sm" id="calls" type="number" min="0" step="1" inputmode="decimal" value="20">
+            <span class="cunit">total calls / week</span>
+          </div>
 
-          <label class="clabel" for="missed">How many of those go unanswered?<span class="chint">On a job, after hours, or on the other line.</span></label>
-          <div class="cfield"><input class="cnum" id="missed" type="number" min="0" max="100" step="1" inputmode="decimal" value="25"><span class="cunit">%</span></div>
+          <label class="clabel" for="missedCount">How many of those go unanswered?<span class="chint">Type a count or a percentage (on the tools, after hours, or on another line).</span></label>
+          <div class="cdual">
+            <div class="cdual-item">
+              <input class="cnum cnum-sm" id="missedCount" type="number" min="0" step="1" inputmode="decimal" value="5" aria-label="Unanswered calls per week">
+              <span class="cunit">missed / wk</span>
+            </div>
+            <span class="cor">or</span>
+            <div class="cdual-item">
+              <input class="cnum cnum-sm" id="missed" type="number" min="0" max="100" step="1" inputmode="decimal" value="25" aria-label="Percentage of calls unanswered">
+              <span class="cunit">%</span>
+            </div>
+          </div>
+
+          <div class="cdivider" aria-hidden="true"></div>
+
+          <label class="clabel" for="quotes">Quotes you send each week<span class="chint">Set to 0 if you book service calls without sending written quotes.</span></label>
+          <div class="cfield">
+            <input class="cnum cnum-sm" id="quotes" type="number" min="0" step="1" inputmode="decimal" value="10">
+            <span class="cunit">total quotes / week</span>
+          </div>
+
+          <label class="clabel" for="quietCount">How many never get an answer, yes or no?</label>
+          <div class="cdual">
+            <div class="cdual-item">
+              <input class="cnum cnum-sm" id="quietCount" type="number" min="0" step="1" inputmode="decimal" value="4" aria-label="Quiet quotes per week">
+              <span class="cunit">quiet / wk</span>
+            </div>
+            <span class="cor">or</span>
+            <div class="cdual-item">
+              <input class="cnum cnum-sm" id="quiet" type="number" min="0" max="100" step="1" inputmode="decimal" value="40" aria-label="Percentage of quotes with no answer">
+              <span class="cunit">%</span>
+            </div>
+          </div>
         </div>
 
+        <!-- Card 3: Recovery Estimate + Collapsible Fine-Tuning -->
         <div class="cbox">
-          <h3>Quiet quotes</h3>
-          <label class="clabel" for="quotes">Quotes you send each week</label>
-          <div class="cfield"><input class="cnum" id="quotes" type="number" min="0" step="1" inputmode="decimal" value="8"><span class="cunit">quotes</span></div>
-
-          <label class="clabel" for="quiet">How many never get an answer, yes or no?</label>
-          <div class="cfield"><input class="cnum" id="quiet" type="number" min="0" max="100" step="1" inputmode="decimal" value="40"><span class="cunit">%</span></div>
-        </div>
-
-        <div class="cbox">
-          <h3>If every call and quote got followed up</h3>
-          <span class="chint">This is your estimate to set. Pick a starting point or type your own percentages.</span>
+          <h3>3. If every call and quote got followed up</h3>
+          <span class="chint">Pick a conservative, middle, or hopeful recovery rate, or open the drawer below to adjust any assumption.</span>
           <div class="seg-group" role="group" aria-label="Recovery estimate starting point">
             <button type="button" class="seg-btn" data-c="10" data-q="5" aria-pressed="false">Careful</button>
             <button type="button" class="seg-btn" data-c="25" data-q="10" aria-pressed="true">Middle</button>
             <button type="button" class="seg-btn" data-c="40" data-q="20" aria-pressed="false">Hopeful</button>
           </div>
+          <p class="seg-summary" id="seg-summary">Current setting: 25% of missed callers reply to text-back (and 3 out of 10 book), 10% of quiet quotes turn into a yes.</p>
 
-          <label class="clabel" for="rc">Missed callers who still talk to you after a text back</label>
-          <div class="cfield"><input class="cnum" id="rc" type="number" min="0" max="100" step="1" inputmode="decimal" value="25"><span class="cunit">%</span></div>
+          <details class="cmore">
+            <summary>Fine-tune close rate, recovery %, or software comparison</summary>
+            <div class="cmore-body">
+              <label class="clabel" for="closeTen">When you do speak to new callers, how many turn into booked jobs?</label>
+              <div class="cdual">
+                <div class="cdual-item">
+                  <input class="cnum cnum-sm" id="closeTen" type="number" min="0" max="10" step="0.5" inputmode="decimal" value="3" aria-label="Booked jobs out of 10 callers">
+                  <span class="cunit">out of 10</span>
+                </div>
+                <span class="cor">or</span>
+                <div class="cdual-item">
+                  <input class="cnum cnum-sm" id="close" type="number" min="0" max="100" step="1" inputmode="decimal" value="30" aria-label="Close rate percentage">
+                  <span class="cunit">%</span>
+                </div>
+              </div>
 
-          <label class="clabel" for="rq">Quiet quotes that turn into a yes after follow-up</label>
-          <div class="cfield"><input class="cnum" id="rq" type="number" min="0" max="100" step="1" inputmode="decimal" value="10"><span class="cunit">%</span></div>
+              <label class="clabel" for="rc">Missed callers who still talk to you after a text back</label>
+              <div class="cfield"><input class="cnum cnum-sm" id="rc" type="number" min="0" max="100" step="1" inputmode="decimal" value="25"><span class="cunit">%</span></div>
 
-          <label class="clabel" for="fee">One-time install cost (CAD)<span class="chint">Leave empty to hide payback lines.</span></label>
-          <div class="cfield"><span class="cunit">$</span><input class="cnum" id="fee" type="number" min="0" step="100" inputmode="decimal" value="2500"></div>
-        </div>
+              <label class="clabel" for="rq">Quiet quotes that turn into a yes after follow-up</label>
+              <div class="cfield"><input class="cnum cnum-sm" id="rq" type="number" min="0" max="100" step="1" inputmode="decimal" value="10"><span class="cunit">%</span></div>
 
-        <div class="cbox">
-          <h3>Compare against renting monthly software</h3>
-          <label class="clabel" for="rent">Monthly software price<span class="chint">Default is Jobber Connect for one user ($139) plus AI Receptionist ($99), list prices in USD from getjobber.com/pricing (checked November 30, 2026). Type your own.</span></label>
-          <div class="cfield"><span class="cunit">US$</span><input class="cnum" id="rent" type="number" min="0" step="1" inputmode="decimal" value="238"><span class="cunit">a month</span></div>
+              <label class="clabel" for="fee">Full-system one-time cost (CAD)</label>
+              <div class="cfield"><span class="cunit">$</span><input class="cnum" id="fee" type="number" min="0" step="100" inputmode="decimal" value="2500"></div>
+
+              <label class="clabel" for="rent">Monthly software rental to compare<span class="chint">Default is Jobber Connect for one user ($139) plus AI Receptionist ($99), list prices in USD from getjobber.com/pricing (checked November 30, 2026).</span></label>
+              <div class="cfield"><span class="cunit">US$</span><input class="cnum cnum-sm" id="rent" type="number" min="0" step="1" inputmode="decimal" value="238"><span class="cunit">a month</span></div>
+            </div>
+          </details>
         </div>
       </div>
 
+      <!-- Right Column: Sticky Results & Both Payback Options -->
       <div class="cbox cout" aria-live="polite">
         <h3>What follow-up could bring back</h3>
         <div class="ccap">Recovered gross revenue each year</div>
         <div class="cbig" id="yr">$0</div>
-        <div class="crow"><span>Each month</span><b id="mo">$0</b></div>
+        <div class="crow"><span>Recovered each month</span><b id="mo">$0</b></div>
         <div class="crow"><span>Jobs won back each month</span><b id="jobs">0</b></div>
         <div class="crow"><span>What you keep after materials &amp; crew (year)</span><b id="pyr">$0</b></div>
+        <div class="crow"><span>What you keep per average job</span><b id="pjob">$0</b></div>
 
-        <div class="cpay" id="pay" hidden></div>
-        <div class="cverdict" id="verdict" hidden></div>
+        <div class="ccap">Payback timeline (counting only what you keep)</div>
+        <div class="opt-cards">
+          <div class="opt-card" id="opt-full">
+            <div class="opt-head">
+              <b>Full System (quotes + missed calls)</b>
+              <span class="opt-price" id="opt-full-price">$2,500 CAD once</span>
+            </div>
+            <div id="opt-full-body">Enter your numbers to see payback speed.</div>
+          </div>
+          <div class="opt-card" id="opt-starter">
+            <div class="opt-head">
+              <b>Missed-Call Text-Back Starter (calls only)</b>
+              <span class="opt-price">$300 CAD once</span>
+            </div>
+            <div id="opt-starter-body">Enter unanswered calls to see text-back payback speed.</div>
+          </div>
+        </div>
 
-        <div class="ccap" id="capcost">Cost over three years</div>
-        <div class="crow" id="rowonce"><span>Pay once (you own it)</span><b id="once">$0</b></div>
-        <div class="crow" id="rowrent"><span>Rent software for 36 months</span><b id="rent3">$0</b></div>
+        <div class="ccap" id="capcost">Three-year cost: own vs. rent</div>
+        <div class="crow" id="rowonce"><span>Full System, paid once (you own it)</span><b id="once">$2,500 CAD</b></div>
+        <div class="crow"><span>Text-Back Starter, paid once</span><b>$300 CAD</b></div>
+        <div class="crow" id="rowrent"><span>Rent monthly software for 36 months</span><b id="rent3">$8,568 USD</b></div>
 
-        <div class="ccap">Where it comes from, each month</div>
-        <div class="crow"><span>Unanswered calls</span><b id="mc">0</b></div>
+        <div class="ccap">Monthly breakdown</div>
+        <div class="crow"><span>Unanswered calls / month</span><b id="mc">0</b></div>
         <div class="crow"><span>Jobs won back from calls</span><b id="cj">0</b></div>
-        <div class="crow"><span>Revenue from calls</span><b id="cm">$0</b></div>
-        <div class="crow"><span>Quotes with no answer</span><b id="qq">0</b></div>
+        <div class="crow"><span>Gross revenue from calls</span><b id="cm">$0</b></div>
+        <div class="crow"><span>Quiet quotes / month</span><b id="qq">0</b></div>
         <div class="crow"><span>Jobs won back from quotes</span><b id="qj">0</b></div>
-        <div class="crow"><span>Revenue from quotes</span><b id="qm">$0</b></div>
+        <div class="crow"><span>Gross revenue from quotes</span><b id="qm">$0</b></div>
 
-        <p class="cnote">An estimate from the numbers you enter, rather than a promise of volume. A month is counted as 4.33 weeks. Callers who answer a text back are assumed to become jobs at your usual close rate. Roofing (42.1%) and heating and cooling (44.5%) starting gross margins come from Statistics Canada industry averages; type your own figure if yours differs. Software rental is shown in USD and the one-time install in CAD as billed, without currency conversion.</p>
+        <p class="cnote">An estimate from the numbers you enter, rather than a promise of volume. A month is counted as 4.33 weeks. Callers who answer a text back are assumed to become jobs at your close rate. Starting margins for roofing (30%) and plumbing or HVAC (32%) are intentionally set below Statistics Canada's industry gross margins (42.1% for roofing, NAICS 23816; 44.5% for plumbing, heating, and air-conditioning, NAICS 23822) so payback estimates stay conservative after truck and job expenses. Software rental is shown in USD and one-time installs in CAD as billed, without currency conversion.</p>
       </div>
     </div>
   </section>
@@ -986,7 +1163,7 @@ h1 {
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>Will my customers hate getting automated messages?</summary>
-        <p class="faq-ans">Every message uses plain wording in your business name that you read and sign off on before anything switches on. Quote follow-ups run during business hours, cap at three touches over ten days, halt the instant someone replies, and include an opt-out on every text. When a customer asks a specific question about their roof or furnace, their reply forwards straight to your phone instead of guessing.</p>
+        <p class="faq-ans">Every message uses plain wording in your business name that you read and sign off on before anything switches on. Quote follow-ups run during business hours, cap at three touches over ten days, halt the instant someone replies, and include an opt-out on every text. When a customer asks a specific question about their plumbing, roof, or furnace, their reply forwards straight to your phone instead of guessing.</p>
       </details>
       <details class="faq-item">
         <summary>How does it pick up my quotes, and who owns the accounts?</summary>
@@ -997,12 +1174,12 @@ h1 {
         <p class="faq-ans">Canada's anti-spam law permits follow-up for six months after a customer asks you for a quote, which is why the week-one dig-out stops strictly at six months. Every message identifies your business and includes a one-word STOP opt-out. (This describes how the install is built and is not legal advice.)</p>
       </details>
       <details class="faq-item">
-        <summary>Is my shop big enough for this to make sense?</summary>
-        <p class="faq-ans">The full install makes sense when what you keep on one extra job covers the $2,500 CAD fee, which for most trades means an average job around $6,000 or higher. If your typical ticket is smaller than that, tell me and I'll steer you to the $300 CAD missed-call text Starter instead.</p>
+        <summary>How do I choose between the $2,500 full system and the $300 text-back Starter?</summary>
+        <p class="faq-ans">It comes down to your job size and how fast you want the install paid back. Shops doing $6,000+ installs or renovations usually recover the $2,500 full system on a single quiet quote, while service plumbers, electricians, or smaller-ticket shops can either judge the multi-job payback window in the calculator above or start with standalone missed-call text-back for $300 CAD once (paid after you see it working on your phone).</p>
       </details>
       <details class="faq-item">
         <summary>Who are you, and how many shops have you installed this for?</summary>
-        <p class="faq-ans">I'm Elvin Peters, based here in Toronto. Before building follow-up installs for trades, I ran paid advertising across two regulated brands, managing about $1.5M a month and more than $50M in all. I am taking my first Toronto trade installs now, which is why half of the fee waits until the install has won you back a paid job.</p>
+        <p class="faq-ans">I'm Elvin Peters, based here in Toronto. Before building follow-up installs for trades, I ran paid advertising across two regulated brands, managing about $1.5M a month and more than $50M in all. I am taking my first Toronto trade installs now, which is why half of the full-system fee waits until the install has won you back a paid job, and why the $300 Starter is paid only after it's working in front of you.</p>
       </details>
     </div>
   </section>
@@ -1010,9 +1187,9 @@ h1 {
   <footer class="rfoot">
     <div>
       <h2>No pitch call needed unless the math works for your shop.</h2>
-      <p>If you run your numbers above and want to see a 15-minute live walkthrough with your company name on it, email <strong>elvin@elvinpeters.com</strong> with your trade and a good day to talk.</p>
+      <p>If you run your numbers above and want to see a 15-minute live walkthrough with your company name on it (or want the $300 missed-call text-back set up), email <strong>elvin@elvinpeters.com</strong> with your trade and a good day to talk.</p>
     </div>
-    <a class="rbtn rbtn-primary" href="mailto:elvin@elvinpeters.com?subject=15-minute%20Revenue%20Recovery%20walkthrough">Email elvin@elvinpeters.com</a>
+    <a class="rbtn rbtn-primary" href="mailto:elvin@elvinpeters.com?subject=Revenue%20Recovery%20walkthrough">Email elvin@elvinpeters.com</a>
   </footer>
 
   <p class="rsubfoot">Elvin Peters &middot; Toronto, Ontario &middot; <a href="/">elvinpeters.com</a></p>
@@ -1089,23 +1266,23 @@ h1 {
   function renderSim() {
     if (simStage === 0) {
       simState.textContent = 'Tap step 1';
-      simFeed.innerHTML = '<div class="bubble bubble-sys">You\'re on a ladder and miss a new caller. Tap the button below to see what the homeowner receives within 60 seconds.</div>';
+      simFeed.innerHTML = '<div class="bubble bubble-sys">You\'re on the tools and miss a new caller. Tap the button below to see what the homeowner receives within 60 seconds.</div>';
       simBtn.hidden = false;
       simBtn.textContent = '1. Simulate unanswered call';
       simReset.hidden = true;
     } else if (simStage === 1) {
       simState.textContent = 'Auto-text sent';
       simFeed.innerHTML =
-        '<div class="bubble bubble-sys"><strong>Sample Roofing:</strong> Sorry we missed your call. We\'re on a roof right now. Reply 1, 2, or 3 to grab an open estimate time, plus your street address and what you need looked at:<br>1) Thu 10:00 AM &middot; 2) Thu 2:30 PM &middot; 3) Fri 9:30 AM<br>(Reply STOP to opt out.)</div>';
+        '<div class="bubble bubble-sys"><strong>Sample Plumbing &amp; Roofing:</strong> Sorry we missed your call. We\'re on a job right now. Reply 1, 2, or 3 to grab an open visit time, plus your street address and what needs looking at:<br>1) Thu 10:00 AM &middot; 2) Thu 2:30 PM &middot; 3) Fri 9:30 AM<br>(Reply STOP to opt out.)</div>';
       simBtn.hidden = false;
-      simBtn.textContent = '2. Customer replies "2, 100 Example St, porch leak"';
+      simBtn.textContent = '2. Customer replies "2, 100 Example St, leak"';
       simReset.hidden = false;
     } else {
       simState.textContent = 'Booked on calendar';
       simFeed.innerHTML =
-        '<div class="bubble bubble-cust">2, 100 Example Street, leak over the back porch</div>' +
-        '<div class="bubble bubble-sys"><strong>Sample Roofing:</strong> Locked in for Thu 2:30 PM at 100 Example Street. Reply CHANGE if you need a different slot.</div>' +
-        '<div class="bubble bubble-ok">Owner alert sent to your phone: NEW ESTIMATE BOOKED &middot; Thu 2:30 PM &middot; 100 Example Street (leak over back porch).</div>';
+        '<div class="bubble bubble-cust">2, 100 Example Street, shutoff valve leak</div>' +
+        '<div class="bubble bubble-sys"><strong>Sample Plumbing &amp; Roofing:</strong> Locked in for Thu 2:30 PM at 100 Example Street. Reply CHANGE if you need a different slot.</div>' +
+        '<div class="bubble bubble-ok">Owner alert sent to your phone: NEW VISIT BOOKED &middot; Thu 2:30 PM &middot; 100 Example Street (shutoff valve leak).</div>';
       simBtn.hidden = true;
       simReset.hidden = false;
     }
@@ -1113,63 +1290,132 @@ h1 {
   simBtn.addEventListener('click', function () { simStage = simStage === 0 ? 1 : 2; renderSim(); });
   simReset.addEventListener('click', function () { simStage = 0; renderSim(); });
 
-  /* Private Browser-Only Payback Calculator (zero storage, zero network calls) */
+  /* Private Browser-Only Two-Way Payback Calculator */
   var WEEKS = 52 / 12;
   var STARTER = 300;
+  var missedMode = 'count';
+  var quietMode = 'count';
+
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
   function pct(id) { return Math.min(num(id), 100) / 100; }
+  function round1(n) { return Math.round(n * 10) / 10; }
   function money(n) { return '$' + Math.round(n).toLocaleString('en-CA'); }
-  function count(n) { return (Math.round(n * 10) / 10).toLocaleString('en-CA'); }
+  function count(n) { return round1(n).toLocaleString('en-CA'); }
+
+  function formatSpan(weeks) {
+    if (weeks < 1) return 'under a week';
+    if (weeks < 9) {
+      var w = Math.ceil(weeks);
+      return 'about ' + w + (w === 1 ? ' week' : ' weeks');
+    }
+    var m = Math.ceil(weeks / WEEKS);
+    return 'about ' + m + (m === 1 ? ' month' : ' months');
+  }
+
+  /* Two-way sync helpers */
+  function syncKeepDollarFromPct() {
+    $('keepDollar').value = Math.round(num('job') * pct('margin'));
+  }
+  function syncKeepPctFromDollar() {
+    var j = num('job');
+    var d = num('keepDollar');
+    $('margin').value = j > 0 ? round1(Math.min((d / j) * 100, 100)) : 0;
+  }
+  function syncMissedFromCount() {
+    var mc = num('missedCount');
+    var totalCalls = num('calls');
+    if (mc > totalCalls) {
+      totalCalls = mc;
+      $('calls').value = mc;
+    }
+    $('missed').value = totalCalls > 0 ? round1((mc / totalCalls) * 100) : 0;
+  }
+  function syncMissedFromPct() {
+    $('missedCount').value = round1(num('calls') * pct('missed'));
+  }
+  function syncQuietFromCount() {
+    var qc = num('quietCount');
+    var totalQuotes = num('quotes');
+    if (qc > totalQuotes) {
+      totalQuotes = qc;
+      $('quotes').value = qc;
+    }
+    $('quiet').value = totalQuotes > 0 ? round1((qc / totalQuotes) * 100) : 0;
+  }
+  function syncQuietFromPct() {
+    $('quietCount').value = round1(num('quotes') * pct('quiet'));
+  }
+  function syncCloseFromTen() {
+    var c10 = Math.min(num('closeTen'), 10);
+    $('close').value = round1(c10 * 10);
+  }
+  function syncCloseFromPct() {
+    $('closeTen').value = round1(Math.min(num('close'), 100) / 10);
+  }
+
+  function updateSummaryLine() {
+    var c10 = round1(Math.min(num('close'), 100) / 10);
+    $('seg-summary').textContent = 'Current setting: ' + round1(num('rc')) + '% of missed callers reply to text-back (and ' + c10 + ' out of 10 book), ' + round1(num('rq')) + '% of quiet quotes turn into a yes.';
+  }
 
   function calc() {
+    updateSummaryLine();
     var job = num('job');
-    var missedCalls = num('calls') * pct('missed') * WEEKS;
-    var callJobs = missedCalls * pct('rc') * pct('close');
-    var quietQuotes = num('quotes') * pct('quiet') * WEEKS;
-    var quoteJobs = quietQuotes * pct('rq');
-    var month = (callJobs + quoteJobs) * job;
+    var keepJob = num('keepDollar');
+    if (job > 0 && keepJob === 0 && num('margin') > 0) {
+      keepJob = job * pct('margin');
+    }
 
-    $('mc').textContent = count(missedCalls);
-    $('cj').textContent = count(callJobs);
-    $('cm').textContent = money(callJobs * job);
-    $('qq').textContent = count(quietQuotes);
-    $('qj').textContent = count(quoteJobs);
-    $('qm').textContent = money(quoteJobs * job);
-    $('jobs').textContent = count(callJobs + quoteJobs);
-    $('mo').textContent = money(month);
-    $('yr').textContent = money(month * 12);
+    var missedCallsMo = num('missedCount') * WEEKS;
+    var callJobsMo = missedCallsMo * pct('rc') * pct('close');
+    var quietQuotesMo = num('quietCount') * WEEKS;
+    var quoteJobsMo = quietQuotesMo * pct('rq');
 
-    var margin = pct('margin');
-    var keepJob = job * margin;
-    var keepMonth = month * margin;
-    $('pyr').textContent = money(keepMonth * 12);
+    var totalJobsMo = callJobsMo + quoteJobsMo;
+    var grossMonth = totalJobsMo * job;
+    var keepCallMonth = callJobsMo * keepJob;
+    var keepTotalMonth = totalJobsMo * keepJob;
+
+    $('mc').textContent = count(missedCallsMo);
+    $('cj').textContent = count(callJobsMo);
+    $('cm').textContent = money(callJobsMo * job);
+    $('qq').textContent = count(quietQuotesMo);
+    $('qj').textContent = count(quoteJobsMo);
+    $('qm').textContent = money(quoteJobsMo * job);
+
+    $('jobs').textContent = count(totalJobsMo);
+    $('mo').textContent = money(grossMonth);
+    $('yr').textContent = money(grossMonth * 12);
+    $('pyr').textContent = money(keepTotalMonth * 12);
+    $('pjob').textContent = money(keepJob);
 
     var fee = num('fee');
-    var pay = $('pay');
-    var v = $('verdict');
+    $('opt-full-price').textContent = fee > 0 ? money(fee) + ' CAD once' : 'Custom fee';
+    var fullCard = $('opt-full');
+    var starterCard = $('opt-starter');
 
-    if (fee > 0 && keepMonth > 0 && keepJob > 0) {
-      var weeks = fee / (keepMonth / WEEKS);
-      pay.hidden = false;
-      pay.textContent = 'Counting only what you keep, the install pays for itself in about ' +
-        (weeks < 1 ? 'a week' : weeks < 9 ? Math.ceil(weeks) + ' weeks' : Math.ceil(weeks / WEEKS) + ' months') +
-        ', or ' + count(fee / keepJob) + ' of your average jobs.';
+    /* Side-by-side payback tolerance readout */
+    if (fee > 0 && keepTotalMonth > 0 && keepJob > 0) {
+      var fullWeeks = fee / (keepTotalMonth / WEEKS);
+      var fullJobs = fee / keepJob;
+      $('opt-full-body').innerHTML = 'Pays back in <strong>' + formatSpan(fullWeeks) + '</strong>, or about <strong>' + count(fullJobs) + '</strong> recovered ' + (fullJobs <= 1.05 ? 'job' : 'jobs') + ' at ' + money(keepJob) + ' kept per job.';
+    } else if (fee === 0) {
+      $('opt-full-body').textContent = 'Enter a one-time fee in the fine-tune drawer to see payback speed.';
     } else {
-      pay.hidden = true;
+      $('opt-full-body').textContent = 'Enter missed calls or quiet quotes above to see payback speed.';
     }
 
-    if (fee > 0 && keepJob > 0) {
-      var fit = keepJob >= fee ? 'yes' : keepJob >= STARTER ? 'mid' : 'no';
-      v.hidden = false;
-      v.className = 'cverdict ' + fit;
-      v.innerHTML = fit === 'yes'
-        ? '<b>Worth a look for your shop.</b>One recovered job leaves you about ' + money(keepJob) + ' after materials and crew, which covers the ' + money(fee) + ' install on its own.'
-        : fit === 'mid'
-        ? '<b>The $300 Starter is the better fit.</b>One extra job leaves you about ' + money(keepJob) + ', so it would take ' + count(fee / keepJob) + ' extra jobs to cover ' + money(fee) + '. The ' + money(STARTER) + ' missed-call text setup is covered by a single job.'
-        : '<b>Not a fit at this job size.</b>One extra job leaves you about ' + money(keepJob) + '. At that ticket size, paying for a custom follow-up install does not pencil out.';
+    if (keepCallMonth > 0 && keepJob > 0) {
+      var starterWeeks = STARTER / (keepCallMonth / WEEKS);
+      var starterJobs = STARTER / keepJob;
+      $('opt-starter-body').innerHTML = 'Pays back from unanswered calls alone in <strong>' + formatSpan(starterWeeks) + '</strong>, or about <strong>' + count(starterJobs) + '</strong> recovered call ' + (starterJobs <= 1.05 ? 'job' : 'jobs') + ' (paid after it\'s working on your phone).';
     } else {
-      v.hidden = true;
+      $('opt-starter-body').textContent = 'Add unanswered calls per week above to estimate text-back payback on its own.';
     }
+
+    /* Highlight whichever option pays back in ~1-2 jobs without scolding the other */
+    fullCard.className = (fee > 0 && keepJob >= fee * 0.5 && num('quietCount') > 0) ? 'opt-card primary-fit' : 'opt-card';
+    starterCard.className = (keepJob > 0 && keepJob < fee * 0.5 && keepCallMonth > 0) ? 'opt-card primary-fit' : 'opt-card';
 
     var rent = num('rent');
     $('once').textContent = money(fee) + ' CAD';
@@ -1179,21 +1425,57 @@ h1 {
     $('capcost').hidden = !(fee > 0 || rent > 0);
   }
 
-  function tradeHint() {
-    var t = $('trade');
-    var named = t.value !== '';
-    if (named) $('margin').value = t.value;
-    $('mhint').textContent = named
-      ? 'Starts at the Statistics Canada gross margin for ' + t.options[t.selectedIndex].text.toLowerCase() + '. Type your own.'
-      : 'Type what you typically keep after materials and crew.';
+  function applyTradePreset() {
+    var sel = $('trade');
+    var opt = sel.options[sel.selectedIndex];
+    var m = opt.getAttribute('data-margin') || '25';
+    var sc = opt.getAttribute('data-statcan');
+    var grp = opt.getAttribute('data-group');
+    $('margin').value = m;
+    syncKeepDollarFromPct();
+    if (sc && grp) {
+      $('mhint').textContent = 'Conservative starting estimate (' + m + '%, set below Statistics Canada\'s ' + sc + '% gross margin for ' + grp + ' to leave room for trucks and overhead). Type your own $ or %.';
+    } else {
+      $('mhint').textContent = 'Conservative starting estimate (' + m + '% after materials, crew, and job costs). Type your own $ or %.';
+    }
   }
 
-  $('trade').addEventListener('change', function () { tradeHint(); calc(); });
-  tradeHint();
+  $('trade').addEventListener('change', function () { applyTradePreset(); calc(); });
 
-  Array.prototype.slice.call(document.querySelectorAll('.cnum')).forEach(function (inp) {
-    inp.addEventListener('input', function () {
-      if (inp.id === 'rc' || inp.id === 'rq') {
+  Array.prototype.slice.call(document.querySelectorAll('.jpill')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $('job').value = btn.getAttribute('data-job');
+      syncKeepDollarFromPct();
+      calc();
+    });
+  });
+
+  $('job').addEventListener('input', function () { syncKeepDollarFromPct(); calc(); });
+  $('margin').addEventListener('input', function () { syncKeepDollarFromPct(); calc(); });
+  $('keepDollar').addEventListener('input', function () { syncKeepPctFromDollar(); calc(); });
+
+  $('calls').addEventListener('input', function () {
+    if (missedMode === 'count' && num('missedCount') <= num('calls')) syncMissedFromCount();
+    else syncMissedFromPct();
+    calc();
+  });
+  $('missedCount').addEventListener('input', function () { missedMode = 'count'; syncMissedFromCount(); calc(); });
+  $('missed').addEventListener('input', function () { missedMode = 'pct'; syncMissedFromPct(); calc(); });
+
+  $('quotes').addEventListener('input', function () {
+    if (quietMode === 'count' && num('quietCount') <= num('quotes')) syncQuietFromCount();
+    else syncQuietFromPct();
+    calc();
+  });
+  $('quietCount').addEventListener('input', function () { quietMode = 'count'; syncQuietFromCount(); calc(); });
+  $('quiet').addEventListener('input', function () { quietMode = 'pct'; syncQuietFromPct(); calc(); });
+
+  $('closeTen').addEventListener('input', function () { syncCloseFromTen(); calc(); });
+  $('close').addEventListener('input', function () { syncCloseFromPct(); calc(); });
+
+  ['rc', 'rq', 'fee', 'rent'].forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      if (id === 'rc' || id === 'rq') {
         Array.prototype.slice.call(document.querySelectorAll('.seg-btn')).forEach(function (b) {
           b.setAttribute('aria-pressed', 'false');
         });
@@ -1213,6 +1495,7 @@ h1 {
     });
   });
 
+  applyTradePreset();
   calc();
 })();
 </script>
