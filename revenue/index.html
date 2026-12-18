@@ -786,12 +786,41 @@ h1 {
 }
 .rsubfoot a { color: var(--ink-2); }
 
+/* Two phones side by side: customer left, owner right. Browser-only simulation. */
+.tp-sec { margin-top: 48px; scroll-margin-top: 20px; }
+.tp-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 18px; }
+.tp-field { display: grid; gap: 6px; flex: 1 1 240px; }
+.tp-field label { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); }
+.tp-field input { min-height: 44px; font-size: 16px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--panel); color: var(--ink); font-family: var(--sans); }
+.tp-scenes { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.tp-scene { appearance: none; min-height: 44px; padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font-family: var(--sans); font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+.tp-scene[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.tp-play { min-height: 44px; }
+.tp-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 760px; }
+.tp-phone { background: var(--ink); border-radius: 28px; padding: 10px; box-shadow: var(--shadow); }
+.tp-screen { background: var(--panel); border-radius: 20px; min-height: 420px; display: flex; flex-direction: column; overflow: hidden; }
+.tp-bar { padding: 10px 14px; border-bottom: 1px solid var(--line-soft); font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); text-align: center; }
+.tp-feed { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.tp-b { padding: 9px 11px; border-radius: 14px; font-size: var(--fs-sm); line-height: 1.4; max-width: 92%; white-space: pre-line; overflow-wrap: anywhere; }
+.tp-in { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); align-self: flex-start; }
+.tp-out { background: var(--ink); color: var(--panel); align-self: flex-end; }
+.tp-sys { align-self: center; max-width: 100%; text-align: center; font-size: var(--fs-label); color: var(--muted); }
+.tp-alert { background: var(--panel); border: 1px solid var(--ok); color: var(--ink); align-self: stretch; max-width: 100%; }
+.tp-alert b, .tp-mail b { display: block; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ok); margin-bottom: 2px; }
+.tp-mail { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); align-self: stretch; max-width: 100%; }
+.tp-mail b { color: var(--muted); }
+.tp-typing { color: var(--muted); letter-spacing: 0.2em; }
+.tp-after { font-size: var(--fs-sm); color: var(--ink-2); margin: 16px 0 0; max-width: 64ch; }
+.tp-note { font-size: var(--fs-label); color: var(--muted); margin: 8px 0 0; max-width: 64ch; }
+
 @media (max-width: 920px) {
   .slide-grid { grid-template-columns: 1fr; gap: 20px; }
   .calc-grid { grid-template-columns: 1fr; }
   .cout { position: static; }
 }
 @media (max-width: 640px) {
+  .tp-stage { grid-template-columns: 1fr; max-width: 420px; }
+  .tp-screen { min-height: 0; }
   .rtop { flex-wrap: wrap; }
   .rhero { padding: 24px 0 20px; }
   .slide-pane { padding: 20px 16px; }
@@ -968,6 +997,29 @@ h1 {
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- Two phones side by side (browser-only simulation) -->
+  <section id="both-phones" class="tp-sec" aria-labelledby="tp-heading">
+    <h2 class="sec-h2" id="tp-heading">Watch both phones.</h2>
+    <p class="sec-sub">One phone is your customer's, the other is yours. Type your business name and press Play. The words your customer gets are the ones the real system sends.</p>
+    <div class="tp-controls">
+      <div class="tp-field">
+        <label for="tp-name">Your business name</label>
+        <input id="tp-name" type="text" maxlength="40" value="Sample Roofing" autocomplete="off">
+      </div>
+      <div class="tp-scenes" role="group" aria-label="Pick what happens">
+        <button type="button" class="tp-scene" data-scene="missed" aria-pressed="true">Missed call</button>
+        <button type="button" class="tp-scene" data-scene="quote" aria-pressed="false">Quiet quote</button>
+      </div>
+      <button type="button" class="sim-btn tp-play" id="tp-play">Play</button>
+    </div>
+    <div class="tp-stage">
+      <div class="tp-phone"><div class="tp-screen"><div class="tp-bar">Your customer's phone</div><div class="tp-feed" id="tp-cust" aria-live="polite"></div></div></div>
+      <div class="tp-phone"><div class="tp-screen"><div class="tp-bar">Your phone</div><div class="tp-feed" id="tp-own" aria-live="polite"></div></div></div>
+    </div>
+    <p class="tp-after" id="tp-after"></p>
+    <p class="tp-note">A simulation in your browser. Nothing is sent or saved. The customer, address and phone numbers are made up.</p>
   </section>
 
   <!-- Private Simplified Two-Way Payback Calculator -->
@@ -1497,6 +1549,93 @@ h1 {
 
   applyTradePreset();
   calc();
+})();
+</script>
+<script>
+(function () {
+  var cust = document.getElementById('tp-cust'), own = document.getElementById('tp-own');
+  var nameIn = document.getElementById('tp-name'), play = document.getElementById('tp-play');
+  var after = document.getElementById('tp-after');
+  var scenes = document.querySelectorAll('.tp-scene');
+  if (!cust || !own || !play) return;
+  var scene = 'missed', timers = [];
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // Same label as the live text-back: "Thu Dec 18 at 10:00 AM".
+  function label(d, h, m) { var h12 = h % 12 || 12; return DOW[d.getDay()] + ' ' + MON[d.getMonth()] + ' ' + d.getDate() + ' at ' + h12 + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM'); }
+  function nextWorkday(d) { var n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); while (n.getDay() === 0 || n.getDay() === 6) n.setDate(n.getDate() + 1); return n; }
+  function biz() { var v = String(nameIn.value || '').replace(/\s+/g, ' ').trim().slice(0, 40); return v || 'Sample Roofing'; }
+
+  function steps() {
+    var b = biz(), caller = '(416) 555-0142';
+    if (scene === 'missed') {
+      var d1 = nextWorkday(new Date()), d2 = nextWorkday(d1);
+      var s1 = label(d1, 10, 0), s2 = label(d1, 14, 30), s3 = label(d2, 9, 30);
+      return [
+        ['c', 'sys', 'Calling ' + b + '... no answer'],
+        ['o', 'sys', 'Missed call. You were on a roof.'],
+        ['c', 'in', "Hi, it's " + b + '. Sorry we missed your call. Reply 1, 2 or 3 to book a free estimate:\n1) ' + s1 + '\n2) ' + s2 + '\n3) ' + s3 + '\nOr reply with what you need and we will call you back. Reply STOP to opt out.'],
+        ['o', 'alert', 'Missed call from ' + caller + '. Booking times sent by text.'],
+        ['c', 'out', '2'],
+        ['c', 'in', 'You are booked: ' + s2 + ". What's the address and the job? One line helps us bring the right gear. Reply CHANGE to move it or CANCEL BOOKING to cancel."],
+        ['o', 'alert', 'BOOKED by text: ' + caller + ' for ' + s2 + '. It is on the calendar.'],
+        ['c', 'out', '100 Example St, shingles blew off over the garage'],
+        ['c', 'in', 'Thanks, got it. See you ' + s2 + '.'],
+        ['o', 'alert', 'Job note from ' + caller + ' (' + s2 + '): 100 Example St, shingles blew off over the garage']
+      ];
+    }
+    var sent = new Date(); sent.setDate(sent.getDate() - 2);
+    var sentLabel = DOW[sent.getDay()] + ' ' + MON[sent.getMonth()] + ' ' + sent.getDate();
+    return [
+      ['c', 'sys', 'Two days after your quote. No answer yet.'],
+      ['c', 'mail', 'Email from ' + b + '\nYour quote for Roof replacement', 'Hi Sam,\n\nI sent your quote for Roof replacement on ' + sentLabel + '. Do you have any questions about it?\n\nIf you\'d like to go ahead, reply to this email or call (416) 555-0100.\n\n' + b],
+      ['o', 'mail', 'Copy to you\nFollow-up 1 of 3 sent', 'To Sam, Roof replacement. The next one goes on day 5 if Sam stays quiet.'],
+      ['c', 'out', 'Yes it came through. Can you start in the spring?'],
+      ['o', 'mail', 'New email from Sam\nRe: Your quote for Roof replacement', 'Yes it came through. Can you start in the spring?'],
+      ['o', 'sys', 'Sam answered, so the follow-ups stop. Your quote list now says Replied.']
+    ];
+  }
+
+  function bubble(st) {
+    var el = document.createElement('div');
+    el.className = 'tp-b tp-' + st[1];
+    if (st[1] === 'alert') { var t = document.createElement('b'); t.textContent = 'Alert'; el.appendChild(t); el.appendChild(document.createTextNode(st[2])); }
+    else if (st[1] === 'mail') { var head = st[2].split('\n'); var h = document.createElement('b'); h.textContent = head[0]; el.appendChild(h); var subj = document.createElement('strong'); subj.textContent = head[1]; el.appendChild(subj); el.appendChild(document.createTextNode('\n' + st[3])); }
+    else el.textContent = st[2];
+    return el;
+  }
+  function stop() { timers.forEach(clearTimeout); timers = []; }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+  function run() {
+    stop(); cust.innerHTML = ''; own.innerHTML = '';
+    after.textContent = scene === 'quote' ? 'No answer? A second follow-up goes on day 5 and a last one on day 10. On day 14 you get a note to phone them yourself.' : '';
+    var list = steps();
+    if (still) { list.forEach(function (st) { (st[0] === 'c' ? cust : own).appendChild(bubble(st)); }); play.textContent = 'Play again'; return; }
+    var t = 300;
+    list.forEach(function (st) {
+      var feed = st[0] === 'c' ? cust : own;
+      if (st[1] === 'in' || st[1] === 'mail') {
+        var dots; at(t, function () { dots = document.createElement('div'); dots.className = 'tp-b tp-in tp-typing'; dots.textContent = '...'; feed.appendChild(dots); });
+        t += 900; at(t, function () { if (dots) dots.remove(); feed.appendChild(bubble(st)); });
+      } else { at(t, function () { feed.appendChild(bubble(st)); }); }
+      t += st[1] === 'out' ? 1400 : 1100;
+    });
+    at(t, function () { play.textContent = 'Play again'; });
+  }
+
+  scenes.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      scene = btn.getAttribute('data-scene');
+      scenes.forEach(function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
+      run();
+    });
+  });
+  play.addEventListener('click', run);
+  nameIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+  // First view: show the finished missed-call scene so the section is never empty.
+  var keep = still; still = true; run(); still = keep; play.textContent = 'Play';
 })();
 </script>
 </body>
